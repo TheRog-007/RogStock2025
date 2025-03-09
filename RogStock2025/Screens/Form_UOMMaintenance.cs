@@ -1,0 +1,329 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Data.SqlClient;
+using System.Drawing;
+using System.Linq;
+using System.Security.Cryptography.X509Certificates;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace RogStock2025.Screens
+{
+    public partial class frmUOMMaintenance: Form
+    {
+        /*
+           
+          Created 05/03/2025 By Roger Williams
+
+          Uses one unbound combobox!
+
+          Writes to: stock_UOM
+
+          - Checks if user wants to delete if any stock items are using that UOM
+          - Checks if new UOM if already exists
+        
+
+        */
+
+        //first control on form (focus) used by enabledisableform
+        readonly string CNST_STR_FIRSTCONTROL = "CMBSTKU_Desc";
+        string strUOM = "";
+        bool blnOk = false;
+        bool blnNew = false;
+
+
+        public frmUOMMaintenance()
+        {
+            InitializeComponent();
+        }
+
+
+     
+        //other
+        private void ResetForm(string strKeep, bool blnEnable)
+        {
+            /*
+              Created 25/02/2025 By Roger Williams
+
+             Resets form 
+             Enables/Disables form
+
+            VARS
+
+            strKeep     - control to leave
+            blnEnable   - enable or disable form
+
+            */
+
+
+            //reset form
+            Modules.clsView.ResetForm(this, strKeep);
+            Modules.clsView.EnableDisableForm(this, CNST_STR_FIRSTCONTROL, blnEnable);
+            blnNew = false;
+            strUOM = "";
+        }
+
+        //data
+        private void DeleteRecord()
+        {
+            /*
+              Created 25/02/2025 By Roger Williams
+
+              - Deletes current record using a transaction
+              - clears form 
+              - clears dataset
+
+              Deletes the location AND it lot tracked deletes all lots
+              Writes TRN records for the operation 
+
+            */
+
+            SqlTransaction SQLTran = null;
+            SqlConnection SQLConn;
+            SqlCommand SQLCmd;
+
+            using (SQLConn = new SqlConnection(Modules.clsData.CNST_STR_ODBC))
+            {
+                try
+                {
+                    if (Modules.clsData.UOMUsed(this.CMBSTKU_Desc.Text))
+                    {
+                        MessageBox.Show("Cannot Delete UOM Used In Stock Items\n\nUse List Stock Items - Filter For This UOM To See Affected Items\n\nThen Use Stock Items Screen To Change Affected Items To Another UOM\n\nOr\n\nUse UOM Replace", "UOM In Use", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        return;
+                    }
+                    else
+                    {
+                        SQLConn.Open();
+                        //start transaction
+                        SQLTran = SQLConn.BeginTransaction();
+                        //delete from database
+                        SQLCmd = new SqlCommand("DELETE FROM " + Modules.clsData.CNST_STR_STOCK_UOM + " WHERE STKU_Desc = '" + this.CMBSTKU_Desc.Text + "';", SQLConn);
+                        SQLCmd.Transaction = SQLTran;
+                        SQLCmd.ExecuteNonQuery();
+                        SQLTran.Commit();
+
+                        //reset form
+                        ResetForm("", false);
+                        Modules.clsData.PopulateComboBoxes(this.CMBSTKU_Desc, Modules.clsData.CNST_STR_STOCK_UOM, "STKU_Desc", this.CMBSTKU_Desc.Text, "", "","");
+                        MessageBox.Show("Record Deleted!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    }
+                }
+            catch (Exception ex)
+            {
+                SQLTran.Rollback();
+                MessageBox.Show("Error Deleting Data\n\n" + ex.Message, "Delete Failed!", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+        }
+
+
+        private void SaveRecord()
+        {
+            /*
+              Created 25/02/2025 By Roger Williams
+
+              - Saves record to stock_uo,
+              - clears form 
+
+            */
+
+            int intBoolean = 0;
+            SqlTransaction SQLTran = null;
+            SqlConnection SQLConn;
+            SqlCommand SQLCmd;
+
+
+            //check required fields completed
+            if (Modules.clsView.ValidateRequiredFields(this))
+            {
+                using (SQLConn = new SqlConnection(Modules.clsData.CNST_STR_ODBC))
+                {
+                    try
+                    {
+                        SQLConn.Open();
+                        //start transaction
+                        SQLTran = SQLConn.BeginTransaction();
+
+                        //save data to database
+                        if (blnNew)
+                        {
+                            if (Modules.clsData.UOMExists(this.CMBSTKU_Desc.Text))
+                            {
+                                MessageBox.Show("Cannot Add " + this.CMBSTKU_Desc.Text + " As It Already Exists!", "Duplicate Data Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                                return;
+                            }
+                            else
+                            {
+                                SQLCmd = new SqlCommand("INSERT INTO " + Modules.clsData.CNST_STR_STOCK_UOM + " (STKU_Desc) " +
+                                             "VALUES ('" + this.CMBSTKU_Desc.Text + "');", SQLConn);
+                                SQLCmd.Transaction = SQLTran;
+                                SQLCmd.ExecuteNonQuery();
+                            }
+                        }
+                        else
+                        {
+                            //if existing record check something to save!
+                            if (this.CMBSTKU_Desc.Text == strUOM)
+                            {
+                                MessageBox.Show("Error Nothing Changed", "Nothing To Save!", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                                return;
+                            }
+
+                            //if struom != cmbSTKU_Desc update ALL stock items using old UOM
+                            if (this.CMBSTKU_Desc.Text != strUOM)
+                            {
+
+                                if (MessageBox.Show("Change UOM:\n\nFrom: " + this.CMBSTKU_Desc.Text + "\nTo\n" + strUOM + "\n\nFor ALL Stock Items?", "Change UOM For Stock Items", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Yes)
+                                {
+                                    SQLCmd = new SqlCommand("UPDATE " + Modules.clsData.CNST_STR_STOCK_ITEMS + " SET STKI_UOM = '" + this.CMBSTKU_Desc.Text + "' " +
+                                                     " WHERE STKI_UOM = '" + strUOM + "';", SQLConn);
+                                    SQLCmd.Transaction = SQLTran;
+                                    SQLCmd.ExecuteNonQuery();
+                                }
+                                else
+                                {
+                                    return;
+                                }
+                            }
+                        }
+                        //write data
+                        SQLTran.Commit();
+                    }
+                    catch (Exception ex)
+                    {
+                        SQLTran.Rollback();
+                        MessageBox.Show("Error Saving Data\n\n" + ex.Message, "Save Failed!", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    }
+
+                    //reset form
+                    ResetForm("", false);
+                    Modules.clsData.PopulateComboBoxes(this.CMBSTKU_Desc, Modules.clsData.CNST_STR_STOCK_UOM, "", "", "", "","");
+                    MessageBox.Show("Record Saved!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+            }
+        }
+
+       
+
+        //form events
+
+
+        private void Form_UOMMaintenance_Load(object sender, EventArgs e)
+        {
+            ResetForm(CNST_STR_FIRSTCONTROL, false);
+            Modules.clsData.PopulateComboBoxes(this.CMBSTKU_Desc, Modules.clsData.CNST_STR_STOCK_UOM, "", "", "", "", "");
+
+        }
+
+        private void frmUOMMaintenance_Paint(object sender, PaintEventArgs e)
+        {
+            /*
+              Created 5/03/2025 By Roger Williams
+
+              Draws line across screen
+
+            */
+
+            Graphics grpTemp;
+            Pen penTemp;
+
+            grpTemp = this.CreateGraphics();
+
+            //draw lines
+            penTemp = new Pen(Color.Black, 1);
+            penTemp.Color = Color.Black;
+            grpTemp.DrawLine(penTemp, 0, 40, this.Width, 40);
+        }
+
+        private void BTNClose_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        private void BTNSave_Click(object sender, EventArgs e)
+        {
+            SaveRecord();
+        }
+
+        private void BTNNew_Click(object sender, EventArgs e)
+        {
+            this.CMBSTKU_Desc.Text = "";
+            ResetForm(CNST_STR_FIRSTCONTROL, true);
+            blnNew = true;
+        }
+
+        private void BTNUndo_Click(object sender, EventArgs e)
+        {
+            //undo changes
+            if (blnNew)
+            {
+                if (MessageBox.Show("Changes Made Undo?", "Lose Changes", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation, MessageBoxDefaultButton.Button2) == DialogResult.Yes)
+                {
+                    blnNew = false;
+                    this.CMBSTKU_Desc.Text = strUOM;
+                    strUOM = "";
+                    Modules.clsData.PopulateComboBoxes(this.CMBSTKU_Desc, Modules.clsData.CNST_STR_STOCK_ITEMS, "", "", "", "", "");
+                }
+            }
+        }
+
+        private void BTNDelete_Click(object sender, EventArgs e)
+        {
+            if (blnNew)
+            {
+                //if new record just undo
+                BTNUndo_Click(sender, e);
+            }
+            else
+            {
+                if (MessageBox.Show("Delete Record?", "Delete", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation, MessageBoxDefaultButton.Button2) == DialogResult.Yes)
+                {
+                    DeleteRecord();
+                }
+            }
+
+            blnNew = false;
+        }
+
+        private void CMBSTKU_Desc_SelectedValueChanged(object sender, EventArgs e)
+        {
+            /*
+                   Created 05/03/2025 By Roger Williams
+
+                 
+
+            */
+            blnOk = true;
+            strUOM = this.CMBSTKU_Desc.Text;
+            Modules.clsView.EnableDisableForm(this, CNST_STR_FIRSTCONTROL, true);
+        }
+
+        private void CMBSTKU_Desc_Leave(object sender, EventArgs e)
+        {
+            //check if location already exists
+
+            if (!blnOk)
+            { 
+                if (blnNew)
+                {
+                    if (this.CMBSTKU_Desc.Items.Contains(this.CMBSTKU_Desc.Text))
+                    {
+                        this.CMBSTKU_Desc.Text = "";
+                        this.CMBSTKU_Desc.Focus();
+                        MessageBox.Show("Location Already In List", "Invalid Data", MessageBoxButtons.OK, MessageBoxIcon.Stop);
+                    }
+                }
+                else
+                {
+                    strUOM = this.CMBSTKU_Desc.Text;
+                    Modules.clsView.EnableDisableForm(this, CNST_STR_FIRSTCONTROL, true);
+                }
+            }
+
+            blnOk = false;
+        }
+    }
+}
