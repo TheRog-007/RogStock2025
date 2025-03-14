@@ -1,37 +1,21 @@
 TODO - RogStock 2025
 
-- theme colour -> CSS
-- "window" menu/combobox -> application.openforms
-- main screen -> sidebar?
-- tabs?
-
-- option to show long desc on reports
-- tab order
-- catch -> error messages
-- tooltips 
-- titles
-- textboxes same size as schema size where possible
-- min/max buttons
-- form open position
-- window style -> fixed/non adjustable size
-- MDI?
-- onclose lose changes check
-- number fields only accept numbers
-- deleted items history tables
+- theme colour -> CSS*
+- option to show long desc on reports*
+- onclose lose changes check*
+- deleted items history tables*
+- encrypt/decrypt passwords*
 - retest all forms
 - user manual
 - technical manual
-- var names
-- comments
+- image against stock item*
+- product family mass replace change "to" from combobox to textbox
 
 screens:
 - vendors maintenance*
 - vendors tab in stock items form*
 
 reports:
-- UOM
-- product family
-- stock items - filter by prod fam/loc/uom
 
 
 * for V2

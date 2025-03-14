@@ -1,4 +1,4 @@
-﻿namespace RogStock2025.Forms
+﻿namespace RogStock2025.Screens
 {
     partial class frmStockItems
     {
@@ -67,7 +67,7 @@
             // 
             // BTNSave
             // 
-            this.BTNSave.Location = new System.Drawing.Point(56, 473);
+            this.BTNSave.Location = new System.Drawing.Point(18, 464);
             this.BTNSave.Name = "BTNSave";
             this.BTNSave.Size = new System.Drawing.Size(75, 23);
             this.BTNSave.TabIndex = 7;
@@ -78,7 +78,7 @@
             // BTNClose
             // 
             this.BTNClose.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-            this.BTNClose.Location = new System.Drawing.Point(660, 472);
+            this.BTNClose.Location = new System.Drawing.Point(669, 463);
             this.BTNClose.Name = "BTNClose";
             this.BTNClose.Size = new System.Drawing.Size(75, 23);
             this.BTNClose.TabIndex = 10;
@@ -90,7 +90,7 @@
             // 
             this.LBLSTKI_ItemID.AutoSize = true;
             this.LBLSTKI_ItemID.ForeColor = System.Drawing.Color.Red;
-            this.LBLSTKI_ItemID.Location = new System.Drawing.Point(20, 23);
+            this.LBLSTKI_ItemID.Location = new System.Drawing.Point(8, 14);
             this.LBLSTKI_ItemID.Name = "LBLSTKI_ItemID";
             this.LBLSTKI_ItemID.Size = new System.Drawing.Size(41, 13);
             this.LBLSTKI_ItemID.TabIndex = 2;
@@ -99,13 +99,12 @@
             // CMBSTKI_ItemID
             // 
             this.CMBSTKI_ItemID.FormattingEnabled = true;
-            this.CMBSTKI_ItemID.Location = new System.Drawing.Point(70, 20);
+            this.CMBSTKI_ItemID.Location = new System.Drawing.Point(58, 11);
             this.CMBSTKI_ItemID.MaxLength = 50;
             this.CMBSTKI_ItemID.Name = "CMBSTKI_ItemID";
             this.CMBSTKI_ItemID.Size = new System.Drawing.Size(304, 21);
             this.CMBSTKI_ItemID.TabIndex = 0;
             this.CMBSTKI_ItemID.Tag = "1";
-            this.CMBSTKI_ItemID.SelectedIndexChanged += new System.EventHandler(this.CMBSTKI_ItemID_SelectedIndexChanged);
             this.CMBSTKI_ItemID.TextUpdate += new System.EventHandler(this.CMBSTKI_ItemID_TextUpdate);
             this.CMBSTKI_ItemID.SelectedValueChanged += new System.EventHandler(this.CMBSTKI_ItemID_SelectedValueChanged);
             this.CMBSTKI_ItemID.TextChanged += new System.EventHandler(this.CMBSTKI_ItemID_TextChanged);
@@ -114,7 +113,7 @@
             // 
             // BTNNew
             // 
-            this.BTNNew.Location = new System.Drawing.Point(380, 20);
+            this.BTNNew.Location = new System.Drawing.Point(368, 11);
             this.BTNNew.Name = "BTNNew";
             this.BTNNew.Size = new System.Drawing.Size(39, 20);
             this.BTNNew.TabIndex = 1;
@@ -126,7 +125,7 @@
             // 
             this.TABStockItem.Controls.Add(this.PGEDesc);
             this.TABStockItem.Controls.Add(this.PGEMedia);
-            this.TABStockItem.Location = new System.Drawing.Point(32, 96);
+            this.TABStockItem.Location = new System.Drawing.Point(20, 87);
             this.TABStockItem.Name = "TABStockItem";
             this.TABStockItem.SelectedIndex = 0;
             this.TABStockItem.Size = new System.Drawing.Size(732, 370);
@@ -275,7 +274,7 @@
             // CMBSTKI_UOM
             // 
             this.CMBSTKI_UOM.FormattingEnabled = true;
-            this.CMBSTKI_UOM.Location = new System.Drawing.Point(70, 47);
+            this.CMBSTKI_UOM.Location = new System.Drawing.Point(58, 38);
             this.CMBSTKI_UOM.MaxLength = 20;
             this.CMBSTKI_UOM.Name = "CMBSTKI_UOM";
             this.CMBSTKI_UOM.Size = new System.Drawing.Size(99, 21);
@@ -287,7 +286,7 @@
             // 
             this.LBLSTKU_Desc.AutoSize = true;
             this.LBLSTKU_Desc.ForeColor = System.Drawing.Color.Red;
-            this.LBLSTKU_Desc.Location = new System.Drawing.Point(20, 53);
+            this.LBLSTKU_Desc.Location = new System.Drawing.Point(8, 44);
             this.LBLSTKU_Desc.Name = "LBLSTKU_Desc";
             this.LBLSTKU_Desc.Size = new System.Drawing.Size(32, 13);
             this.LBLSTKU_Desc.TabIndex = 6;
@@ -298,7 +297,7 @@
             this.CHKSTKI_LocLot.AutoSize = true;
             this.CHKSTKI_LocLot.Checked = true;
             this.CHKSTKI_LocLot.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.CHKSTKI_LocLot.Location = new System.Drawing.Point(570, 48);
+            this.CHKSTKI_LocLot.Location = new System.Drawing.Point(558, 39);
             this.CHKSTKI_LocLot.Name = "CHKSTKI_LocLot";
             this.CHKSTKI_LocLot.Size = new System.Drawing.Size(113, 17);
             this.CHKSTKI_LocLot.TabIndex = 5;
@@ -308,7 +307,7 @@
             // 
             // NUDSTKI_Price
             // 
-            this.NUDSTKI_Price.Location = new System.Drawing.Point(474, 47);
+            this.NUDSTKI_Price.Location = new System.Drawing.Point(462, 38);
             this.NUDSTKI_Price.Maximum = new decimal(new int[] {
             9999,
             0,
@@ -331,7 +330,7 @@
             // LBLSTKI_Price
             // 
             this.LBLSTKI_Price.AutoSize = true;
-            this.LBLSTKI_Price.Location = new System.Drawing.Point(424, 51);
+            this.LBLSTKI_Price.Location = new System.Drawing.Point(412, 42);
             this.LBLSTKI_Price.Name = "LBLSTKI_Price";
             this.LBLSTKI_Price.Size = new System.Drawing.Size(31, 13);
             this.LBLSTKI_Price.TabIndex = 10;
@@ -340,7 +339,7 @@
             // CMBSTKI_ProductFamily
             // 
             this.CMBSTKI_ProductFamily.FormattingEnabled = true;
-            this.CMBSTKI_ProductFamily.Location = new System.Drawing.Point(278, 47);
+            this.CMBSTKI_ProductFamily.Location = new System.Drawing.Point(266, 38);
             this.CMBSTKI_ProductFamily.MaxLength = 30;
             this.CMBSTKI_ProductFamily.Name = "CMBSTKI_ProductFamily";
             this.CMBSTKI_ProductFamily.Size = new System.Drawing.Size(121, 21);
@@ -352,7 +351,7 @@
             // 
             this.LBLSTKI_ProductFamily.AutoSize = true;
             this.LBLSTKI_ProductFamily.ForeColor = System.Drawing.Color.Red;
-            this.LBLSTKI_ProductFamily.Location = new System.Drawing.Point(192, 53);
+            this.LBLSTKI_ProductFamily.Location = new System.Drawing.Point(180, 44);
             this.LBLSTKI_ProductFamily.Name = "LBLSTKI_ProductFamily";
             this.LBLSTKI_ProductFamily.Size = new System.Drawing.Size(76, 13);
             this.LBLSTKI_ProductFamily.TabIndex = 8;
@@ -367,7 +366,7 @@
             // 
             // BTNUndo
             // 
-            this.BTNUndo.Location = new System.Drawing.Point(195, 473);
+            this.BTNUndo.Location = new System.Drawing.Point(183, 464);
             this.BTNUndo.Name = "BTNUndo";
             this.BTNUndo.Size = new System.Drawing.Size(75, 23);
             this.BTNUndo.TabIndex = 8;
@@ -377,7 +376,7 @@
             // 
             // BTNDelete
             // 
-            this.BTNDelete.Location = new System.Drawing.Point(299, 473);
+            this.BTNDelete.Location = new System.Drawing.Point(287, 464);
             this.BTNDelete.Name = "BTNDelete";
             this.BTNDelete.Size = new System.Drawing.Size(75, 23);
             this.BTNDelete.TabIndex = 9;
@@ -387,7 +386,8 @@
             // 
             // TXTHidden
             // 
-            this.TXTHidden.Location = new System.Drawing.Point(680, 70);
+            this.TXTHidden.BackColor = System.Drawing.SystemColors.Control;
+            this.TXTHidden.Location = new System.Drawing.Point(558, 61);
             this.TXTHidden.Name = "TXTHidden";
             this.TXTHidden.Size = new System.Drawing.Size(100, 20);
             this.TXTHidden.TabIndex = 11;
@@ -397,7 +397,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(792, 508);
+            this.ClientSize = new System.Drawing.Size(763, 496);
             this.Controls.Add(this.TXTHidden);
             this.Controls.Add(this.BTNDelete);
             this.Controls.Add(this.BTNUndo);
@@ -418,8 +418,9 @@
             this.MaximizeBox = false;
             this.Name = "frmStockItems";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "Stock Items";
+            this.Text = "Stock Items Maintenance";
             this.Load += new System.EventHandler(this.frmStockItems_Load);
+            this.Shown += new System.EventHandler(this.frmStockItems_Shown);
             this.Paint += new System.Windows.Forms.PaintEventHandler(this.frmStockItems_Paint);
             this.TABStockItem.ResumeLayout(false);
             this.PGEDesc.ResumeLayout(false);

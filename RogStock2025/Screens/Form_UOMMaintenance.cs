@@ -33,6 +33,7 @@ namespace RogStock2025.Screens
         string strUOM = "";
         bool blnOk = false;
         bool blnNew = false;
+        Pen penTemp;
 
 
         public frmUOMMaintenance()
@@ -72,12 +73,8 @@ namespace RogStock2025.Screens
             /*
               Created 25/02/2025 By Roger Williams
 
-              - Deletes current record using a transaction
-              - clears form 
-              - clears dataset
-
-              Deletes the location AND it lot tracked deletes all lots
-              Writes TRN records for the operation 
+              - Deletes current record if UOM not used in stock items
+              - Clears form 
 
             */
 
@@ -85,9 +82,9 @@ namespace RogStock2025.Screens
             SqlConnection SQLConn;
             SqlCommand SQLCmd;
 
-            using (SQLConn = new SqlConnection(Modules.clsData.CNST_STR_ODBC))
+            try
             {
-                try
+                using (SQLConn = new SqlConnection(Modules.clsData.CNST_STR_ODBC))
                 {
                     if (Modules.clsData.UOMUsed(this.CMBSTKU_Desc.Text))
                     {
@@ -107,16 +104,16 @@ namespace RogStock2025.Screens
 
                         //reset form
                         ResetForm("", false);
-                        Modules.clsData.PopulateComboBoxes(this.CMBSTKU_Desc, Modules.clsData.CNST_STR_STOCK_UOM, "STKU_Desc", this.CMBSTKU_Desc.Text, "", "","");
+                        Modules.clsData.PopulateComboBoxes(this.CMBSTKU_Desc, Modules.clsData.CNST_STR_STOCK_UOM, "STKU_Desc", this.CMBSTKU_Desc.Text, "", "", "");
                         MessageBox.Show("Record Deleted!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     }
                 }
+            }
             catch (Exception ex)
             {
                 SQLTran.Rollback();
                 MessageBox.Show("Error Deleting Data\n\n" + ex.Message, "Delete Failed!", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-        }
         }
 
 
@@ -125,7 +122,7 @@ namespace RogStock2025.Screens
             /*
               Created 25/02/2025 By Roger Williams
 
-              - Saves record to stock_uo,
+              - Saves record to stock_UOM
               - clears form 
 
             */
@@ -139,9 +136,9 @@ namespace RogStock2025.Screens
             //check required fields completed
             if (Modules.clsView.ValidateRequiredFields(this))
             {
-                using (SQLConn = new SqlConnection(Modules.clsData.CNST_STR_ODBC))
+                try
                 {
-                    try
+                    using (SQLConn = new SqlConnection(Modules.clsData.CNST_STR_ODBC))
                     {
                         SQLConn.Open();
                         //start transaction
@@ -192,18 +189,18 @@ namespace RogStock2025.Screens
                         //write data
                         SQLTran.Commit();
                     }
-                    catch (Exception ex)
-                    {
-                        SQLTran.Rollback();
-                        MessageBox.Show("Error Saving Data\n\n" + ex.Message, "Save Failed!", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    }
+                }
+                catch (Exception ex)
+                {
+                    SQLTran.Rollback();
+                    MessageBox.Show("Error Saving Data\n\n" + ex.Message, "Save Failed!", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
 
                     //reset form
                     ResetForm("", false);
                     Modules.clsData.PopulateComboBoxes(this.CMBSTKU_Desc, Modules.clsData.CNST_STR_STOCK_UOM, "", "", "", "","");
                     MessageBox.Show("Record Saved!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
-            }
         }
 
        
@@ -213,6 +210,16 @@ namespace RogStock2025.Screens
 
         private void Form_UOMMaintenance_Load(object sender, EventArgs e)
         {
+            /*
+              Created 05/03/2025 By Roger Williams
+
+              - Sets pen for paint event
+              - Populates combobox 
+
+            */
+            penTemp = new Pen(Color.Black, 1);
+            penTemp.Color = Color.Black;
+
             ResetForm(CNST_STR_FIRSTCONTROL, false);
             Modules.clsData.PopulateComboBoxes(this.CMBSTKU_Desc, Modules.clsData.CNST_STR_STOCK_UOM, "", "", "", "", "");
 
@@ -221,35 +228,47 @@ namespace RogStock2025.Screens
         private void frmUOMMaintenance_Paint(object sender, PaintEventArgs e)
         {
             /*
-              Created 5/03/2025 By Roger Williams
+              Created 05/03/2025 By Roger Williams
 
               Draws line across screen
 
             */
 
-            Graphics grpTemp;
-            Pen penTemp;
 
-            grpTemp = this.CreateGraphics();
-
-            //draw lines
-            penTemp = new Pen(Color.Black, 1);
-            penTemp.Color = Color.Black;
-            grpTemp.DrawLine(penTemp, 0, 40, this.Width, 40);
+            //draw line
+            e.Graphics.DrawLine(penTemp, 0, 40, this.Width, 40);
         }
 
         private void BTNClose_Click(object sender, EventArgs e)
         {
+            /*
+              Created 05/03/2025 By Roger Williams
+
+             
+
+            */
+            Modules.clsView.RemoveFromOpenForms(this.ParentForm, this.Text);
             this.Close();
         }
 
         private void BTNSave_Click(object sender, EventArgs e)
         {
+            /*
+              Created 05/03/2025 By Roger Williams
+
+
+            */
             SaveRecord();
         }
 
         private void BTNNew_Click(object sender, EventArgs e)
         {
+            /*
+              Created 05/03/2025 By Roger Williams
+
+
+            */
+
             this.CMBSTKU_Desc.Text = "";
             ResetForm(CNST_STR_FIRSTCONTROL, true);
             blnNew = true;
@@ -257,6 +276,12 @@ namespace RogStock2025.Screens
 
         private void BTNUndo_Click(object sender, EventArgs e)
         {
+            /*
+              Created 05/03/2025 By Roger Williams
+
+
+            */
+
             //undo changes
             if (blnNew)
             {
@@ -272,6 +297,12 @@ namespace RogStock2025.Screens
 
         private void BTNDelete_Click(object sender, EventArgs e)
         {
+            /*
+              Created 05/03/2025 By Roger Williams
+
+
+            */
+
             if (blnNew)
             {
                 //if new record just undo
@@ -291,9 +322,9 @@ namespace RogStock2025.Screens
         private void CMBSTKU_Desc_SelectedValueChanged(object sender, EventArgs e)
         {
             /*
-                   Created 05/03/2025 By Roger Williams
+                  Created 05/03/2025 By Roger Williams
 
-                 
+                  Enable form after selection
 
             */
             blnOk = true;
@@ -303,6 +334,12 @@ namespace RogStock2025.Screens
 
         private void CMBSTKU_Desc_Leave(object sender, EventArgs e)
         {
+            /*
+                   Created 04/03/2025 By Roger Williams
+
+                   If typed value in list enable form
+
+            */
             //check if location already exists
 
             if (!blnOk)

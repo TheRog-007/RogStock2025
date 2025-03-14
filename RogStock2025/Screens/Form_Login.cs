@@ -16,8 +16,12 @@ namespace RogStock2025
 {
     public partial class frmLogin : Form
     {
-       private Graphics grpTemp;
-       private Pen penTemp;
+        /*
+           Created 12/02/2025 By Roger Williams
+
+           Login screen!
+
+         */
         public frmLogin()
         {
             InitializeComponent();
@@ -28,7 +32,7 @@ namespace RogStock2025
             /*
                Created 17/02/2025 By Roger Williams
 
-               logins user in iv valid and creates record in login_current
+               logins user if valid and creates record in login_current
 
              */
 
@@ -48,27 +52,24 @@ namespace RogStock2025
         //form events
         private void BTNCancel_Click(object sender, EventArgs e)
         {
+            /*
+               Created 15/02/2025 By Roger Williams
+
+
+             */
             this.Close();
             Application.Exit();
         }
 
         private void BTNLogin_Click(object sender, EventArgs e)
         {
+            /*
+               Created 15/02/2025 By Roger Williams
+
+               Login user
+
+             */
             LoginUser();  
-        }
-
-        private void frmLogin_Paint(object sender, PaintEventArgs e)
-        {
-            grpTemp = this.CreateGraphics();
-            penTemp = new Pen(Color.Black, 1);
-            penTemp.Color = Color.Black;
-            grpTemp.DrawLine(penTemp, 0, 100, 300, 100);
-        }
-
-        private void frmLogin_Load(object sender, EventArgs e)
-        {
-          
-
         }
     }
 }

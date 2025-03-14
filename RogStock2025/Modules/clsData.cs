@@ -22,13 +22,13 @@ namespace RogStock2025.Modules
         public static readonly string CNST_STR_ODBC = "Data Source=DESKTOP-06NTVAV;Initial Catalog=RogStock;Persist Security Info=True;User ID=sa;Password=RogSQLServer1";
         //tables
         public static readonly string CNST_STR_LOGIN = "Login";
-        public static readonly string CNST_STR_LOC_TRN = "Loc_TRN";
-        public static readonly string CNST_STR_LOT_TRN = "Lot_TRN";
+        public static readonly string CNST_STR_LOCTRN = "Loc_TRN";
+        public static readonly string CNST_STR_LOTTRN = "Lot_TRN";
         public static readonly string CNST_STR_LOGINCURRENT = "Login_Current";
         public static readonly string CNST_STR_STOCK_LOC = "Stock_Loc";
         public static readonly string CNST_STR_STOCK_LOT = "Stock_Lot";
         public static readonly string CNST_STR_STOCK_ITEMS = "Stock_Items";
-        public static readonly string CNST_STR_STOCKVENDORS = "Stock_Vendors";
+        public static readonly string CNST_STR_STOCK_VENDORS = "Stock_Vendors";
         public static readonly string CNST_STR_STOCK_DESCRIPTION = "Stock_Description";
         public static readonly string CNST_STR_STOCK_MEDIA = "Stock_Media";
         public static readonly string CNST_STR_STOCK_PRODUCTFAMILY = "Stock_ProductFamily";
@@ -37,13 +37,30 @@ namespace RogStock2025.Modules
         public static readonly string CNST_STR_SELECT_STOCK_ITEMS = "SELECT * FROM " + CNST_STR_STOCK_ITEMS + " ORDER BY STKI_ItemID;";
         public static readonly string CNST_STR_SELECT_STOCK_DESCRIPTION = "SELECT * FROM " + CNST_STR_STOCK_DESCRIPTION + ";";
         public static readonly string CNST_STR_SELECT_STOCK_MEDIA = "SELECT * FROM " + CNST_STR_STOCK_MEDIA + ";";
-        public static readonly string CNST_STR_SELECT_STOCK_LOC= "SELECT * FROM " + CNST_STR_STOCK_LOC+ " ORDER BY LOC_ItemID;";
-        public static readonly string CNST_STR_SELECT_STOCK_LOT= "SELECT * FROM " + CNST_STR_STOCK_LOT+ " ORDER BY LOT_ItemID;";
+        public static readonly string CNST_STR_SELECT_STOCK_LOC = "SELECT * FROM " + CNST_STR_STOCK_LOC+ " ORDER BY LOC_ItemID;";
+        public static readonly string CNST_STR_SELECT_STOCK_LOT = "SELECT * FROM " + CNST_STR_STOCK_LOT+ " ORDER BY LOT_ItemID;";
+        public static readonly string CNST_STR_SELECT_STOCK_UOM = "SELECT * FROM " + CNST_STR_STOCK_UOM + " ORDER BY STKU_Desc";
+        public static readonly string CNST_STR_SELECT_STOCK_PRODUCTFAMILY = "SELECT * FROM " + CNST_STR_STOCK_PRODUCTFAMILY + ";";
+        public static readonly string CNST_STR_SELECT_LOCTRN = "SELECT * FROM " + CNST_STR_LOCTRN+ " ORDER BY LOCT_ItemID;";
+        public static readonly string CNST_STR_SELECT_LOTTRN = "SELECT * FROM " + CNST_STR_LOTTRN + " ORDER BY LOTT_ItemID;";
         //TRN operation types
         public static readonly string CNST_STR_OPERATION_CREATE = "created";
         public static readonly string CNST_STR_OPERATION_ADJUST = "adjusted";
         public static readonly string CNST_STR_OPERATION_DELETE = "deleted";
         public static readonly string CNST_STR_OPERATION_RENAME = "locationrenamed";
+        //report names
+        public static readonly string CNST_STR_REPORT_UOM = "C:\\projects\\VisualStudio\\Csharp\\RogStock2025\\RogStock_Reports\\rptUOM.rdl";
+        public static readonly string CNST_STR_REPORT_PRODUCTFAMILY = "C:\\projects\\VisualStudio\\Csharp\\RogStock2025\\RogStock_Reports\\rptProductFamily.rdl";
+        public static readonly string CNST_STR_REPORT_LOCATIONS = "C:\\projects\\VisualStudio\\Csharp\\RogStock2025\\RogStock_Reports\\rptLocations.rdl";
+        public static readonly string CNST_STR_REPORT_LOTS = "C:\\projects\\VisualStudio\\Csharp\\RogStock2025\\RogStock_Reports\\rptLots.rdl";
+        public static readonly string CNST_STR_REPORT_LOCTRN = "C:\\projects\\VisualStudio\\Csharp\\RogStock2025\\RogStock_Reports\\rptLocTRN.rdl";
+        public static readonly string CNST_STR_REPORT_LOTTRN = "C:\\projects\\VisualStudio\\Csharp\\RogStock2025\\RogStock_Reports\\rptLotTRN.rdl";
+
+        public static readonly string CNST_STR_REPORT_STOCKITEMS_NOFILTER = "C:\\projects\\VisualStudio\\Csharp\\RogStock2025\\RogStock_Reports\\rptStockItems_NoSort.rdl";
+        public static readonly string CNST_STR_REPORT_STOCKITEMS_UOM = "C:\\projects\\VisualStudio\\Csharp\\RogStock2025\\RogStock_Reports\\rptStockItems_UOM.rdl";
+        public static readonly string CNST_STR_REPORT_STOCKITEMS_PRODUCTFAMILY = "C:\\projects\\VisualStudio\\Csharp\\RogStock2025\\RogStock_Reports\\rptStockItems_ProductFamily.rdl";
+        public static readonly string CNST_STR_REPORT_STOCKITEMS_LOCLOT = "C:\\projects\\VisualStudio\\Csharp\\RogStock2025\\RogStock_Reports\\rptStockItems_LocLot.rdl";
+        
 
         struct typPassword
         {
@@ -457,11 +474,11 @@ namespace RogStock2025.Modules
 
                     while (SQLRead.Read())
                     {
-                        if (strTable == CNST_STR_LOC_TRN)
+                        if (strTable == CNST_STR_LOCTRN)
                         {
                             CMBTemp.Items.Add(SQLRead[1].ToString());
                         }
-                        if (strTable == CNST_STR_LOT_TRN)
+                        if (strTable == CNST_STR_LOTTRN)
                         {
                             CMBTemp.Items.Add(SQLRead[1].ToString());
                         }
@@ -473,7 +490,7 @@ namespace RogStock2025.Modules
                         {
                             CMBTemp.Items.Add(SQLRead[0].ToString());
                         }
-                        if (strTable == CNST_STR_STOCKVENDORS)
+                        if (strTable == CNST_STR_STOCK_VENDORS)
                         {
                             CMBTemp.Items.Add(SQLRead[2].ToString());
                         }
@@ -624,9 +641,9 @@ namespace RogStock2025.Modules
             DataSet DSTLOTStock;
 
 
-            using (SQLConnStock = new SqlConnection(CNST_STR_ODBC))
+            try
             {
-                try
+                using (SQLConnStock = new SqlConnection(CNST_STR_ODBC))
                 {
                     SQLConnStock.Open();
                     //load stock items
@@ -638,11 +655,11 @@ namespace RogStock2025.Modules
                     //return loc/lot tracking setting
                     return DSTLOTStock.Tables[CNST_STR_STOCK_LOC].Rows.Count != 0;
                 }
-                catch (Exception ex)
-                {
-                    MessageBox.Show(ex.Message, "Error Opening Database", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    return false;
-                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Error Opening Database", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
             }
 
             return false;
@@ -663,26 +680,25 @@ namespace RogStock2025.Modules
         SqlDataAdapter DADLOTStock;
         DataSet DSTLOTStock;
 
-
-            using (SQLConnStock = new SqlConnection(CNST_STR_ODBC))
+            try
             {
-                try
+                using (SQLConnStock = new SqlConnection(CNST_STR_ODBC))
                 {
                     SQLConnStock.Open();
                     //load stock items
-                    SQLCmdStock = new SqlCommand("SELECT * FROM " + CNST_STR_STOCK_LOT + " WHERE LOT_Location ='"  + strLocation + "';", SQLConnStock);
+                    SQLCmdStock = new SqlCommand("SELECT * FROM " + CNST_STR_STOCK_LOT + " WHERE LOT_Location ='" + strLocation + "';", SQLConnStock);
                     DADLOTStock = new SqlDataAdapter(SQLCmdStock);
                     DSTLOTStock = new DataSet();
                     DADLOTStock.Fill(DSTLOTStock, CNST_STR_STOCK_LOT);
 
                     //return loc/lot tracking setting
                     return DSTLOTStock.Tables[CNST_STR_STOCK_LOT].Rows.Count != 0;
-}
-                catch (Exception ex)
-                {
-                    MessageBox.Show(ex.Message, "Error Opening Database", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    return false;
                 }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Error Opening Database", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
             }
 
             return false;
@@ -701,13 +717,13 @@ namespace RogStock2025.Modules
             DataSet DSTLOTStock;
 
 
-            using (SQLConnStock = new SqlConnection(CNST_STR_ODBC))
+            try
             {
-                try
+                using (SQLConnStock = new SqlConnection(CNST_STR_ODBC))
                 {
                     SQLConnStock.Open();
                     //load stock items
-                    SQLCmdStock = new SqlCommand("SELECT * FROM " + CNST_STR_STOCK_ITEMS + " WHERE STKI_ItemID ='"  + strItemID + "';", SQLConnStock);
+                    SQLCmdStock = new SqlCommand("SELECT * FROM " + CNST_STR_STOCK_ITEMS + " WHERE STKI_ItemID ='" + strItemID + "';", SQLConnStock);
                     DADLOTStock = new SqlDataAdapter(SQLCmdStock);
                     DSTLOTStock = new DataSet();
                     DADLOTStock.Fill(DSTLOTStock, CNST_STR_STOCK_ITEMS);
@@ -715,11 +731,11 @@ namespace RogStock2025.Modules
                     //return loc/lot tracking setting
                     return (bool)DSTLOTStock.Tables[CNST_STR_STOCK_ITEMS].Rows[0]["STKI_LocLot"];
                 }
-                catch (Exception ex)
-                {
-                    MessageBox.Show(ex.Message, "Error Opening Database", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    return false;
-                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Error Opening Database", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
             }
         }
 
@@ -738,9 +754,10 @@ namespace RogStock2025.Modules
             DataSet DSTLOTStock;
             int intRows = 0;
 
-            using (SQLConnStock = new SqlConnection(CNST_STR_ODBC))
+
+            try
             {
-                try
+                using (SQLConnStock = new SqlConnection(CNST_STR_ODBC))
                 {
                     SQLConnStock.Open();
                     //load stock items
@@ -759,11 +776,11 @@ namespace RogStock2025.Modules
                         return true;
                     }
                 }
-                catch (Exception ex)
-                {
-                    MessageBox.Show(ex.Message, "Error Opening Database", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    return false;
-                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Error Opening Database", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
             }
         }
 
@@ -781,13 +798,14 @@ namespace RogStock2025.Modules
             DataSet DSTStock;
             int intRows = 0;
 
-            using (SQLConnStock = new SqlConnection(CNST_STR_ODBC))
+
+            try
             {
-                try
+                using (SQLConnStock = new SqlConnection(CNST_STR_ODBC))
                 {
                     SQLConnStock.Open();
                     //load stock items
-                    SQLCmdStock = new SqlCommand("SELECT * FROM " + CNST_STR_STOCK_PRODUCTFAMILY + " WHERE STKP_ProductFamily = '" + strProdFam+ "';", SQLConnStock);
+                    SQLCmdStock = new SqlCommand("SELECT * FROM " + CNST_STR_STOCK_PRODUCTFAMILY + " WHERE STKP_ProductFamily = '" + strProdFam + "';", SQLConnStock);
                     DADStock = new SqlDataAdapter(SQLCmdStock);
                     DSTStock = new DataSet();
                     intRows = DADStock.Fill(DSTStock, CNST_STR_STOCK_PRODUCTFAMILY);
@@ -802,13 +820,12 @@ namespace RogStock2025.Modules
                         return true;
                     }
                 }
-                catch (Exception ex)
-                {
-                    MessageBox.Show(ex.Message, "Error Opening Database", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    return false;
-                }
             }
-
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Error Opening Database", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
+            }
         }
         public static bool StockItemIDExists(string strItemID)
         {
@@ -824,9 +841,9 @@ namespace RogStock2025.Modules
             DataSet DSTStock;
             int intRows = 0;
 
-            using (SQLConnStock = new SqlConnection(CNST_STR_ODBC))
+            try
             {
-                try
+                using (SQLConnStock = new SqlConnection(CNST_STR_ODBC))
                 {
                     SQLConnStock.Open();
                     //load stock items
@@ -845,13 +862,12 @@ namespace RogStock2025.Modules
                         return true;
                     }
                 }
-                catch (Exception ex)
-                {
-                    MessageBox.Show(ex.Message, "Error Opening Database", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    return false;
-                }
             }
-
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Error Opening Database", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
+            }
         }
         public static bool LocationExists(string strLocation)
         {
@@ -867,9 +883,9 @@ namespace RogStock2025.Modules
             DataSet DSTStock;
             int intRows = 0;
 
-            using (SQLConnStock = new SqlConnection(CNST_STR_ODBC))
+            try
             {
-                try
+                using (SQLConnStock = new SqlConnection(CNST_STR_ODBC))
                 {
                     SQLConnStock.Open();
                     //load stock items
@@ -888,11 +904,11 @@ namespace RogStock2025.Modules
                         return true;
                     }
                 }
-                catch (Exception ex)
-                {
-                    MessageBox.Show(ex.Message, "Error Opening Database", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    return false;
-                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Error Opening Database", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
             }
         }
         public static bool CheckForProductFamily()
@@ -909,13 +925,13 @@ namespace RogStock2025.Modules
             DataSet DSTStock;
             int intRows = 0;
 
-            using (SQLConnStock = new SqlConnection(CNST_STR_ODBC))
+            try
             {
-                try
+                using (SQLConnStock = new SqlConnection(CNST_STR_ODBC))
                 {
                     SQLConnStock.Open();
                     //load stock items
-                    SQLCmdStock = new SqlCommand("SELECT * FROM " + CNST_STR_STOCK_PRODUCTFAMILY+ ";", SQLConnStock);
+                    SQLCmdStock = new SqlCommand("SELECT * FROM " + CNST_STR_STOCK_PRODUCTFAMILY + ";", SQLConnStock);
                     DADStock = new SqlDataAdapter(SQLCmdStock);
                     DSTStock = new DataSet();
                     intRows = DADStock.Fill(DSTStock, CNST_STR_STOCK_PRODUCTFAMILY);
@@ -930,11 +946,11 @@ namespace RogStock2025.Modules
                         return true;
                     }
                 }
-                catch (Exception ex)
-                {
-                    MessageBox.Show(ex.Message, "Error Opening Database", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    return false;
-                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Error Opening Database", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
             }
         }
         public static bool CheckForUOM()
@@ -951,10 +967,11 @@ namespace RogStock2025.Modules
             DataSet DSTStock;
             int intRows = 0;
 
-            using (SQLConnStock = new SqlConnection(CNST_STR_ODBC))
+            try
             {
-                try
+                using (SQLConnStock = new SqlConnection(CNST_STR_ODBC))
                 {
+
                     SQLConnStock.Open();
                     //load stock items
                     SQLCmdStock = new SqlCommand("SELECT * FROM " + CNST_STR_STOCK_UOM + ";", SQLConnStock);
@@ -972,11 +989,11 @@ namespace RogStock2025.Modules
                         return true;
                     }
                 }
-                catch (Exception ex)
-                {
-                    MessageBox.Show(ex.Message, "Error Opening Database", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    return false;
-                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Error Opening Database", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
             }
         }
         public static bool UOMExists(string strUOM)
@@ -993,9 +1010,9 @@ namespace RogStock2025.Modules
             DataSet DSTStock;
             int intRows = 0;
 
-            using (SQLConnStock = new SqlConnection(CNST_STR_ODBC))
+            try
             {
-                try
+                using (SQLConnStock = new SqlConnection(CNST_STR_ODBC))
                 {
                     SQLConnStock.Open();
                     //load stock items
@@ -1014,11 +1031,11 @@ namespace RogStock2025.Modules
                         return true;
                     }
                 }
-                catch (Exception ex)
-                {
-                    MessageBox.Show(ex.Message, "Error Opening Database", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    return false;
-                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Error Opening Database", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
             }
         }
         public static bool ProdFamUsed(string strProdFam)
@@ -1035,9 +1052,9 @@ namespace RogStock2025.Modules
             DataSet DSTStock;
             int intRows = 0;
 
-            using (SQLConnStock = new SqlConnection(CNST_STR_ODBC))
+            try
             {
-                try
+                using (SQLConnStock = new SqlConnection(CNST_STR_ODBC))
                 {
                     SQLConnStock.Open();
                     //load stock items
@@ -1056,11 +1073,11 @@ namespace RogStock2025.Modules
                         return true;
                     }
                 }
-                catch (Exception ex)
-                {
-                    MessageBox.Show(ex.Message, "Error Opening Database", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    return false;
-                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Error Opening Database", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
             }
         }
  
@@ -1078,9 +1095,9 @@ namespace RogStock2025.Modules
             DataSet DSTStock;
             int intRows = 0;
 
-            using (SQLConnStock = new SqlConnection(CNST_STR_ODBC))
+            try
             {
-                try
+                using (SQLConnStock = new SqlConnection(CNST_STR_ODBC))
                 {
                     SQLConnStock.Open();
                     //load stock items
@@ -1099,11 +1116,11 @@ namespace RogStock2025.Modules
                         return true;
                     }
                 }
-                catch (Exception ex)
-                {
-                    MessageBox.Show(ex.Message, "Error Opening Database", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    return false;
-                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Error Opening Database", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
             }
         }
         public static bool CheckForLotsForItemID(string strItemID)
@@ -1120,9 +1137,9 @@ namespace RogStock2025.Modules
             DataSet DSTLOTStock;
             int intRows = 0;
 
-            using (SQLConnStock = new SqlConnection(CNST_STR_ODBC))
+            try
             {
-                try
+                using (SQLConnStock = new SqlConnection(CNST_STR_ODBC))
                 {
                     SQLConnStock.Open();
                     //load stock items
@@ -1141,11 +1158,11 @@ namespace RogStock2025.Modules
                         return true;
                     }
                 }
-                catch (Exception ex)
-                {
-                    MessageBox.Show(ex.Message, "Error Opening Database", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    return false;
-                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Error Opening Database", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
             }
         }
 
@@ -1162,11 +1179,11 @@ namespace RogStock2025.Modules
             SqlDataAdapter DADStock;
             DataSet DSTStock;
 
-
-            using (SQLConnStock = new SqlConnection(CNST_STR_ODBC))
+            try
             {
-                try
+                using (SQLConnStock = new SqlConnection(CNST_STR_ODBC))
                 {
+
                     SQLConnStock.Open();
                     //load stock items
                     SQLCmdStock = new SqlCommand("SELECT * FROM " + CNST_STR_STOCK_ITEMS + ";", SQLConnStock);
@@ -1183,14 +1200,14 @@ namespace RogStock2025.Modules
                         }
                     }
                 }
-                catch (Exception ex)
-                {
-                    MessageBox.Show(ex.Message, "Error Opening Database", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    return false;
-                }
-
-                return true;
             }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Error Opening Database", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
+            }
+
+            return true;
         }
 
         public static int GetLocationQty(string strLocation)
@@ -1208,9 +1225,9 @@ namespace RogStock2025.Modules
                 DataSet DSTStock;
 
 
-                using (SQLConnStock = new SqlConnection(CNST_STR_ODBC))
+                try
                 {
-                    try
+                    using (SQLConnStock = new SqlConnection(CNST_STR_ODBC))
                     {
                         SQLConnStock.Open();
                         //load stock items
@@ -1228,15 +1245,15 @@ namespace RogStock2025.Modules
                             }
                         }
                     }
-                    catch (Exception ex)
-                    {
-                        MessageBox.Show(ex.Message, "Error Opening Database", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                        return 0;
-                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(ex.Message, "Error Opening Database", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return 0;
+                }
 
                     return Convert.ToInt16(DSTStock.Tables[CNST_STR_STOCK_LOC].Rows[0]["LOC_Qty"]);
                 }
-            }
         }
         //class end
     }

@@ -51,6 +51,8 @@ namespace RogStock2025.Screens
         bool blnLoading = false;
         bool blnOk = false;
         bool blnShow = true;
+        Pen penTemp;
+
 
         //holds current item id used if record deleted
         string strItemID = "";
@@ -88,24 +90,24 @@ namespace RogStock2025.Screens
 
         private void ActivateLocationComboBox()
         {
+            /*
+                     Created 27/02/2025 By Roger Williams
+
+                     - Populate combobox
+                     - Get item description
+
+             */
             strItemID = this.CMBLOT_ItemID.Text;
             this.CMBLOT_Nbr.Enabled = false;
             this.CMBLOT_Location.Enabled = false;
 
-            //if (this.CMBLOT_ItemID.SelectedIndex != -1)
-            //{
-                //if stock items available
-                //if (this.CMBLOT_ItemID.Items.Count > 0)
-                //{
-                    //enable location combobox
-                    this.CMBLOT_Location.Enabled = true;
-                    //populate locations for item list
-                    Modules.clsData.PopulateComboBoxes(this.CMBLOT_Location, Modules.clsData.CNST_STR_STOCK_LOC, "LOC_ItemID", this.CMBLOT_ItemID.Text, "", "", "");
-                    //populate locations for item list
-                    GetStockDescription();
-              //  }
-          //  }
-        }
+            //enable location combobox
+            this.CMBLOT_Location.Enabled = true;
+            //populate locations for item list
+            Modules.clsData.PopulateComboBoxes(this.CMBLOT_Location, Modules.clsData.CNST_STR_STOCK_LOC, "LOC_ItemID", this.CMBLOT_ItemID.Text, "", "", "");
+            //populate locations for item list
+            GetStockDescription();
+            }
 
         //data
         private void GetStockDescription()
@@ -188,7 +190,7 @@ namespace RogStock2025.Screens
             {
                 SQLTran = SQLConn.BeginTransaction();
                 SQLCmd.Transaction = SQLTran;
-                SQLCmd.CommandText = "INSERT INTO " + Modules.clsData.CNST_STR_LOT_TRN + " (LOTT_ItemID, LOTT_Nbr, LOTT_Qty, LOTT_Location, LOTT_Operation) " +
+                SQLCmd.CommandText = "INSERT INTO " + Modules.clsData.CNST_STR_LOTTRN + " (LOTT_ItemID, LOTT_Nbr, LOTT_Qty, LOTT_Location, LOTT_Operation) " +
                                      "VALUES ('" + this.CMBLOT_ItemID.Text + "'," + this.CMBLOT_Nbr.Text + "," + this.NUDLOT_Qty.Value + ",'" + this.CMBLOT_Location.Text + "','" + Modules.clsData.CNST_STR_OPERATION_DELETE + "');";
                 //write LOT TRN record
                 SQLCmd.ExecuteNonQuery();
@@ -254,38 +256,12 @@ namespace RogStock2025.Screens
                 {
                     intBoolean = this.CHK_LOT_NonNet.Checked == true ? -1 : 0;
 
-                    //save data to database
-                    //if (blnNew)
-                    //{
-                    //    //if creating a new record without loading any others before hand
-                    //    if (this.SQLConn is null)
-                    //    {
-                    //        this.SQLConn = new SqlConnection(Modules.clsData.CNST_STR_ODBC);
-                    //        SQLConn.Open();
-                    //        this.SQLCmd = new SqlCommand("INSERT INTO " + Modules.clsData.CNST_STR_STOCK_LOT + " (LOT_ItemID, LOT_Qty, LOT_NonNet) " +
-                    //                         "VALUES ('" + this.CMBLOT_ItemID.Text + "','" + this.CMBLOT_Nbr.Text + "'," + this.NUDLOT_Qty.Value + ",'" + this.TXTLOT_Desc.Text + "'," + intBoolean + ");", this.SQLConn);
-                    //    }
-                    //    else
-                    //    {
-                    //        SQLCmd.CommandText = "INSERT INTO " + Modules.clsData.CNST_STR_STOCK_LOT + " (LOT_ItemID, LOT_LOTation, LOT_Qty, LOT_Description, LOT_NonNet) " +
-                    //                             "VALUES ('" + this.CMBLOT_ItemID.Text + "','" + this.CMBLOT_Nbr.Text + "'," + this.NUDLOT_Qty.Value + ",'" + this.TXTLOT_Desc.Text + "'," + intBoolean + ");";
-                    //    }
-                    //}
-                    //   else
-                    //   {
                     //if existing record check something to save!
                     if (this.DSTLOT.Tables[Modules.clsData.CNST_STR_STOCK_LOT].GetChanges() == null)
                     {
                         MessageBox.Show("Error Nothing Changed", "Nothing To Save!", MessageBoxButtons.OK, MessageBoxIcon.Error);
                         return;
                     }
-
-                    //   }
-                    //populate TRN struct
-                    //TRNLot.strLOT_ItemID = this.CMBLOT_ItemID.Text;
-                    //TRNLot.intLOT_Qty = this.NUDLOT_Qty.Value;
-                    //TRNLot.intLOT_Nbr = Convert.ToInt16(this.CMBLOT_Nbr.Text);
-                    //TRNLot.strLOT_Operation = Modules.clsData.CNST_STR_OPERATION_ADJUST;
 
                     //start transaction
                     SQLTran = SQLConn.BeginTransaction();
@@ -294,7 +270,7 @@ namespace RogStock2025.Screens
                     SQLCmd.CommandText = "UPDATE " + Modules.clsData.CNST_STR_STOCK_LOT + " SET LOT_Qty = " + this.NUDLOT_Qty.Value + ", LOT_NonNet = " + intBoolean + " WHERE LOT_ID = " + this.CMBLOT_Nbr.Text + ";";
                     SQLCmd.ExecuteNonQuery();
                     //write LOT TRN record
-                    SQLCmd.CommandText = "INSERT INTO " + Modules.clsData.CNST_STR_LOT_TRN + " (LOTT_ItemID, LOTT_Nbr, LOTT_Qty, LOTT_Location, LOTT_Operation) " +
+                    SQLCmd.CommandText = "INSERT INTO " + Modules.clsData.CNST_STR_LOTTRN + " (LOTT_ItemID, LOTT_Nbr, LOTT_Qty, LOTT_Location, LOTT_Operation) " +
                                          "VALUES ('" + this.CMBLOT_ItemID.Text + "'," + this.CMBLOT_Nbr.Text + "," + this.NUDLOT_Qty.Value + ",'" + this.CMBLOT_Location.Text + "','" + Modules.clsData.CNST_STR_OPERATION_ADJUST + "');";
                     SQLCmd.ExecuteNonQuery();
                     //commit changes
@@ -463,7 +439,7 @@ namespace RogStock2025.Screens
                 this.DADLOT = new SqlDataAdapter(SQLCmd);
                 this.DADLOT.Fill(this.DSTLOT, Modules.clsData.CNST_STR_STOCK_LOT);
                 //populate combbox with available item ids
-                Modules.clsData.PopulateComboBoxes(this.CMBLOT_ItemID, Modules.clsData.CNST_STR_STOCK_LOT, "", "", "", "", "");
+                Modules.clsData.PopulateComboBoxes(this.CMBLOT_ItemID, Modules.clsData.CNST_STR_STOCK_ITEMS, "", "", "", "", "");
 
                 blnShow = this.CMBLOT_ItemID.Items.Count != 0;
                 BindForm();
@@ -487,6 +463,16 @@ namespace RogStock2025.Screens
 
         private void frmLotMaintenance_Load(object sender, EventArgs e)
         {
+            /*
+                     Created 25/02/2025 By Roger Williams
+
+                     - Sets pen for paint event
+                     - Inits SQL connection
+                     - Populates combobox
+
+             */
+            penTemp = new Pen(Color.Black, 1);
+            penTemp.Color = Color.Black;
 
             if (Modules.clsData.CheckForStockItems())
             {
@@ -494,6 +480,7 @@ namespace RogStock2025.Screens
                 {
                     ResetForm("", false);
                     InitData();
+                    this.LocationChanged += Modules.clsView.FormLocationChanged;
                 }
                 else
                 {
@@ -517,20 +504,18 @@ namespace RogStock2025.Screens
 
               */
 
-            Graphics grpTemp;
-            Pen penTemp;
-
-            grpTemp = this.CreateGraphics();
-
             //draw lines
-            penTemp = new Pen(Color.Black, 1);
-            penTemp.Color = Color.Black;
-            grpTemp.DrawLine(penTemp, 0, 60, this.Width, 60);
-            grpTemp.DrawLine(penTemp, 0, 200, this.Width, 200);
+            e.Graphics.DrawLine(penTemp, 0, 60, this.Width, 60);
+            e.Graphics.DrawLine(penTemp, 0, 200, this.Width, 200);
         }
 
         private void BTNClose_Click(object sender, EventArgs e)
         {
+            /*
+                     Created 25/02/2025 By Roger Williams
+
+
+             */
             try
             {
                 DSTLOT.Clear();
@@ -538,18 +523,30 @@ namespace RogStock2025.Screens
             }
             catch (Exception ex)
             {
+                //ignore any errors as closing
             }
+
+            Modules.clsView.RemoveFromOpenForms(this.ParentForm, this.Text);
             this.Close();
         }
 
         private void BTNSave_Click(object sender, EventArgs e)
         {
+            /*
+                     Created 25/02/2025 By Roger Williams
+
+
+             */
             SaveRecord();
         }
 
         private void BTNNew_Click(object sender, EventArgs e)
         {
-            //Modules.clsView.EnableDisableForm(this, CNST_STR_FIRSTCONTROL, true);
+            /*
+                     Created 25/02/2025 By Roger Williams
+
+
+             */
             ResetForm(CNST_STR_FIRSTCONTROL, true);
             //add new blank record
             this.BNSLOT.AddNew();
@@ -559,6 +556,12 @@ namespace RogStock2025.Screens
 
         private void BTNUndo_Click(object sender, EventArgs e)
         {
+            /*
+                     Created 25/02/2025 By Roger Williams
+
+
+             */
+
             //undo changes
             if (this.DSTLOT.Tables[Modules.clsData.CNST_STR_STOCK_LOT].GetChanges() != null)
             {
@@ -572,44 +575,16 @@ namespace RogStock2025.Screens
 
         private void BTNDelete_Click(object sender, EventArgs e)
         {
+            /*
+                     Created 25/02/2025 By Roger Williams
+
+
+             */
 
             if (MessageBox.Show("Delete Record?", "Delete", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation, MessageBoxDefaultButton.Button2) == DialogResult.Yes)
             {
                 DeleteRecord();
             }
-        }
-
-        private void CMBLOT_ItemID_TextUpdate(object sender, EventArgs e)
-        {
-            ///*
-            //    Created 26/02/2025 By Roger Williams
-
-            //    makes sure item id text is in the list
-
-            //*/
-
-            //bool blnFound = false;
-
-
-            //foreach (object objItem in this.CMBLOT_ItemID.Items)
-            //{
-            //    if (objItem.ToString() != CMBLOT_ItemID.Text)
-            //    {
-            //        blnFound = true;
-            //        break;
-            //    }
-            //}
-
-            //if (blnFound)
-            //{
-            //    MessageBox.Show("Item Id Not In List", "Invalid Item ID", MessageBoxButtons.OK, MessageBoxIcon.Stop);
-            //    this.CMBLOT_ItemID.Text = strItemID;
-            //}
-            //else
-            //{
-            //    strItemID = this.CMBLOT_ItemID.Text;
-            //    this.TXTHidden.Text = strItemID;
-            //}
         }
 
         private void CMBLOT_ItemID_SelectedValueChanged(object sender, EventArgs e)
@@ -644,6 +619,13 @@ namespace RogStock2025.Screens
 
         private void CMBLOT_Location_SelectedValueChanged(object sender, EventArgs e)
         {
+            /*
+                     Created 25/02/2025 By Roger Williams
+
+                     - Populate combobox
+                     - Check for lots
+             */
+
             blnOk = true;
             Modules.clsData.PopulateComboBoxes(this.CMBLOT_Nbr, Modules.clsData.CNST_STR_STOCK_LOT, "LOT_Location", this.CMBLOT_Location.Text, "", "", "");
 
@@ -659,73 +641,15 @@ namespace RogStock2025.Screens
             }
         }
 
-        private void CMBLOT_Nbr_TextUpdate(object sender, EventArgs e)
-        {
-            ///*
-            //        Created 26/02/2025 By Roger Williams
-
-            //        makes sure lot text is in the list
-
-            //*/
-
-            //bool blnFound = false;
-
-
-            //foreach (object objItem in this.CMBLOT_Nbr.Items)
-            //{
-            //    if (objItem.ToString() != CMBLOT_Nbr.Text)
-            //    {
-            //        blnFound = true;
-            //        break;
-            //    }
-            //}
-
-            //if (blnFound)
-            //{
-            //    MessageBox.Show("Lot Number Not In List", "Invalid Item ID", MessageBoxButtons.OK, MessageBoxIcon.Stop);
-            //    this.CMBLOT_Nbr.Text = strItemID;
-            //}
-            //else
-            //{
-            //    strItemID = this.CMBLOT_Nbr.Text;
-            //    this.TXTHidden.Text = strItemID;
-            //}
-        }
-
-        private void CMBLOT_Location_TextUpdate(object sender, EventArgs e)
-        {
-            /*
-                    Created 26/02/2025 By Roger Williams
-
-                    makes sure item id text is in the list
-
-            */
-
-
-            //foreach (object objItem in this.CMBLOC_ItemID.Items)
-            //{
-            //    if (objItem.ToString() != CMBLOC_ItemID.Text)
-            //    {
-            //        blnFound = true;
-            //        break;
-            //    }
-            //}
-
-            //if (blnFound)
-            //{
-            //    MessageBox.Show("Item ID Not In List", "Invalid Item ID", MessageBoxButtons.OK, MessageBoxIcon.Stop);
-            //    this.CMBLOC_ItemID.Text = strItemID;
-            //}
-            //else
-            //{
-            //    strItemID = this.CMBLOC_ItemID.Text;
-            //    this.TXTHidden.Text = strItemID;
-            //}
-        }
-
         private void CMBLOT_Location_Leave(object sender, EventArgs e)
         {
-          if (!blnOk)
+            /*
+                     Created 25/02/2025 By Roger Williams
+
+                     If typed value exists in list check for lots
+             */
+
+            if (!blnOk)
             { 
             if (Modules.clsView.ValueInCombobox(this.CMBLOT_Location, this.CMBLOT_Location.Text))
             {
@@ -749,6 +673,13 @@ namespace RogStock2025.Screens
 
         private void CMBLOT_Nbr_Leave(object sender, EventArgs e)
         {
+            /*
+                     Created 25/02/2025 By Roger Williams
+
+                     Check typed value exists in list
+
+             */
+
             if (!blnOk)
             {
                 Modules.clsView.ValueInCombobox(this.CMBLOT_Nbr, this.CMBLOT_Nbr.Text);
@@ -759,6 +690,12 @@ namespace RogStock2025.Screens
 
         private void CMBLOT_ItemID_Leave(object sender, EventArgs e)
         {
+            /*
+                     Created 25/02/2025 By Roger Williams
+
+                     Check typed value exists in list
+
+             */
             if (!blnOk)
             {
                 if (Modules.clsView.ValueInCombobox(this.CMBLOT_ItemID, this.CMBLOT_ItemID.Text) == false)
@@ -777,6 +714,12 @@ namespace RogStock2025.Screens
 
         private void frmLotMaintenance_Shown(object sender, EventArgs e)
         {
+            /*
+                     Created 25/02/2025 By Roger Williams
+
+                     If no lots rcords close form
+
+             */
             if (blnShow == false)
             {
                 SQLConn.Close();

@@ -136,7 +136,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(517, 128);
+            this.ClientSize = new System.Drawing.Size(505, 128);
             this.Controls.Add(this.TXTSTKP_Desc);
             this.Controls.Add(this.LBLLOC_Desc);
             this.Controls.Add(this.BTNDelete);
@@ -149,8 +149,8 @@
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.Fixed3D;
             this.MaximizeBox = false;
             this.Name = "frmProductFamilyMaintenance";
-            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "Product Family Maintenance";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
+            this.Text = "Stock Product Family Maintenance";
             this.Load += new System.EventHandler(this.frmProductFamilyMaintenance_Load);
             this.Paint += new System.Windows.Forms.PaintEventHandler(this.frmProductFamilyMaintenance_Paint);
             this.ResumeLayout(false);

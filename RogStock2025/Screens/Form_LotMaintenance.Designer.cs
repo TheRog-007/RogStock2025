@@ -57,7 +57,6 @@
             this.CMBLOT_Nbr.Size = new System.Drawing.Size(200, 21);
             this.CMBLOT_Nbr.TabIndex = 2;
             this.CMBLOT_Nbr.Tag = "1";
-            this.CMBLOT_Nbr.TextUpdate += new System.EventHandler(this.CMBLOT_Nbr_TextUpdate);
             this.CMBLOT_Nbr.SelectedValueChanged += new System.EventHandler(this.CMBLOT_Nbr_SelectedValueChanged);
             this.CMBLOT_Nbr.Leave += new System.EventHandler(this.CMBLOT_Nbr_Leave);
             // 
@@ -146,7 +145,6 @@
             this.CMBLOT_ItemID.Size = new System.Drawing.Size(304, 21);
             this.CMBLOT_ItemID.TabIndex = 0;
             this.CMBLOT_ItemID.Tag = "1";
-            this.CMBLOT_ItemID.TextUpdate += new System.EventHandler(this.CMBLOT_ItemID_TextUpdate);
             this.CMBLOT_ItemID.SelectedValueChanged += new System.EventHandler(this.CMBLOT_ItemID_SelectedValueChanged);
             this.CMBLOT_ItemID.Leave += new System.EventHandler(this.CMBLOT_ItemID_Leave);
             // 
@@ -209,9 +207,8 @@
             this.LBLSTKD_Desc.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.LBLSTKD_Desc.Location = new System.Drawing.Point(10, 37);
             this.LBLSTKD_Desc.Name = "LBLSTKD_Desc";
-            this.LBLSTKD_Desc.Size = new System.Drawing.Size(46, 17);
+            this.LBLSTKD_Desc.Size = new System.Drawing.Size(0, 17);
             this.LBLSTKD_Desc.TabIndex = 48;
-            this.LBLSTKD_Desc.Text = "label1";
             // 
             // LBLLocationQty
             // 
@@ -241,7 +238,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(709, 254);
+            this.ClientSize = new System.Drawing.Size(696, 250);
             this.Controls.Add(this.LBLTimeDate);
             this.Controls.Add(this.LBLTotalLotQtys);
             this.Controls.Add(this.LBLLocationQty);
@@ -264,7 +261,7 @@
             this.MaximizeBox = false;
             this.Name = "frmLotMaintenance";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "Lot Maintenance - Edit Only";
+            this.Text = "Stock Lot Maintenance";
             this.Load += new System.EventHandler(this.frmLotMaintenance_Load);
             this.Shown += new System.EventHandler(this.frmLotMaintenance_Shown);
             this.Paint += new System.Windows.Forms.PaintEventHandler(this.frmLotMaintenance_Paint);

@@ -48,7 +48,7 @@
             this.BTNUndo.Location = new System.Drawing.Point(184, 476);
             this.BTNUndo.Name = "BTNUndo";
             this.BTNUndo.Size = new System.Drawing.Size(75, 23);
-            this.BTNUndo.TabIndex = 22;
+            this.BTNUndo.TabIndex = 4;
             this.BTNUndo.Text = "Undo";
             this.BTNUndo.UseVisualStyleBackColor = true;
             this.BTNUndo.Click += new System.EventHandler(this.BTNUndo_Click);
@@ -60,9 +60,8 @@
             this.CMBSTKI_ItemID.MaxLength = 50;
             this.CMBSTKI_ItemID.Name = "CMBSTKI_ItemID";
             this.CMBSTKI_ItemID.Size = new System.Drawing.Size(304, 21);
-            this.CMBSTKI_ItemID.TabIndex = 12;
+            this.CMBSTKI_ItemID.TabIndex = 0;
             this.CMBSTKI_ItemID.Tag = "1";
-            this.CMBSTKI_ItemID.TextUpdate += new System.EventHandler(this.CMBSTKI_ItemID_TextUpdate);
             this.CMBSTKI_ItemID.SelectedValueChanged += new System.EventHandler(this.CMBSTKI_ItemID_SelectedValueChanged);
             this.CMBSTKI_ItemID.Leave += new System.EventHandler(this.CMBSTKI_ItemID_Leave);
             // 
@@ -81,17 +80,17 @@
             this.BTNClose.Location = new System.Drawing.Point(649, 475);
             this.BTNClose.Name = "BTNClose";
             this.BTNClose.Size = new System.Drawing.Size(75, 23);
-            this.BTNClose.TabIndex = 26;
+            this.BTNClose.TabIndex = 5;
             this.BTNClose.Text = "Close";
             this.BTNClose.UseVisualStyleBackColor = true;
             this.BTNClose.Click += new System.EventHandler(this.BTNClose_Click);
             // 
             // BTNSave
             // 
-            this.BTNSave.Location = new System.Drawing.Point(45, 476);
+            this.BTNSave.Location = new System.Drawing.Point(13, 476);
             this.BTNSave.Name = "BTNSave";
             this.BTNSave.Size = new System.Drawing.Size(75, 23);
-            this.BTNSave.TabIndex = 21;
+            this.BTNSave.TabIndex = 3;
             this.BTNSave.Text = "Save";
             this.BTNSave.UseVisualStyleBackColor = true;
             this.BTNSave.Click += new System.EventHandler(this.BTNSave_Click);
@@ -127,9 +126,8 @@
             this.DGVLocations.MultiSelect = false;
             this.DGVLocations.Name = "DGVLocations";
             this.DGVLocations.Size = new System.Drawing.Size(722, 150);
-            this.DGVLocations.TabIndex = 53;
+            this.DGVLocations.TabIndex = 1;
             this.DGVLocations.Click += new System.EventHandler(this.DGVLocations_Click);
-            this.DGVLocations.DoubleClick += new System.EventHandler(this.DGVLocations_DoubleClick);
             // 
             // DGVLots
             // 
@@ -141,7 +139,7 @@
             this.DGVLots.MultiSelect = false;
             this.DGVLots.Name = "DGVLots";
             this.DGVLots.Size = new System.Drawing.Size(722, 150);
-            this.DGVLots.TabIndex = 55;
+            this.DGVLots.TabIndex = 2;
             // 
             // label1
             // 
@@ -159,15 +157,14 @@
             this.LBLSTKD_Desc.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.LBLSTKD_Desc.Location = new System.Drawing.Point(11, 41);
             this.LBLSTKD_Desc.Name = "LBLSTKD_Desc";
-            this.LBLSTKD_Desc.Size = new System.Drawing.Size(46, 17);
+            this.LBLSTKD_Desc.Size = new System.Drawing.Size(0, 17);
             this.LBLSTKD_Desc.TabIndex = 56;
-            this.LBLSTKD_Desc.Text = "label1";
             // 
             // frmAdjustQuantity
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(766, 506);
+            this.ClientSize = new System.Drawing.Size(742, 506);
             this.Controls.Add(this.LBLSTKD_Desc);
             this.Controls.Add(this.DGVLots);
             this.Controls.Add(this.label1);

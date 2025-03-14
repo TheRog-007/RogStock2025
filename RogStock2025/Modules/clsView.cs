@@ -1,10 +1,10 @@
-﻿using RogStock2025.Forms;
-using RogStock2025.Screens;
+﻿using RogStock2025.Screens;
 using System;
 using System.Collections.Generic;
 using System.Windows.Forms;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.Tab;
 using System.Drawing;
+using System.Diagnostics;
 /*
    Created 17/02/2025 By Roger Williams
 
@@ -20,142 +20,270 @@ namespace RogStock2025.Modules
 
         //used for readonly datagrid columns
         public static Color CNST_INT_READONLYCOLUMNSCOLOUR = Color.LightGray; // .DarkGray;
+        public static string CNST_STR_OPENFORMSCONTROL = "TSCMBOpenForms";
 
 
-       //formcollection->openforms
-       public static void OpenForm(string strWhat)
+        public static void RemoveFromOpenForms(Form frmTemp, string strText)
+        {
+            /*
+             Created 10/03/2025 By Roger Williams
+         
+             remove from open forms combobox on the main form
+             hides sidebar
+            
+             VARS
+
+             frmTemp        - main menu
+             strText        - text to remove
+
+             Note: also makes sure not duplicating entires
+
+            */
+
+            Control[] aryTemp;
+            ToolStrip TLSTemp = null;
+            ToolStripComboBox CMBTemp2 = null;
+
+            aryTemp = frmTemp.Controls.Find("TLSMenu", true);
+            //TSCMBOpenForms
+            foreach (Control ctlTemp in aryTemp)
+            {
+                if (ctlTemp is ToolStrip)
+                {
+                    TLSTemp = (ToolStrip)ctlTemp;
+                    break;
+                }
+            }
+
+            var CMBTemp = TLSTemp.Items.Find(CNST_STR_OPENFORMSCONTROL, true);
+
+            if (CMBTemp != null)
+            {
+                CMBTemp2 = (ToolStripComboBox)CMBTemp[0];
+                //remove if already exists
+                CMBTemp2.Items.Remove(strText);
+                CMBTemp2.Sorted = true;
+                TLSTemp.Visible = false;
+            }
+        }
+        public static void AddToOpenForms(Form frmTemp, string strText)
+        {
+            /*
+             Created 10/03/2025 By Roger Williams
+         
+             stores form name in open forms combobox on the main form
+             hides sidebar
+            
+             VARS
+
+             frmTemp        - main menu
+             strText        - text to add
+
+             Note: also makes sure not duplicating entires
+
+            */
+
+            Control[] aryTemp;
+            ToolStrip TLSTemp = null;
+            ToolStripComboBox CMBTemp2 = null;
+
+            aryTemp = frmTemp.Controls.Find("TLSMenu", true);
+            //TSCMBOpenForms
+            foreach (Control ctlTemp in aryTemp)
+            {
+                if (ctlTemp is ToolStrip)
+                {
+                    TLSTemp = (ToolStrip)ctlTemp;
+                    break;
+                }
+            }
+
+            var CMBTemp = TLSTemp.Items.Find(CNST_STR_OPENFORMSCONTROL, true);
+
+            if (CMBTemp != null)
+            {
+                CMBTemp2 = (ToolStripComboBox)CMBTemp[0];
+                //remove if already exists
+                CMBTemp2.Items.Remove(strText);
+                CMBTemp2.Items.Add(strText);
+                CMBTemp2.Sorted = true;
+                TLSTemp.Visible = false;
+            }
+        }
+
+        public static void OpenForm(string strWhat)
         {
             /*
                Created 17/02/2025 By Roger Williams
 
-               opens form 
+               opens form adds to open forms combobox sets as MDI child
 
             */
-            frmStockItems frmTempStockItems;
-            frmLotMaintenance frmTempLotMaintenance;
-            frmLocMaintenance frmTempLocMaintenance;
-            frmAdjustQuantity frmTempAdjustQuantity;
-            frmUOMMaintenance frmTempUOMMaintenance;
-            frmProductFamilyMaintenance frmTempProductFamilyMaintenance;
-            frmUseStock frmTempUseStock;
-            frmRenameLocation frmTempRenameLocation;
-            frmUOMMassReplace frmTempUOMMassReplace;
-            frmProductFamilyMassReplace frmTempProductFamilyMassReplace;
+       
+            Form frmTemp = null;
+            Form frmMainTemp = null;
 
+            //first make sure form not already open
+            foreach (Form frmFind in Application.OpenForms)
+            {
+                if (frmFind.Text == strWhat)
+                {
+                    return;
+                }
+            }
 
             switch (strWhat)
             {
                 case "Stock Items Maintenance":
-                    frmTempStockItems = new frmStockItems();
-                    frmTempStockItems.Visible = true;
-                break;
+                    frmTemp = new frmStockItems();
+                    break;
 
                 case "Stock Lot Maintenance":
-                    frmTempLotMaintenance = new frmLotMaintenance();
-                    frmTempLotMaintenance.Visible = true;
+                    frmTemp = new frmLotMaintenance();
                     break;
 
                 case "Stock Location Maintenance":
-                    frmTempLocMaintenance = new frmLocMaintenance();
-                    frmTempLocMaintenance.Visible = true;
-                    break;
-                case "Stock Adjust Quantity":
-                    frmTempAdjustQuantity = new frmAdjustQuantity();
-                    frmTempAdjustQuantity.Visible = true;
+                    frmTemp= new frmLocMaintenance();
                     break;
                 case "Stock UOM Maintenance":
-                    frmTempUOMMaintenance = new frmUOMMaintenance();
-                    frmTempUOMMaintenance.Visible = true;
+                    frmTemp= new frmUOMMaintenance();
                     break;
                 case "Stock Product Family Maintenance":
-                    frmTempProductFamilyMaintenance = new frmProductFamilyMaintenance();
-                    frmTempProductFamilyMaintenance.Visible = true;
+                    frmTemp= new frmProductFamilyMaintenance();
+                    break;
+                //operations
+                case "Adjust Quantity":
+                    frmTemp = new frmAdjustQuantity();
                     break;
                 case "Use Stock":
-                    frmTempUseStock = new frmUseStock();
-                    frmTempUseStock.Visible = true;
+                    frmTemp= new frmUseStock();
                     break;
-                case "Stock Rename Location":
-                    frmTempRenameLocation = new frmRenameLocation();
-                    frmTempRenameLocation.Visible = true;
+                case "Rename Location":
+                    frmTemp= new frmRenameLocation();
                     break;
-                case "Stock UOM Mass Replace":
-                    frmTempUOMMassReplace = new frmUOMMassReplace();
-                    frmTempUOMMassReplace.Visible = true;
+                case "UOM Mass Replace":
+                    frmTemp= new frmUOMMassReplace();
                     break;
-                case "Stock Product Family Mass Replace":
-                    frmTempProductFamilyMassReplace = new frmProductFamilyMassReplace();
-                    frmTempProductFamilyMassReplace.Visible = true;
+                case "Product Family Mass Replace":
+                    frmTemp= new frmProductFamilyMassReplace();
+                    break;
+                //reports
+                case "UOM Listing":
+                    frmTemp = new frmReportUOMListing();
+                    break;
+                case "Stock Item Listing":
+                    frmTemp = new frmReportStockItems();
+                    break;
+                case "Product Family Listing":
+                      frmTemp = new frmReportProductFamilyListing();
+                    break;
+                case "Locations Listing":
+                    frmTemp = new frmReportLocations();
+                    break;
+                case "Lots Listing":
+                    frmTemp = new frmReportLots();
+                    break;
+                case "Location Transactions":
+                    frmTemp = new frmReportLocTRN();
+                    break;
+                case "Lot Transactions":
+                    frmTemp = new frmReportLotTRN();
                     break;
             }
 
+            if (frmTemp != null)
+            {
+                foreach (Form frmFind in Application.OpenForms)
+                {
+                    if (frmFind.Name  == "frmMain")
+                    {
+                        frmTemp.MdiParent = frmFind;
+                        //add to open form combobox
+                        AddToOpenForms(frmFind, frmTemp.Text);
+                        //hide sidebar
+                        frmMainTemp = frmFind;
+                        frmMainTemp.Controls["TLSMenu"].Visible = false;
+                        break;
+                    }
+                }
 
+                //position form
+                frmTemp.StartPosition = FormStartPosition.Manual;
+                frmTemp.Left = 50;
+                frmTemp.Top = 5;
+                frmTemp.Visible = true;
+                frmTemp.Text = strWhat;
+            }
         }
-        public static void WindowMenuItemClickHandler(object sender, EventArgs e)
+
+        public static void FormLocationChanged(object sender, EventArgs e)
         {
             /*
-                 Created 17/02/2025 By Roger Williams
+               Created 13/03/2025 By Roger Williams
 
-                 handles menu item click
+               Stops form being moved over show menu button!
+
+            */
+            Form frmTemp = (Form)sender;
+            
+            if (frmTemp.Left < 20)
+            {
+                frmTemp.Left = 20;
+            }
+        }
+
+        public static void OpenSelectedForm(string strForm)
+        {
+            /*
+               Created 10/03/2025 By Roger Williams
+
+               shows the form in strForm
 
             */
 
-            sender = sender;
-        }
-        public static void RemoveFromWindowMenu(string strWhat)
-        {
-            /*
-             Created 17/02/2025 By Roger Williams
 
-             removes item from Window menu
-
-            */
-
-            int intNum = 0;
-            ToolStripMenuItem MNUTemp;
-            MenuStrip MNUMain;
-
-            MNUMain = (MenuStrip)Screens.frmMain.ActiveForm.Controls["MNUMain"];
-            intNum = MNUMain.Items.IndexOf(MNUMain.Items[strWhat]);
-
-            if (intNum != -1)
+            foreach (Form frmTemp in Application.OpenForms)
             {
-                MNUMain.Items.RemoveAt(intNum);
+                if (frmTemp.Text == strForm)
+                {
+                    frmTemp.BringToFront();
+                }
             }
+
         }
-        public static void AddToWindowMenu(string strWhat)
-        {
-            /*
-             Created 17/02/2025 By Roger Williams
-         
-             stores form name in open forms menu 
-            */
-            ToolStripMenuItem MNUTemp;
-            ToolStripItem MNUTemp1;
-            MenuStrip MNUMain;
-            int intNum = 0;
+            //public static void WindowMenuItemClickHandler(object sender, EventArgs e)
+            //{
+            //    /*
+            //         Created 17/02/2025 By Roger Williams
 
-            //see if already exists
-            MNUMain = (MenuStrip)Application.OpenForms["frmMain"].Controls["MNUMain"];
-            MNUTemp1 = MNUMain.Items[strWhat];
+            //         handles menu item click
 
-            if (MNUTemp1 is null)
-            {
-                MNUTemp = new ToolStripMenuItem();
-                MNUTemp.Text = strWhat;
-                MNUTemp.Click += new EventHandler(Modules.clsView.WindowMenuItemClickHandler);
-                //get Window menu item
-                MNUTemp1 = MNUMain.Items["MNUWindow"];
-                intNum = MNUMain.Items.IndexOf(MNUTemp1);
+            //    */
 
-                //add new item to it
-                MNUMain.Items.Insert(intNum, MNUTemp);
-            }
-            else
-            {
-                return;
-            }
-        }
+            //    sender = sender;
+            //}
+            //public static void RemoveFromWindowMenu(string strWhat)
+            //{
+            //    /*
+            //     Created 17/02/2025 By Roger Williams
+
+            //     removes item from Window menu
+
+            //    */
+
+            //    int intNum = 0;
+            //    ToolStripMenuItem MNUTemp;
+            //    MenuStrip MNUMain;
+
+            //    MNUMain = (MenuStrip)Screens.frmMain.ActiveForm.Controls["MNUMain"];
+            //    intNum = MNUMain.Items.IndexOf(MNUMain.Items[strWhat]);
+
+            //    if (intNum != -1)
+            //    {
+            //        MNUMain.Items.RemoveAt(intNum);
+            //    }
+            //}
+
         public static void EnableDisableForm(Form frmTemp, string strFirstControl, bool blnEnable)
         {
             /*
@@ -178,7 +306,7 @@ namespace RogStock2025.Modules
                 }
                 catch (Exception ex)
                 {
-                    //Whoops!
+                    //Whoops! - ignore only here if looking for a property a control does not have
                 }
             }
 
@@ -218,43 +346,46 @@ namespace RogStock2025.Modules
 
                     for (intNum = 0; intNum < tabTemp.TabPages.Count; intNum++)
                     {
+                        foreach (Control ctlTemp2 in tabTemp.TabPages[intNum].Controls)
+                        { 
                         try
                         {
-                            if (ctlTemp is ComboBox || ctlTemp is TextBox)
+                            if (ctlTemp2 is ComboBox || ctlTemp2 is TextBox)
                             {
-                                ctlTemp.Text = "";
+                                ctlTemp2.Text = "";
                             }
-                            if (ctlTemp is CheckBox)
+                            if (ctlTemp2 is CheckBox)
                             {
-                                CHKTemp = (CheckBox)ctlTemp;
+                                CHKTemp = (CheckBox)ctlTemp2;
                                 CHKTemp.Checked = false;
                             }
-                            if (ctlTemp is RadioButton)
+                            if (ctlTemp2 is RadioButton)
                             {
-                                RBTNTemp = (RadioButton)ctlTemp;
+                                RBTNTemp = (RadioButton)ctlTemp2;
                                 RBTNTemp.Checked = false;
                             }
-                            if (ctlTemp is ListView)
+                            if (ctlTemp2 is ListView)
                             {
-                                LSTTemp = (ListView)ctlTemp;
+                                LSTTemp = (ListView)ctlTemp2;
                                 LSTTemp.Items.Clear();
                             }
-                            if (ctlTemp is TreeView)
+                            if (ctlTemp2 is TreeView)
                             {
-                                TRVTemp = (TreeView)ctlTemp;
+                                TRVTemp = (TreeView)ctlTemp2;
                                 TRVTemp.Nodes.Clear();
                             }
-                            if (ctlTemp is NumericUpDown)
+                            if (ctlTemp2 is NumericUpDown)
                             {
-                                NUDTemp = (NumericUpDown)ctlTemp;
+                                NUDTemp = (NumericUpDown)ctlTemp2;
                                 NUDTemp.Value = NUDTemp.Minimum;
                             }
                         }
                         catch (Exception ex)
                         {
-                            //whoops!
+                            //whoops! - ignore only here if looking for a property a control does not have
                         }
                     }
+                }
                 }    
                 
                 try
@@ -295,7 +426,7 @@ namespace RogStock2025.Modules
                 }
                 catch (Exception ex)
                 {
-                    //whoops!
+                    //whoops! - ignore only here if looking for a property a control does not have
                 }
             }
         }
@@ -384,7 +515,7 @@ namespace RogStock2025.Modules
                                 }
                                 catch (Exception ex)
                                 {
-                                    //whoops!
+                                    //whoops! - ignore only here if looking for a property a control does not have
                                 }
                             }
                         }

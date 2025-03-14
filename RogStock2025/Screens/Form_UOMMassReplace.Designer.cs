@@ -53,7 +53,7 @@
             this.CMBUOM_DescFrom.MaxLength = 20;
             this.CMBUOM_DescFrom.Name = "CMBUOM_DescFrom";
             this.CMBUOM_DescFrom.Size = new System.Drawing.Size(200, 21);
-            this.CMBUOM_DescFrom.TabIndex = 49;
+            this.CMBUOM_DescFrom.TabIndex = 0;
             this.CMBUOM_DescFrom.Tag = "1";
             this.CMBUOM_DescFrom.SelectedValueChanged += new System.EventHandler(this.CMBUOM_DescFrom_SelectedValueChanged);
             this.CMBUOM_DescFrom.Leave += new System.EventHandler(this.CMBUOM_DescFrom_Leave);
@@ -74,7 +74,7 @@
             this.BTNClose.Location = new System.Drawing.Point(302, 91);
             this.BTNClose.Name = "BTNClose";
             this.BTNClose.Size = new System.Drawing.Size(75, 23);
-            this.BTNClose.TabIndex = 51;
+            this.BTNClose.TabIndex = 3;
             this.BTNClose.Text = "Close";
             this.BTNClose.UseVisualStyleBackColor = true;
             this.BTNClose.Click += new System.EventHandler(this.BTNClose_Click);
@@ -84,7 +84,7 @@
             this.BTNSave.Location = new System.Drawing.Point(18, 92);
             this.BTNSave.Name = "BTNSave";
             this.BTNSave.Size = new System.Drawing.Size(75, 23);
-            this.BTNSave.TabIndex = 50;
+            this.BTNSave.TabIndex = 2;
             this.BTNSave.Text = "Save";
             this.BTNSave.UseVisualStyleBackColor = true;
             this.BTNSave.Click += new System.EventHandler(this.BTNSave_Click);
@@ -96,7 +96,7 @@
             this.CMBUOM_DescTo.MaxLength = 20;
             this.CMBUOM_DescTo.Name = "CMBUOM_DescTo";
             this.CMBUOM_DescTo.Size = new System.Drawing.Size(200, 21);
-            this.CMBUOM_DescTo.TabIndex = 54;
+            this.CMBUOM_DescTo.TabIndex = 1;
             this.CMBUOM_DescTo.Tag = "1";
             this.CMBUOM_DescTo.SelectedValueChanged += new System.EventHandler(this.CMBUOM_DescTo_SelectedValueChanged);
             this.CMBUOM_DescTo.Leave += new System.EventHandler(this.CMBUOM_DescTo_Leave);
@@ -105,7 +105,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(405, 131);
+            this.ClientSize = new System.Drawing.Size(385, 123);
             this.Controls.Add(this.CMBUOM_DescTo);
             this.Controls.Add(this.label1);
             this.Controls.Add(this.CMBUOM_DescFrom);

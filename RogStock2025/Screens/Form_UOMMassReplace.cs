@@ -31,6 +31,7 @@ namespace RogStock2025.Screens
         bool blnLoading = false;
         bool blnOk = false;
         bool blnShow = true;
+        Pen penTemp;
 
 
         public frmUOMMassReplace()
@@ -42,19 +43,18 @@ namespace RogStock2025.Screens
         //other
         private void ResetForm(string strKeep, bool blnEnable)
         {
-            /*
-              Created 25/02/2025 By Roger Williams
+        /*
+           Created 25/02/2025 By Roger Williams
 
-             Resets form 
-             Enables/Disables form
-             Undoes dataset changes
+           Resets form 
+           Enables/Disables form
 
-            VARS
+           VARS
 
-            strKeep     - control to leave
-            blnEnable   - enable or disable form
+           strKeep     - control to leave
+           blnEnable   - enable or disable form
 
-            */
+        */
 
             //reset form
             Modules.clsView.ResetForm(this, strKeep);
@@ -90,12 +90,11 @@ namespace RogStock2025.Screens
             //check required fields completed
             if (Modules.clsView.ValidateRequiredFields(this))
             {
-                using (SQLConn = new SqlConnection(Modules.clsData.CNST_STR_ODBC))
+                try
                 {
-                    SQLConn.Open();
-
-                    try
+                    using (SQLConn = new SqlConnection(Modules.clsData.CNST_STR_ODBC))
                     {
+                        SQLConn.Open();
                         //start transaction
                         SQLTran = SQLConn.BeginTransaction();
                         SQLCmd = new SqlCommand();
@@ -123,11 +122,11 @@ namespace RogStock2025.Screens
                         MessageBox.Show("Record Saved!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                     }
-                    catch (Exception ex)
-                    {
-                        SQLTran.Rollback();
-                        MessageBox.Show("Error Saving Data:\n\n" + ex.Message, "Save Failed!", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    }
+                }
+                catch (Exception ex)
+                {
+                    SQLTran.Rollback();
+                    MessageBox.Show("Error Saving Data:\n\n" + ex.Message, "Save Failed!", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
         }
@@ -137,16 +136,37 @@ namespace RogStock2025.Screens
 
         private void BTNClose_Click(object sender, EventArgs e)
         {
+            /*
+                   Created 25/02/2025 By Roger Williams
+
+
+            */
+            Modules.clsView.RemoveFromOpenForms(this.ParentForm, this.Text);
             this.Close();
         }
 
         private void BTNSave_Click(object sender, EventArgs e)
         {
+            /*
+                   Created 25/02/2025 By Roger Williams
+
+
+            */
             SaveRecord();
         }
 
         private void frmUOMMassReplace_Load(object sender, EventArgs e)
         {
+            /*
+                   Created 25/02/2025 By Roger Williams
+
+                   - Sets pen for pain event
+                   - checks if any UOM records
+                   - populates comboboxes
+            */
+            penTemp = new Pen(Color.Black, 1);
+            penTemp.Color = Color.Black;
+
             if (Modules.clsData.CheckForUOM() == false)
             {
                 blnShow = false;
@@ -155,6 +175,7 @@ namespace RogStock2025.Screens
             {
                 Modules.clsData.PopulateComboBoxes(this.CMBUOM_DescFrom, Modules.clsData.CNST_STR_STOCK_UOM, "", "", "", "", "");
                 Modules.clsData.PopulateComboBoxes(this.CMBUOM_DescTo, Modules.clsData.CNST_STR_STOCK_UOM, "", "", "", "", "");
+                this.LocationChanged += Modules.clsView.FormLocationChanged;
             }
         }
 
@@ -167,15 +188,9 @@ namespace RogStock2025.Screens
 
             */
 
-            Graphics grpTemp;
-            Pen penTemp;
-
-            grpTemp = this.CreateGraphics();
 
             //draw lines
-            penTemp = new Pen(Color.Black, 1);
-            penTemp.Color = Color.Black;
-            grpTemp.DrawLine(penTemp, 0, 80, this.Width, 80);
+            e.Graphics.DrawLine(penTemp, 0, 80, this.Width, 80);
         }
 
         private void CMBUOM_DescFrom_SelectedValueChanged(object sender, EventArgs e)
@@ -183,7 +198,7 @@ namespace RogStock2025.Screens
             /*
                    Created 25/02/2025 By Roger Williams
 
-                   load record
+                   Enables form after selection
 
             */
             blnOk = true;
@@ -199,6 +214,11 @@ namespace RogStock2025.Screens
 
         private void CMBUOM_DescFrom_Leave(object sender, EventArgs e)
         {
+            /*
+                   Created 25/02/2025 By Roger Williams
+
+                   If typed value exists in list load
+            */
             if (Modules.clsView.ValueInCombobox(this.CMBUOM_DescFrom, this.CMBUOM_DescFrom.Text))
             {
                 if (!blnLoading)
@@ -215,7 +235,7 @@ namespace RogStock2025.Screens
             /*
                    Created 25/02/2025 By Roger Williams
 
-                   load record
+                   enable form after selection
 
             */
             blnOk = true;
@@ -231,6 +251,13 @@ namespace RogStock2025.Screens
 
         private void CMBUOM_DescTo_Leave(object sender, EventArgs e)
         {
+
+            /*
+                   Created 25/02/2025 By Roger Williams
+
+                   If typed value in list enable form
+
+            */
             if (Modules.clsView.ValueInCombobox(this.CMBUOM_DescTo, this.CMBUOM_DescTo.Text))
             {
                 if (!blnLoading)
@@ -244,6 +271,12 @@ namespace RogStock2025.Screens
 
         private void frmUOMMassReplace_Shown(object sender, EventArgs e)
         {
+            /*
+                   Created 25/02/2025 By Roger Williams
+
+                   If blnShow false close form
+
+            */
             if (blnShow == false)
             {
                 MessageBox.Show("Cannot Continue No UOM Records Found", "load Failed!", MessageBoxButtons.OK, MessageBoxIcon.Error);

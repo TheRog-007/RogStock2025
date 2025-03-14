@@ -43,7 +43,7 @@
             this.CMBProdFamTo.MaxLength = 20;
             this.CMBProdFamTo.Name = "CMBProdFamTo";
             this.CMBProdFamTo.Size = new System.Drawing.Size(200, 21);
-            this.CMBProdFamTo.TabIndex = 60;
+            this.CMBProdFamTo.TabIndex = 1;
             this.CMBProdFamTo.Tag = "1";
             this.CMBProdFamTo.SelectedValueChanged += new System.EventHandler(this.CMBProdFamTo_SelectedValueChanged);
             this.CMBProdFamTo.Leave += new System.EventHandler(this.CMBProdFamTo_Leave);
@@ -65,7 +65,7 @@
             this.CMBProdFamFrom.MaxLength = 20;
             this.CMBProdFamFrom.Name = "CMBProdFamFrom";
             this.CMBProdFamFrom.Size = new System.Drawing.Size(200, 21);
-            this.CMBProdFamFrom.TabIndex = 55;
+            this.CMBProdFamFrom.TabIndex = 0;
             this.CMBProdFamFrom.Tag = "1";
             this.CMBProdFamFrom.SelectedValueChanged += new System.EventHandler(this.CMBProdFamFrom_SelectedValueChanged);
             this.CMBProdFamFrom.Leave += new System.EventHandler(this.CMBProdFamFrom_Leave);
@@ -86,7 +86,7 @@
             this.BTNClose.Location = new System.Drawing.Point(345, 100);
             this.BTNClose.Name = "BTNClose";
             this.BTNClose.Size = new System.Drawing.Size(75, 23);
-            this.BTNClose.TabIndex = 57;
+            this.BTNClose.TabIndex = 3;
             this.BTNClose.Text = "Close";
             this.BTNClose.UseVisualStyleBackColor = true;
             this.BTNClose.Click += new System.EventHandler(this.BTNClose_Click);
@@ -96,7 +96,7 @@
             this.BTNSave.Location = new System.Drawing.Point(21, 101);
             this.BTNSave.Name = "BTNSave";
             this.BTNSave.Size = new System.Drawing.Size(75, 23);
-            this.BTNSave.TabIndex = 56;
+            this.BTNSave.TabIndex = 2;
             this.BTNSave.Text = "Save";
             this.BTNSave.UseVisualStyleBackColor = true;
             this.BTNSave.Click += new System.EventHandler(this.BTNSave_Click);
@@ -105,7 +105,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(449, 134);
+            this.ClientSize = new System.Drawing.Size(434, 134);
             this.Controls.Add(this.CMBProdFamTo);
             this.Controls.Add(this.label1);
             this.Controls.Add(this.CMBProdFamFrom);

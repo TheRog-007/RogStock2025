@@ -50,7 +50,22 @@
     <Reports>@(Report)</Reports>
   </PropertyGroup>
   <ItemGroup>
-    <Report Include="rptStockItemsTest.rdl" />
+    <DataSource Include="DASRogStock.rds" />
+  </ItemGroup>
+  <ItemGroup>
+    <Report Include="rptLocations.rdl" />
+    <Report Include="rptLocTRN.rdl" />
+    <Report Include="rptLots.rdl" />
+    <Report Include="rptLotTRN.rdl" />
+    <Report Include="rptProductFamily.rdl" />
+    <Report Include="rptStockItems_LocLot.rdl" />
+    <Report Include="rptStockItems_NoSort.rdl" />
+    <Report Include="rptStockItems_ProductFamily.rdl" />
+    <Report Include="rptStockItems_UOM.rdl" />
+    <Report Include="rptSubStockItems.rdl" />
+    <Report Include="rptSubStockItems.rdlc">
+      <MimeType>text/xml</MimeType>
+    </Report>
   </ItemGroup>
   <Import Project="$(MSBuildExtensionsPath)\Reporting Services\Microsoft.ReportingServices.MSBuilder.targets" />
 </Project>

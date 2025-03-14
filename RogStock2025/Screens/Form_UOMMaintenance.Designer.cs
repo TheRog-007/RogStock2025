@@ -40,11 +40,11 @@
             // CMBSTKU_Desc
             // 
             this.CMBSTKU_Desc.FormattingEnabled = true;
-            this.CMBSTKU_Desc.Location = new System.Drawing.Point(51, 6);
+            this.CMBSTKU_Desc.Location = new System.Drawing.Point(51, 7);
             this.CMBSTKU_Desc.MaxLength = 20;
             this.CMBSTKU_Desc.Name = "CMBSTKU_Desc";
             this.CMBSTKU_Desc.Size = new System.Drawing.Size(200, 21);
-            this.CMBSTKU_Desc.TabIndex = 31;
+            this.CMBSTKU_Desc.TabIndex = 0;
             this.CMBSTKU_Desc.Tag = "1";
             this.CMBSTKU_Desc.SelectedValueChanged += new System.EventHandler(this.CMBSTKU_Desc_SelectedValueChanged);
             this.CMBSTKU_Desc.Leave += new System.EventHandler(this.CMBSTKU_Desc_Leave);
@@ -64,7 +64,7 @@
             this.BTNNew.Location = new System.Drawing.Point(261, 7);
             this.BTNNew.Name = "BTNNew";
             this.BTNNew.Size = new System.Drawing.Size(39, 20);
-            this.BTNNew.TabIndex = 32;
+            this.BTNNew.TabIndex = 1;
             this.BTNNew.Text = "New";
             this.BTNNew.UseVisualStyleBackColor = true;
             this.BTNNew.Click += new System.EventHandler(this.BTNNew_Click);
@@ -74,7 +74,7 @@
             this.BTNDelete.Location = new System.Drawing.Point(260, 82);
             this.BTNDelete.Name = "BTNDelete";
             this.BTNDelete.Size = new System.Drawing.Size(75, 23);
-            this.BTNDelete.TabIndex = 36;
+            this.BTNDelete.TabIndex = 4;
             this.BTNDelete.Text = "Delete";
             this.BTNDelete.UseVisualStyleBackColor = true;
             this.BTNDelete.Click += new System.EventHandler(this.BTNDelete_Click);
@@ -84,7 +84,7 @@
             this.BTNUndo.Location = new System.Drawing.Point(156, 82);
             this.BTNUndo.Name = "BTNUndo";
             this.BTNUndo.Size = new System.Drawing.Size(75, 23);
-            this.BTNUndo.TabIndex = 35;
+            this.BTNUndo.TabIndex = 3;
             this.BTNUndo.Text = "Undo";
             this.BTNUndo.UseVisualStyleBackColor = true;
             this.BTNUndo.Click += new System.EventHandler(this.BTNUndo_Click);
@@ -95,7 +95,7 @@
             this.BTNClose.Location = new System.Drawing.Point(421, 82);
             this.BTNClose.Name = "BTNClose";
             this.BTNClose.Size = new System.Drawing.Size(75, 23);
-            this.BTNClose.TabIndex = 37;
+            this.BTNClose.TabIndex = 5;
             this.BTNClose.Text = "Close";
             this.BTNClose.UseVisualStyleBackColor = true;
             this.BTNClose.Click += new System.EventHandler(this.BTNClose_Click);
@@ -105,7 +105,7 @@
             this.BTNSave.Location = new System.Drawing.Point(17, 82);
             this.BTNSave.Name = "BTNSave";
             this.BTNSave.Size = new System.Drawing.Size(75, 23);
-            this.BTNSave.TabIndex = 34;
+            this.BTNSave.TabIndex = 2;
             this.BTNSave.Text = "Save";
             this.BTNSave.UseVisualStyleBackColor = true;
             this.BTNSave.Click += new System.EventHandler(this.BTNSave_Click);
@@ -114,7 +114,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(510, 118);
+            this.ClientSize = new System.Drawing.Size(510, 112);
             this.Controls.Add(this.BTNDelete);
             this.Controls.Add(this.BTNUndo);
             this.Controls.Add(this.BTNClose);
@@ -126,7 +126,7 @@
             this.MaximizeBox = false;
             this.Name = "frmUOMMaintenance";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "UOM Maintenance";
+            this.Text = "Stock UOM Maintenance";
             this.Load += new System.EventHandler(this.Form_UOMMaintenance_Load);
             this.Paint += new System.Windows.Forms.PaintEventHandler(this.frmUOMMaintenance_Paint);
             this.ResumeLayout(false);

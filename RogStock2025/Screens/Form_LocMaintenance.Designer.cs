@@ -83,7 +83,7 @@
             this.CHK_LOC_NonNet.AutoSize = true;
             this.CHK_LOC_NonNet.Checked = true;
             this.CHK_LOC_NonNet.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.CHK_LOC_NonNet.Location = new System.Drawing.Point(164, 180);
+            this.CHK_LOC_NonNet.Location = new System.Drawing.Point(153, 180);
             this.CHK_LOC_NonNet.Name = "CHK_LOC_NonNet";
             this.CHK_LOC_NonNet.Size = new System.Drawing.Size(72, 17);
             this.CHK_LOC_NonNet.TabIndex = 5;
@@ -92,7 +92,7 @@
             // 
             // NUDLOC_Qty
             // 
-            this.NUDLOC_Qty.Location = new System.Drawing.Point(83, 176);
+            this.NUDLOC_Qty.Location = new System.Drawing.Point(73, 176);
             this.NUDLOC_Qty.Maximum = new decimal(new int[] {
             9999,
             0,
@@ -107,7 +107,7 @@
             // 
             this.LBLLOC_Qty.AutoSize = true;
             this.LBLLOC_Qty.ForeColor = System.Drawing.Color.Red;
-            this.LBLLOC_Qty.Location = new System.Drawing.Point(9, 180);
+            this.LBLLOC_Qty.Location = new System.Drawing.Point(11, 179);
             this.LBLLOC_Qty.Name = "LBLLOC_Qty";
             this.LBLLOC_Qty.Size = new System.Drawing.Size(49, 13);
             this.LBLLOC_Qty.TabIndex = 25;
@@ -132,7 +132,6 @@
             this.CMBLOC_ItemID.Size = new System.Drawing.Size(304, 21);
             this.CMBLOC_ItemID.TabIndex = 0;
             this.CMBLOC_ItemID.Tag = "1";
-            this.CMBLOC_ItemID.TextUpdate += new System.EventHandler(this.CMBLOC_ItemID_TextUpdate);
             this.CMBLOC_ItemID.SelectedValueChanged += new System.EventHandler(this.CMBLOC_ItemID_SelectedValueChanged);
             this.CMBLOC_ItemID.Leave += new System.EventHandler(this.CMBLOC_ItemID_Leave);
             // 
@@ -142,9 +141,9 @@
             this.LBLLOC_ItemID.ForeColor = System.Drawing.Color.Red;
             this.LBLLOC_ItemID.Location = new System.Drawing.Point(9, 15);
             this.LBLLOC_ItemID.Name = "LBLLOC_ItemID";
-            this.LBLLOC_ItemID.Size = new System.Drawing.Size(41, 13);
+            this.LBLLOC_ItemID.Size = new System.Drawing.Size(44, 13);
             this.LBLLOC_ItemID.TabIndex = 15;
-            this.LBLLOC_ItemID.Text = "Item ID";
+            this.LBLLOC_ItemID.Text = "Item ID:";
             // 
             // BTNClose
             // 
@@ -215,15 +214,14 @@
             this.LBLSTKD_Desc.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.LBLSTKD_Desc.Location = new System.Drawing.Point(11, 40);
             this.LBLSTKD_Desc.Name = "LBLSTKD_Desc";
-            this.LBLSTKD_Desc.Size = new System.Drawing.Size(46, 17);
+            this.LBLSTKD_Desc.Size = new System.Drawing.Size(0, 17);
             this.LBLSTKD_Desc.TabIndex = 31;
-            this.LBLSTKD_Desc.Text = "label1";
             // 
             // frmLocMaintenance
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(710, 255);
+            this.ClientSize = new System.Drawing.Size(710, 248);
             this.Controls.Add(this.LBLSTKD_Desc);
             this.Controls.Add(this.CMBLOC_Location);
             this.Controls.Add(this.LBLLOC_Location);
@@ -245,7 +243,7 @@
             this.Name = "frmLocMaintenance";
             this.RightToLeftLayout = true;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "Location Maintenance";
+            this.Text = "Stock Location Maintenance";
             this.TopMost = true;
             this.Load += new System.EventHandler(this.Form_LocMaintenance_Load);
             this.Shown += new System.EventHandler(this.frmLocMaintenance_Shown);

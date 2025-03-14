@@ -13,7 +13,7 @@ using System.Reflection;
 using System.Xml.Serialization;
 using System.Data.SqlTypes;
 
-namespace RogStock2025.Forms
+namespace RogStock2025.Screens
 {
     /*
        Created 18/02/2025 By Roger Williams
@@ -26,8 +26,8 @@ namespace RogStock2025.Forms
        Stock_Description
        Stock_Media
 
-       Uses an old skool approach to data handling :)
-
+       Uses an old skool approach to data handling no data binding!:)
+       Partially for fun but also because listviews cannot be data bound (BOO!)
 
     */
     public partial class frmStockItems : Form
@@ -40,7 +40,9 @@ namespace RogStock2025.Forms
         DataSet DSTDataMedia = new DataSet();
         bool blnNew = false;
         bool blnOk = false;
-
+        bool blnLoading = false;
+        bool blnShow = true;
+        Pen penTemp;
 
         public frmStockItems()
         {
@@ -88,17 +90,17 @@ namespace RogStock2025.Forms
             int intCount = 0;
             bool blnOk = true;
 
-            using (SQLConn= new SqlConnection(Modules.clsData.CNST_STR_ODBC))
+            try
             {
-                try
+                using (SQLConn = new SqlConnection(Modules.clsData.CNST_STR_ODBC))
                 {
                     SQLConn.Open();
                     //load stock items
-                    SQLCmd= new SqlCommand("SELECT * FROM " + Modules.clsData.CNST_STR_STOCK_UOM + ";", SQLConn);
+                    SQLCmd = new SqlCommand("SELECT * FROM " + Modules.clsData.CNST_STR_STOCK_UOM + ";", SQLConn);
                     DADTemp = new SqlDataAdapter(SQLCmd);
                     DSTTemp = new DataSet();
 
-                    if (DADTemp.Fill(DSTTemp, Modules.clsData.CNST_STR_STOCK_LOT)  == 0)
+                    if (DADTemp.Fill(DSTTemp, Modules.clsData.CNST_STR_STOCK_LOT) == 0)
                     {
                         blnOk = false;
                     }
@@ -114,13 +116,12 @@ namespace RogStock2025.Forms
                     //any records?
                     return blnOk;
                 }
-                catch (Exception ex)
-                {
-                    MessageBox.Show(ex.Message, "Error Opening Database", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    return false;
-                }
             }
-
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Error Opening Database", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
+            }
         }     
         private void LoadRecord()
         {
@@ -150,8 +151,10 @@ namespace RogStock2025.Forms
             string strSQL2 = "SELECT * FROM " + Modules.clsData.CNST_STR_STOCK_DESCRIPTION + " WHERE STKD_ItemID ='" + this.CMBSTKI_ItemID.Text + "';";
             string strSQL3 = "SELECT * FROM " + Modules.clsData.CNST_STR_STOCK_MEDIA + " WHERE STKM_ItemID ='" + this.CMBSTKI_ItemID.Text + "';";
 
+            blnLoading = true;
             //reset form except item id combobox
             ResetForm("CMBSTKI_ItemID",false);
+         
 
             try
             {
@@ -224,7 +227,7 @@ namespace RogStock2025.Forms
                 //Whoops!
                 MessageBox.Show("Error Opening Database - Check SQL Server", "Database Open Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-;
+            blnLoading = false;
         }
         private void DeleteRecord()
         {
@@ -296,7 +299,7 @@ namespace RogStock2025.Forms
                                     foreach (DataRow DTRTemp in DSTLot.Tables[Modules.clsData.CNST_STR_STOCK_LOT].Rows)
                                     {
                                         //create TRN lot
-                                        SQLCmdLots.CommandText = "INSERT INTO " + Modules.clsData.CNST_STR_LOT_TRN + " (LOTT_ItemID, LOTT_Nbr, LOTT_Qty, LOTT_Location, LOTT_Operation) " +
+                                        SQLCmdLots.CommandText = "INSERT INTO " + Modules.clsData.CNST_STR_LOTTRN + " (LOTT_ItemID, LOTT_Nbr, LOTT_Qty, LOTT_Location, LOTT_Operation) " +
                                                             "VALUES ('" + this.CMBSTKI_ItemID.Text + "'," + DTRTemp["LOT_ID"] + "," + DTRTemp["LOT_Qty"] + ",'" + DTRTemp["LOT_Location"] + "','" + Modules.clsData.CNST_STR_OPERATION_DELETE + "');";
                                         //write LOT TRN record
                                         SQLCmdLots.ExecuteNonQuery();
@@ -327,6 +330,7 @@ namespace RogStock2025.Forms
             catch (Exception ex)
             {
                 //Whoops!
+                MessageBox.Show("Error Accessing Database:\n" + ex.Message, "Delete Failed!", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
         private void SaveRecord()
@@ -341,7 +345,7 @@ namespace RogStock2025.Forms
 
             */
 
-            SqlConnection SQLConn; // = new SqlConnection(Modules.clsData.CNST_STR_ODBC);
+            SqlConnection SQLConn; 
             SqlCommand SQLCmdItems;
             SqlCommand SQLCmdDesc;
             SqlCommand SQLCmdMedia;
@@ -413,7 +417,7 @@ namespace RogStock2025.Forms
                                 intWritten = SQLCmdMedia.ExecuteNonQuery();
                             }
 
-                            //check lots for item id and loc/lot tracking switched OFF
+                            //check lots for item ID and loc/lot tracking switched OFF
                             if (this.CHKSTKI_LocLot.Checked == false)
                             { 
                                if (Modules.clsData.CheckForLotsForItemID(this.CMBSTKI_ItemID.Text))
@@ -441,7 +445,8 @@ namespace RogStock2025.Forms
                 }
                 catch (Exception ex)
                 {
-                    //Whoops!
+                    //Whoops!                
+                    MessageBox.Show("Error Accessing Database:\n" + ex.Message, "Save Failed!", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
         }
@@ -520,7 +525,8 @@ namespace RogStock2025.Forms
                 Adds selected file to list
 
                 */
-                ListViewItem LVITemp;
+
+            ListViewItem LVITemp;
             string strTemp1 = "";
             int intNum1 = 0;
             string[] aryFilter;
@@ -583,16 +589,19 @@ namespace RogStock2025.Forms
 
             if (CheckForUOMProdFam() == false)
             {
-                    //no lots for location!
-                    MessageBox.Show("No UOM/Product Family Records Available - Cannot Continue!\n\nPlease Check Stock UOM Maintenance and Stock Product Family Maintenance Screens For Data ", "No Records Found", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
-                    this.Close();
+                //no lots for location!
+                MessageBox.Show("No Product Family or UOM Records Available - Cannot Continue!\n\nPlease Check Stock UOM Maintenance and Stock Product Family Maintenance Screens For Data ", "No Records Found", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                blnShow = false;
             }
 
             Modules.clsData.PopulateComboBoxes(this.CMBSTKI_ItemID, Modules.clsData.CNST_STR_STOCK_ITEMS, "", "", "", "", "");
             Modules.clsData.PopulateComboBoxes(this.CMBSTKI_ProductFamily, Modules.clsData.CNST_STR_STOCK_PRODUCTFAMILY, "", "", "", "", "");
             Modules.clsData.PopulateComboBoxes(this.CMBSTKI_UOM, Modules.clsData.CNST_STR_STOCK_UOM, "", "", "", "", "");
             Modules.clsView.EnableDisableForm(this, CNST_STR_FIRSTCONTROL, false);
-
+            //create pen for line drawing
+            penTemp = new Pen(Color.Black, 1);
+            penTemp.Color = Color.Black;
+            this.LocationChanged += Modules.clsView.FormLocationChanged;
         }
 
         private void frmStockItems_Paint(object sender, PaintEventArgs e)
@@ -602,24 +611,28 @@ namespace RogStock2025.Forms
               
               Draws line across screen
             */
-            Graphics grpTemp;
-            Pen penTemp;
 
-            grpTemp = this.CreateGraphics();
-
-            //draw lines
-            penTemp = new Pen(Color.Black, 1);
-            penTemp.Color = Color.Black;
-            grpTemp.DrawLine(penTemp, 0, 80, this.Width, 80);
+            //draw line
+            e.Graphics.DrawLine(penTemp, 0, 80, this.Width, 80);
         }
 
         private void BTNSave_Click(object sender, EventArgs e)
         {
+            /*
+              Created 17/02/2025 By Roger Williams
+              
+            */
             SaveRecord();
         }
 
         private void BTNAddFile_Click(object sender, EventArgs e)
         {
+            /*
+              Created 17/02/2025 By Roger Williams
+
+               Allows user to add mdeia file  
+            */
+
             AddFile();
         }
 
@@ -632,32 +645,30 @@ namespace RogStock2025.Forms
 
         private void BTNClose_Click(object sender, EventArgs e)
         {
+            /*
+              Created 17/02/2025 By Roger Williams
+              
+            */
+            Modules.clsView.RemoveFromOpenForms(this.ParentForm, this.Text);
             this.Close();
         }
 
         private void BTNRemoveFile_Click(object sender, EventArgs e)
         {
+            /*
+              Created 17/02/2025 By Roger Williams
+              
+              Remove selected media file
+            */
             RemoveFile();
         }
 
-        private void CMBSTKI_ItemID_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            /*
-                   Created 17/02/2025 By Roger Williams
-
-                   load record
-
-               */
-
-            //if (this.CMBSTKI_ItemID.SelectedIndex != -1)
-            //{
-            //    LoadRecord();
-            //    //bind controls to datasetcur
-            //    BindControls();
-            //}
-        }
         private void BTNNew_Click(object sender, EventArgs e)
         {
+            /*
+              Created 17/02/2025 By Roger Williams
+              
+            */
             blnNew = true;
             //enable form
             Modules.clsView.EnableDisableForm(this, CNST_STR_FIRSTCONTROL, true);
@@ -670,7 +681,7 @@ namespace RogStock2025.Forms
             /*
                    Created 17/02/2025 By Roger Williams
 
-                   load record
+                   Load selected record
 
             */
 
@@ -690,13 +701,19 @@ namespace RogStock2025.Forms
                     return;
                 }
 
-
-                //if no records load!
-                LoadRecord();
+                if (!blnLoading)
+                {
+                    //if no records load!
+                    LoadRecord();
+                }
             }
         }
         private void CMBSTKI_ItemID_TextUpdate(object sender, EventArgs e)
         {
+            /*
+              Created 17/02/2025 By Roger Williams
+              
+            */
             if (blnNew)
             {
                 //if new record do nothing
@@ -735,6 +752,10 @@ namespace RogStock2025.Forms
 
         private void CMBSTKI_ItemID_TextChanged(object sender, EventArgs e)
         {
+            /*
+              Created 17/02/2025 By Roger Williams
+              
+            */
             //if new record set txthidden and its changed property
             if (blnNew)
             { 
@@ -746,14 +767,31 @@ namespace RogStock2025.Forms
 
         private void CMBSTKI_ItemID_Enter(object sender, EventArgs e)
         {
+            /*
+              Created 17/02/2025 By Roger Williams
+              
+              Updates hidden text box
+            */
             this.TXTHidden.Text = this.CMBSTKI_ItemID.Text;
         }
 
         private void BTNDelete_Click(object sender, EventArgs e)
         {
+            /*
+              Created 17/02/2025 By Roger Williams
+              
+              Delete item
+            */
             string strMessage = "";
        
-            if (this.CHKSTKI_LocLot.Checked)
+
+            if (blnNew)
+            {
+                BTNUndo_Click(sender, e);
+                return;
+            }
+
+            if (this.CHKSTKI_LocLot.Checked == false)
             {
                 strMessage = "Delete Stock Item?";
             }
@@ -771,6 +809,19 @@ namespace RogStock2025.Forms
 
         private void CHKSTKI_LocLot_CheckedChanged(object sender, EventArgs e)
         {
+            /*
+              Created 17/02/2025 By Roger Williams
+              
+              Checks for existing lots if switched off
+
+            */
+
+
+            if (blnNew || blnLoading)
+            {
+                return;
+            }
+
             if (this.CHKSTKI_LocLot.Checked == false)
             {
                 //check no lots for item id
@@ -783,6 +834,12 @@ namespace RogStock2025.Forms
 
         private void CMBSTKI_ItemID_Leave(object sender, EventArgs e)
         {
+            /*
+              Created 17/02/2025 By Roger Williams
+              
+              If not new item check if type value exists in list
+
+            */
             if (!blnOk)
             {
                 if (blnNew)
@@ -793,15 +850,20 @@ namespace RogStock2025.Forms
 
                 if (this.CMBSTKI_ItemID.SelectedIndex != -1)
                 {
-
-                    if (this.TXTHidden.Text == this.CMBSTKI_ItemID.Text)
+                    if (Modules.clsView.ValueInCombobox(this.CMBSTKI_ItemID, this.CMBSTKI_ItemID.Text))
                     {
-                        return;
+                        if (this.TXTHidden.Text == this.CMBSTKI_ItemID.Text)
+                        {
+                            return;
+                        }
+
+
+                        if (!blnLoading)
+                        {
+                            //if no records load!
+                            LoadRecord();
+                        }
                     }
-
-
-                    //if no records load!
-                    LoadRecord();
                 }
             }
 
@@ -810,12 +872,38 @@ namespace RogStock2025.Forms
 
         private void CMBSTKI_UOM_Leave(object sender, EventArgs e)
         {
-           Modules.clsView.ValueInCombobox(this.CMBSTKI_UOM, this.CMBSTKI_UOM.Text);
+            /*
+              Created 17/02/2025 By Roger Williams
+
+              Checked type value in list
+              
+            */
+            Modules.clsView.ValueInCombobox(this.CMBSTKI_UOM, this.CMBSTKI_UOM.Text);
         }
 
         private void CMBSTKI_ProductFamily_Leave(object sender, EventArgs e)
         {
+            /*
+              Created 17/02/2025 By Roger Williams
+
+              Checked type value in list
+              
+            */
             Modules.clsView.ValueInCombobox(this.CMBSTKI_ProductFamily, this.CMBSTKI_ProductFamily.Text);
+        }
+
+         private void frmStockItems_Shown(object sender, EventArgs e)
+        {
+            /*
+              Created 17/02/2025 By Roger Williams
+
+              If missing records in UOM/Product Family tables close form!
+              
+            */
+            if (blnShow == false)
+            {
+                BTNClose_Click(sender, e);
+            }
         }
 
         //class end

@@ -43,7 +43,7 @@
             this.CMBLOC_Location.MaxLength = 30;
             this.CMBLOC_Location.Name = "CMBLOC_Location";
             this.CMBLOC_Location.Size = new System.Drawing.Size(200, 21);
-            this.CMBLOC_Location.TabIndex = 33;
+            this.CMBLOC_Location.TabIndex = 0;
             this.CMBLOC_Location.Tag = "1";
             this.CMBLOC_Location.SelectedValueChanged += new System.EventHandler(this.CMBLOC_Location_SelectedValueChanged);
             this.CMBLOC_Location.Leave += new System.EventHandler(this.CMBLOC_Location_Leave);
@@ -64,7 +64,7 @@
             this.BTNClose.Location = new System.Drawing.Point(299, 91);
             this.BTNClose.Name = "BTNClose";
             this.BTNClose.Size = new System.Drawing.Size(75, 23);
-            this.BTNClose.TabIndex = 41;
+            this.BTNClose.TabIndex = 3;
             this.BTNClose.Text = "Close";
             this.BTNClose.UseVisualStyleBackColor = true;
             this.BTNClose.Click += new System.EventHandler(this.BTNClose_Click);
@@ -74,7 +74,7 @@
             this.BTNSave.Location = new System.Drawing.Point(15, 92);
             this.BTNSave.Name = "BTNSave";
             this.BTNSave.Size = new System.Drawing.Size(75, 23);
-            this.BTNSave.TabIndex = 38;
+            this.BTNSave.TabIndex = 2;
             this.BTNSave.Text = "Save";
             this.BTNSave.UseVisualStyleBackColor = true;
             this.BTNSave.Click += new System.EventHandler(this.BTNSave_Click);
@@ -94,8 +94,8 @@
             this.TXTLocTo.Location = new System.Drawing.Point(103, 45);
             this.TXTLocTo.MaxLength = 30;
             this.TXTLocTo.Name = "TXTLocTo";
-            this.TXTLocTo.Size = new System.Drawing.Size(140, 20);
-            this.TXTLocTo.TabIndex = 48;
+            this.TXTLocTo.Size = new System.Drawing.Size(199, 20);
+            this.TXTLocTo.TabIndex = 1;
             this.TXTLocTo.Tag = "1";
             this.TXTLocTo.Leave += new System.EventHandler(this.TXTLocTo_Leave);
             // 
@@ -103,7 +103,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(396, 126);
+            this.ClientSize = new System.Drawing.Size(388, 126);
             this.Controls.Add(this.TXTLocTo);
             this.Controls.Add(this.label1);
             this.Controls.Add(this.CMBLOC_Location);

@@ -33,6 +33,7 @@ namespace RogStock2025.Screens
         bool blnLoading = false;
         bool blnOk = false;
         bool blnShow = true;
+        Pen penTemp;
 
 
 
@@ -51,7 +52,6 @@ namespace RogStock2025.Screens
 
              Resets form 
              Enables/Disables form
-             Undoes dataset changes
 
             VARS
 
@@ -94,12 +94,11 @@ namespace RogStock2025.Screens
             //check required fields completed
             if (Modules.clsView.ValidateRequiredFields(this))
             {
-                using (SQLConn = new SqlConnection(Modules.clsData.CNST_STR_ODBC))
+                try
                 {
-                    SQLConn.Open();
-
-                    try
+                    using (SQLConn = new SqlConnection(Modules.clsData.CNST_STR_ODBC))
                     {
+                        SQLConn.Open();
                         //start transaction
                         SQLTran = SQLConn.BeginTransaction();
                         SQLCmd = new SqlCommand();
@@ -114,7 +113,7 @@ namespace RogStock2025.Screens
                             return;
                         }
 
-                        SQLCmd.CommandText = "UPDATE " + Modules.clsData.CNST_STR_STOCK_ITEMS+ " SET STKI_ProductFamily = '" + this.CMBProdFamTo.Text + "' WHERE STKI_PRODUCTFAMILY = '" + this.CMBProdFamFrom.Text + "';";
+                        SQLCmd.CommandText = "UPDATE " + Modules.clsData.CNST_STR_STOCK_ITEMS + " SET STKI_ProductFamily = '" + this.CMBProdFamTo.Text + "' WHERE STKI_PRODUCTFAMILY = '" + this.CMBProdFamFrom.Text + "';";
                         SQLCmd.ExecuteNonQuery();
 
                         //write data
@@ -127,11 +126,11 @@ namespace RogStock2025.Screens
                         MessageBox.Show("Record Saved!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                     }
-                    catch (Exception ex)
-                    {
-                        SQLTran.Rollback();
-                        MessageBox.Show("Error Saving Data:\n\n" + ex.Message, "Save Failed!", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    }
+                }
+                catch (Exception ex)
+                {
+                    SQLTran.Rollback();
+                    MessageBox.Show("Error Saving Data:\n\n" + ex.Message, "Save Failed!", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
         }
@@ -143,6 +142,17 @@ namespace RogStock2025.Screens
 
         private void frmProductFamilyMassReplace_Load(object sender, EventArgs e)
         {
+            /*
+              Created 25/02/2025 By Roger Williams
+
+              - Sets pen for paint event
+              - Clears form 
+              - Populates comboboxes
+
+            */
+            penTemp = new Pen(Color.Black, 1);
+            penTemp.Color = Color.Black;
+
             if (Modules.clsData.CheckForProductFamily() == false)
             {
                 blnShow = false;
@@ -151,16 +161,30 @@ namespace RogStock2025.Screens
             {
                 Modules.clsData.PopulateComboBoxes(this.CMBProdFamFrom, Modules.clsData.CNST_STR_STOCK_PRODUCTFAMILY, "", "", "", "", "");
                 Modules.clsData.PopulateComboBoxes(this.CMBProdFamTo, Modules.clsData.CNST_STR_STOCK_PRODUCTFAMILY, "", "", "", "", "");
+                this.LocationChanged += Modules.clsView.FormLocationChanged;
             }
         }
 
         private void BTNClose_Click(object sender, EventArgs e)
         {
+            /*
+              Created 25/02/2025 By Roger Williams
+
+              Closes form
+
+            */
+            Modules.clsView.RemoveFromOpenForms(this.ParentForm, this.Text);
             this.Close();
         }
 
         private void BTNSave_Click(object sender, EventArgs e)
         {
+            /*
+              Created 25/02/2025 By Roger Williams
+
+              Closes form
+
+            */
             SaveRecord();
         }
 
@@ -173,15 +197,9 @@ namespace RogStock2025.Screens
 
             */
 
-            Graphics grpTemp;
-            Pen penTemp;
 
-            grpTemp = this.CreateGraphics();
-
-            //draw lines
-            penTemp = new Pen(Color.Black, 1);
-            penTemp.Color = Color.Black;
-            grpTemp.DrawLine(penTemp, 0, 80, this.Width, 80);
+            //draw line
+            e.Graphics.DrawLine(penTemp, 0, 80, this.Width, 80);
         }
 
         private void CMBProdFamFrom_SelectedValueChanged(object sender, EventArgs e)
@@ -189,7 +207,7 @@ namespace RogStock2025.Screens
             /*
                    Created 25/02/2025 By Roger Williams
 
-                   load record
+                   Enable form after selection
 
             */
             blnOk = true;
@@ -205,6 +223,12 @@ namespace RogStock2025.Screens
 
         private void CMBProdFamFrom_Leave(object sender, EventArgs e)
         {
+            /*
+                   Created 25/02/2025 By Roger Williams
+
+                   If typed value in list enable form
+
+            */
             if (Modules.clsView.ValueInCombobox(this.CMBProdFamFrom, this.CMBProdFamFrom.Text))
             {
                 if (!blnLoading)
@@ -221,7 +245,7 @@ namespace RogStock2025.Screens
             /*
                    Created 25/02/2025 By Roger Williams
 
-                   load record
+                   Enable form after selection
 
             */
             blnOk = true;
@@ -237,6 +261,12 @@ namespace RogStock2025.Screens
 
         private void CMBProdFamTo_Leave(object sender, EventArgs e)
         {
+            /*
+                   Created 25/02/2025 By Roger Williams
+
+                   If typed value in list enable form
+
+            */
             if (Modules.clsView.ValueInCombobox(this.CMBProdFamTo, this.CMBProdFamTo.Text))
             {
                 if (!blnLoading)

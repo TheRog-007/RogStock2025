@@ -34,7 +34,8 @@ namespace RogStock2025.Screens
         string strProductFamily = "";
         bool blnOk = false;
         bool blnNew = false;
-    
+        Pen penTemp;
+
 
 
         //other
@@ -67,12 +68,8 @@ namespace RogStock2025.Screens
             /*
               Created 25/02/2025 By Roger Williams
 
-              - Deletes current record using a transaction
+              - Checks if product family in use by stock item
               - clears form 
-              - clears dataset
-
-              Deletes the location AND it lot tracked deletes all lots
-              Writes TRN records for the operation 
 
             */
 
@@ -80,9 +77,9 @@ namespace RogStock2025.Screens
             SqlConnection SQLConn;
             SqlCommand SQLCmd;
 
-            using (SQLConn = new SqlConnection(Modules.clsData.CNST_STR_ODBC))
+            try
             {
-                try
+                using (SQLConn = new SqlConnection(Modules.clsData.CNST_STR_ODBC))
                 {
                     if (Modules.clsData.ProdFamUsed(this.CMBSTKP_ProductFamily.Text))
                     {
@@ -106,11 +103,11 @@ namespace RogStock2025.Screens
                         MessageBox.Show("Record Deleted!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     }
                 }
-                catch (Exception ex)
-                {
-                    SQLTran.Rollback();
-                    MessageBox.Show("Error Deleting Data\n\n" + ex.Message, "Delete Failed!", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                }
+            }
+            catch (Exception ex)
+            {
+                SQLTran.Rollback();
+                MessageBox.Show("Error Deleting Data\n\n" + ex.Message, "Delete Failed!", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -133,9 +130,9 @@ namespace RogStock2025.Screens
             //check required fields completed
             if (Modules.clsView.ValidateRequiredFields(this))
             {
-                using (SQLConn = new SqlConnection(Modules.clsData.CNST_STR_ODBC))
+                try
                 {
-                    try
+                    using (SQLConn = new SqlConnection(Modules.clsData.CNST_STR_ODBC))
                     {
                         SQLConn.Open();
                         //start transaction
@@ -166,40 +163,27 @@ namespace RogStock2025.Screens
                                 return;
                             }
 
-                            ////if strproductfamily != CMBSTKP_ProductFamily update ALL stock items using old UOM
-                            //if (this.CMBSTKP_ProductFamily.Text != strProductFamily)
-                            //{
-
-                            //    if (MessageBox.Show("Change UOM:\n\nFrom: " + this.CMBSTKP_ProductFamily.Text + "\nTo\n" + strProductFamily + "\n\nFor ALL Stock Items?", "Change UOM For Stock Items", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Yes)
-                            //    {
-
                             //update ONLY description
                             SQLCmd = new SqlCommand("UPDATE " + Modules.clsData.CNST_STR_STOCK_PRODUCTFAMILY + " SET STKP_Desc = '" + this.TXTSTKP_Desc.Text + "' " +
                                              " WHERE STKP_ProductFamily = '" + this.CMBSTKP_ProductFamily.Text + "';", SQLConn);
                             SQLCmd.Transaction = SQLTran;
                             SQLCmd.ExecuteNonQuery();
-                            //    }
-                            //    else
-                            //    {
-                            //        return;
-                            //    }
-                            //}
+                            //write data
+                            SQLTran.Commit();
                         }
-                        //write data
-                        SQLTran.Commit();
                     }
-                    catch (Exception ex)
-                    {
-                        SQLTran.Rollback();
-                        MessageBox.Show("Error Saving Data\n\n" + ex.Message, "Save Failed!", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    }
+                }
+                catch (Exception ex)
+                {
+                    SQLTran.Rollback();
+                    MessageBox.Show("Error Saving Data\n\n" + ex.Message, "Save Failed!", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
 
                     //reset form
                     ResetForm("", false);
                     Modules.clsData.PopulateComboBoxes(this.CMBSTKP_ProductFamily, Modules.clsData.CNST_STR_STOCK_PRODUCTFAMILY, "", "", "", "", "");
                     MessageBox.Show("Record Saved!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
-            }
         }
 
         private void GetProducFamilyDescription()
@@ -214,9 +198,9 @@ namespace RogStock2025.Screens
             SqlCommand SQLCmdDesc;
             SqlConnection SQLConn;
 
-            using (SQLConn = new SqlConnection(Modules.clsData.CNST_STR_ODBC))
+            try
             {
-                try
+                using (SQLConn = new SqlConnection(Modules.clsData.CNST_STR_ODBC))
                 {
                     SQLConn.Open();
                     SQLCmdDesc = new SqlCommand("SELECT STKP_Desc FROM " + Modules.clsData.CNST_STR_STOCK_PRODUCTFAMILY + " WHERE STKP_ProductFamily= '" + this.CMBSTKP_ProductFamily.Text + "';", SQLConn);
@@ -235,62 +219,86 @@ namespace RogStock2025.Screens
 
                     SQLRead.Close();
                 }
-                catch (Exception ex)
-                {
-                    MessageBox.Show("Error Accessing Data" + ex.Message, "Read Failed!", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                }
-            }  
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error Accessing Data" + ex.Message, "Read Failed!", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
 
         //form events
 
-
-
-
-        public frmProductFamilyMaintenance()
+                public frmProductFamilyMaintenance()
         {
             InitializeComponent();
         }
 
         private void frmProductFamilyMaintenance_Load(object sender, EventArgs e)
         {
+            /*
+               Created 05/03/2025 By Roger Williams
+
+               - Set pen for paint event
+               - Clear form
+               - populate combobox
+
+
+             */
+            penTemp = new Pen(Color.Black, 1);
+            penTemp.Color = Color.Black;
             ResetForm(CNST_STR_FIRSTCONTROL, false);
             Modules.clsData.PopulateComboBoxes(this.CMBSTKP_ProductFamily, Modules.clsData.CNST_STR_STOCK_PRODUCTFAMILY, "", "", "", "", "");
+            this.LocationChanged += Modules.clsView.FormLocationChanged;
         }
 
         private void frmProductFamilyMaintenance_Paint(object sender, PaintEventArgs e)
         {
             /*
-               Created 5/03/2025 By Roger Williams
+               Created 05/03/2025 By Roger Williams
 
                Draws line across screen
 
              */
 
-            Graphics grpTemp;
-            Pen penTemp;
-
-            grpTemp = this.CreateGraphics();
-
-            //draw lines
-            penTemp = new Pen(Color.Black, 1);
-            penTemp.Color = Color.Black;
-            grpTemp.DrawLine(penTemp, 0, 90, this.Width, 90);
+            //draw line
+            e.Graphics.DrawLine(penTemp, 0, 80, this.Width, 80);
         }
 
         private void BTNClose_Click(object sender, EventArgs e)
         {
+            /*
+               Created 05/03/2025 By Roger Williams
+
+               
+
+
+             */
+            Modules.clsView.RemoveFromOpenForms(this.ParentForm, this.Text);
             this.Close();
         }
 
         private void BTNSave_Click(object sender, EventArgs e)
         {
+            /*
+               Created 05/03/2025 By Roger Williams
+
+               
+
+
+             */
             SaveRecord();
         }
 
         private void BTNNew_Click(object sender, EventArgs e)
         {
+            /*
+               Created 05/03/2025 By Roger Williams
+
+               
+
+
+             */
             this.CMBSTKP_ProductFamily.Text = "";
             ResetForm(CNST_STR_FIRSTCONTROL, true);
             blnNew = true;
@@ -298,6 +306,13 @@ namespace RogStock2025.Screens
 
         private void BTNUndo_Click(object sender, EventArgs e)
         {
+            /*
+               Created 05/03/2025 By Roger Williams
+
+               
+
+
+             */
             //undo changes
             if (blnNew)
             {
@@ -314,6 +329,13 @@ namespace RogStock2025.Screens
 
         private void BTNDelete_Click(object sender, EventArgs e)
         {
+            /*
+               Created 05/03/2025 By Roger Williams
+
+               
+
+
+             */
             if (blnNew)
             {
                 //if new record just undo
@@ -347,7 +369,13 @@ namespace RogStock2025.Screens
 
         private void CMBSTKP_ProductFamily_Leave(object sender, EventArgs e)
         {
-            //check if location already exists
+            /*
+                     Created 05/03/2025 By Roger Williams
+
+                     Check if location already exists
+
+             */
+
 
             if (!blnOk)
             {
