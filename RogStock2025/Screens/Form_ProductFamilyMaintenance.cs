@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
-using System.Data.SqlClient;
+using Microsoft.Data.SqlClient;
 using System.Drawing;
 using System.IO;
 using System.Linq;
@@ -73,7 +73,7 @@ namespace RogStock2025.Screens
 
             */
 
-            SqlTransaction SQLTran = null;
+            SqlTransaction SQLTransaction = null;
             SqlConnection SQLConn;
             SqlCommand SQLCmd;
 
@@ -90,12 +90,12 @@ namespace RogStock2025.Screens
                     {
                         SQLConn.Open();
                         //start transaction
-                        SQLTran = SQLConn.BeginTransaction();
+                        SQLTransaction = SQLConn.BeginTransaction();
                         //delete from database
                         SQLCmd = new SqlCommand("DELETE FROM " + Modules.clsData.CNST_STR_STOCK_PRODUCTFAMILY + " WHERE STKP_ProductFamily = '" + this.CMBSTKP_ProductFamily.Text + "';", SQLConn);
-                        SQLCmd.Transaction = SQLTran;
+                        SQLCmd.Transaction = SQLTransaction;
                         SQLCmd.ExecuteNonQuery();
-                        SQLTran.Commit();
+                        SQLTransaction.Commit();
 
                         //reset form
                         ResetForm("", false);
@@ -106,7 +106,7 @@ namespace RogStock2025.Screens
             }
             catch (Exception ex)
             {
-                SQLTran.Rollback();
+                SQLTransaction.Rollback();
                 MessageBox.Show("Error Deleting Data\n\n" + ex.Message, "Delete Failed!", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
@@ -122,7 +122,7 @@ namespace RogStock2025.Screens
 
             */
 
-            SqlTransaction SQLTran = null;
+            SqlTransaction SQLTransaction = null;
             SqlConnection SQLConn;
             SqlCommand SQLCmd;
 
@@ -136,7 +136,7 @@ namespace RogStock2025.Screens
                     {
                         SQLConn.Open();
                         //start transaction
-                        SQLTran = SQLConn.BeginTransaction();
+                        SQLTransaction = SQLConn.BeginTransaction();
 
                         //save data to database
                         if (blnNew)
@@ -150,7 +150,7 @@ namespace RogStock2025.Screens
                             {
                                 SQLCmd = new SqlCommand("INSERT INTO " + Modules.clsData.CNST_STR_STOCK_PRODUCTFAMILY + " (STKP_ProductFamily, STKP_Desc) " +
                                              "VALUES ('" + this.CMBSTKP_ProductFamily.Text + "','" + this.TXTSTKP_Desc.Text + "');", SQLConn);
-                                SQLCmd.Transaction = SQLTran;
+                                SQLCmd.Transaction = SQLTransaction;
                                 SQLCmd.ExecuteNonQuery();
                             }
                         }
@@ -166,16 +166,16 @@ namespace RogStock2025.Screens
                             //update ONLY description
                             SQLCmd = new SqlCommand("UPDATE " + Modules.clsData.CNST_STR_STOCK_PRODUCTFAMILY + " SET STKP_Desc = '" + this.TXTSTKP_Desc.Text + "' " +
                                              " WHERE STKP_ProductFamily = '" + this.CMBSTKP_ProductFamily.Text + "';", SQLConn);
-                            SQLCmd.Transaction = SQLTran;
+                            SQLCmd.Transaction = SQLTransaction;
                             SQLCmd.ExecuteNonQuery();
                             //write data
-                            SQLTran.Commit();
+                            SQLTransaction.Commit();
                         }
                     }
                 }
                 catch (Exception ex)
                 {
-                    SQLTran.Rollback();
+                    SQLTransaction.Rollback();
                     MessageBox.Show("Error Saving Data\n\n" + ex.Message, "Save Failed!", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
 

@@ -59,6 +59,7 @@
             this.BTNUndo = new System.Windows.Forms.Button();
             this.BTNDelete = new System.Windows.Forms.Button();
             this.TXTHidden = new System.Windows.Forms.TextBox();
+            this.textBox1 = new System.Windows.Forms.TextBox();
             this.TABStockItem.SuspendLayout();
             this.PGEDesc.SuspendLayout();
             this.PGEMedia.SuspendLayout();
@@ -393,11 +394,23 @@
             this.TXTHidden.TabIndex = 11;
             this.TXTHidden.Visible = false;
             // 
+            // textBox1
+            // 
+            this.textBox1.BackColor = System.Drawing.SystemColors.Control;
+            this.textBox1.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.textBox1.ForeColor = System.Drawing.SystemColors.Control;
+            this.textBox1.Location = new System.Drawing.Point(376, 242);
+            this.textBox1.Name = "textBox1";
+            this.textBox1.Size = new System.Drawing.Size(10, 13);
+            this.textBox1.TabIndex = 44;
+            this.textBox1.TabStop = false;
+            // 
             // frmStockItems
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(763, 496);
+            this.Controls.Add(this.textBox1);
             this.Controls.Add(this.TXTHidden);
             this.Controls.Add(this.BTNDelete);
             this.Controls.Add(this.BTNUndo);
@@ -466,5 +479,6 @@
         private System.Windows.Forms.Button BTNUndo;
         private System.Windows.Forms.Button BTNDelete;
         private System.Windows.Forms.TextBox TXTHidden;
+        private System.Windows.Forms.TextBox textBox1;
     }
 }

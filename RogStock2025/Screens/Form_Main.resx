@@ -169,7 +169,7 @@
         TgDQASA1MVpwzwAAAABJRU5ErkJggg==
 </value>
   </data>
-  <data name="BTNExit.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+  <data name="BTNExitold.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
         YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAIDSURBVDhPpZLrS5NhGMb3j4SWh0oRQVExD4gonkDpg4hG
@@ -187,7 +187,7 @@
   <data name="BTNShowMenu.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAABQAAAD6CAYAAAChx2f/AAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAe
-        vgAAHr4BkbqOfgAAAAd0SU1FB+kDDQkXEF+w7ZoAAAv7SURBVHhe7Zx7bFTHFcaR/AcSWBjbODxswGDA
+        vAAAHrwB7kRN9wAAAAd0SU1FB+kDDQkXEF+w7ZoAAAv7SURBVHhe7Zx7bFTHFcaR/AcSWBjbODxswGDA
         gJF42GAQBvOQwGDx9B9ImIIKAoMAmWBKCVBBRYEIohIBooUoKKAUgVKqkgopJFSlKRXQkKCWJiSiKRVp
         oYJCCfixfmn7/WbvrO+ur3ftpY9U3CMd7d05M9+8Z74zd3Y7+eKLLy+GdOnSJcl5TEwEkCKt6N2797up
         qamP9VzsmDouSpyflpZ2v7CwsGbXrl3BvLy8ajegntMzMzOPK7O/paenV2dnZ/9WYaWOOVJkmCiwutOn
@@ -241,4 +241,10 @@
         qmOamXI2sn2fHEtbzRQrChyp9nufRUHP7uq0R1sD+uKLL62kU6d/AWfgB2EHyBDSAAAAAElFTkSuQmCC
 </value>
   </data>
+  <metadata name="menuStrip1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>317, 17</value>
+  </metadata>
+  <metadata name="menuStrip1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>317, 17</value>
+  </metadata>
 </root>

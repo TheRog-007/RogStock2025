@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
-using System.Data.SqlClient;
+using Microsoft.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
 using System.Reflection;
@@ -81,7 +81,7 @@ namespace RogStock2025.Screens
 
             int intBoolean = 0;
             SqlConnection SQLConn;
-            SqlTransaction SQLTran = null;
+            SqlTransaction SQLTransaction = null;
             SqlCommand SQLCmd;
             SqlDataAdapter DADTemp;
             DataSet DSTTemp;
@@ -101,10 +101,10 @@ namespace RogStock2025.Screens
                     {
                         SQLConn.Open();
                         //start transaction
-                        SQLTran = SQLConn.BeginTransaction();
+                        SQLTransaction = SQLConn.BeginTransaction();
                         SQLCmd = new SqlCommand();
                         SQLCmd.Connection = SQLConn;
-                        SQLCmd.Transaction = SQLTran;
+                        SQLCmd.Transaction = SQLTransaction;
 
                         //save data to database
                         //if existing record check something to save!
@@ -145,7 +145,7 @@ namespace RogStock2025.Screens
 
 
                         //write data
-                        SQLTran.Commit();
+                        SQLTransaction.Commit();
 
                         //reset form
                         ResetForm("", false);
@@ -156,7 +156,7 @@ namespace RogStock2025.Screens
                 }
                 catch (Exception ex)
                 {
-                    SQLTran.Rollback();
+                    SQLTransaction.Rollback();
                     MessageBox.Show("Error Saving Data:\n\n" + ex.Message, "Save Failed!", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }

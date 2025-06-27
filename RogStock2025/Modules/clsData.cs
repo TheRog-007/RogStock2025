@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Data;
-using System.Data.SqlClient;
+using Microsoft.Data.SqlClient;
 using System.Windows.Forms;
 using System.Net.NetworkInformation;
 using System.Drawing.Text;
@@ -19,7 +19,7 @@ namespace RogStock2025.Modules
 {
     internal static class clsData
     {                                                //data source = server name
-        public static readonly string CNST_STR_ODBC = "Data Source=DESKTOP-06NTVAV;Initial Catalog=RogStock;Persist Security Info=True;User ID=sa;Password=RogSQLServer1";
+        public static readonly string CNST_STR_ODBC = "Data Source=DESKTOP-694Q8HR;Initial Catalog=RogStock;Persist Security Info=True;User ID=sa;Password=RogSQLServer1;TrustServerCertificate=true";
         //tables
         public static readonly string CNST_STR_LOGIN = "Login";
         public static readonly string CNST_STR_LOCTRN = "Loc_TRN";
@@ -148,7 +148,6 @@ namespace RogStock2025.Modules
             }
 
             //return encrypted string
-            strTemp = "";
             strTemp = typPwd.aryContents.ToString();
             return strTemp;
         }
@@ -168,6 +167,58 @@ namespace RogStock2025.Modules
 
             return "w";
          
+        }
+
+        public static bool CheckLoginExists(string strUser)
+        {
+            /*
+             Created 18/06/2025 By Roger Williams
+
+             checks passed user exists
+          
+             VARS
+
+             strUser       - user name
+             trPassword   - password
+
+
+            */
+            SqlConnection SQLConn;
+            SqlCommand SQLCmd;
+            SqlDataReader SQLRead;
+            string strTemp = "";
+            bool blnOk = false;
+
+            try
+            {
+                using (SQLConn = new SqlConnection(CNST_STR_ODBC))
+                {
+                    SQLConn.Open();
+                    SQLCmd = SQLConn.CreateCommand();
+                    SQLCmd.CommandText = "SELECT * FROM " + CNST_STR_LOGIN + " WHERE LOG_User ='" + strUser + "';";
+                    SQLCmd.CommandType = CommandType.Text;
+                    SQLRead = SQLCmd.ExecuteReader();
+
+                    if (SQLRead.Read())
+                    {
+                            blnOk = true;
+                    }
+                    else
+                    {
+                        blnOk = false;
+                    }
+
+                    SQLRead.Close();
+                    SQLConn.Close();
+                    return blnOk;
+                }
+            }
+            catch (Exception ex)
+            {
+                //Whoops!
+                MessageBox.Show("Error Opening Database - Check SQL Server\n\n" + ex.Message, "Database Open Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
+            }
         }
 
         public static bool CheckLogin(string strUser, string strPassword)
@@ -494,19 +545,15 @@ namespace RogStock2025.Modules
                         {
                             CMBTemp.Items.Add(SQLRead[2].ToString());
                         }
-                        //if (strTable == CNST_STR_STOCK_DESCRIPTION)
-                        //{
-                        //    CMBTemp.Items.Add(SQLRead[1].ToString());
-                        //}
+                        if (strTable == CNST_STR_LOGIN)
+                        {
+                           CMBTemp.Items.Add(SQLRead[1].ToString());
+                        }
                         if (strTable == CNST_STR_STOCK_LOC)
                         {
                             CMBTemp.Items.Add(SQLRead[1].ToString());
                         }
-                        //if (strTable == CNST_STR_STOCK_MEDIA)
-                        //{
-
-                        //}
-                        if (strTable == CNST_STR_STOCK_PRODUCTFAMILY)
+                                     if (strTable == CNST_STR_STOCK_PRODUCTFAMILY)
                         {
                             CMBTemp.Items.Add(SQLRead[1].ToString());
                         }

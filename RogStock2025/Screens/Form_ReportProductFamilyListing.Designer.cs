@@ -43,7 +43,7 @@
             this.RPTProdFam.Enabled = false;
             this.RPTProdFam.Location = new System.Drawing.Point(15, 70);
             this.RPTProdFam.Name = "RPTProdFam";
-            this.RPTProdFam.ServerReport.BearerToken = null;
+          //  this.RPTProdFam.ServerReport.BearerToken = null;
             this.RPTProdFam.ServerReport.DisplayName = "UOM Listing";
             this.RPTProdFam.ServerReport.ReportPath = "/projects/VisualStudio/Csharp/RogStock2025/RogStock_Reports\\rptUOM";
             this.RPTProdFam.ServerReport.ReportServerUrl = new System.Uri("http://DESKTOP-06NTVAV:80/ReportServer", System.UriKind.Absolute);

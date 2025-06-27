@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
-using System.Data.SqlClient;
+using Microsoft.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
 using System.Runtime.InteropServices.WindowsRuntime;
@@ -239,7 +239,7 @@ namespace RogStock2025.Screens
 
             */
 
-            SqlTransaction SQLTran = null;
+            SqlTransaction SQLTransaction = null;
             //data table vars
             SqlDataAdapter DADLot;
             SqlParameter SQLParam;
@@ -278,8 +278,8 @@ namespace RogStock2025.Screens
                 try
                 {
                     //start transaction
-                    SQLTran = SQLConn.BeginTransaction();
-                    SQLCmd.Transaction = SQLTran;
+                    SQLTransaction = SQLConn.BeginTransaction();
+                    SQLCmd.Transaction = SQLTransaction;
 
                     //see if and Lots to update as Loc/Lot tracked item
                     if (blnLocLot)
@@ -342,7 +342,7 @@ namespace RogStock2025.Screens
                     }
 
                     //commit changes
-                    SQLTran.Commit();
+                    SQLTransaction.Commit();
 
                     //reset form
                     ResetForm("", false);
@@ -354,9 +354,9 @@ namespace RogStock2025.Screens
                 {
                     MessageBox.Show("Error Saving Data:\n\n" + ex.Message, "Save Failed!", MessageBoxButtons.OK, MessageBoxIcon.Error);
 
-                    if (SQLTran != null)
+                    if (SQLTransaction != null)
                     {
-                        SQLTran.Rollback();
+                        SQLTransaction.Rollback();
                     }
                 }
             }

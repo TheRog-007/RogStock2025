@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
-using System.Data.SqlClient;
+using Microsoft.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
 using System.Text;
@@ -151,7 +151,7 @@ namespace RogStock2025.Screens
 
             */
 
-            SqlTransaction SQLTran = null;
+            SqlTransaction SQLTransaction = null;
             SqlDataReader SQLRead;
             SqlCommand SQLCmdLot;
             int intQty = 0;
@@ -188,8 +188,8 @@ namespace RogStock2025.Screens
 
             try
             {
-                SQLTran = SQLConn.BeginTransaction();
-                SQLCmd.Transaction = SQLTran;
+                SQLTransaction = SQLConn.BeginTransaction();
+                SQLCmd.Transaction = SQLTransaction;
                 SQLCmd.CommandText = "INSERT INTO " + Modules.clsData.CNST_STR_LOTTRN + " (LOTT_ItemID, LOTT_Nbr, LOTT_Qty, LOTT_Location, LOTT_Operation) " +
                                      "VALUES ('" + this.CMBLOT_ItemID.Text + "'," + this.CMBLOT_Nbr.Text + "," + this.NUDLOT_Qty.Value + ",'" + this.CMBLOT_Location.Text + "','" + Modules.clsData.CNST_STR_OPERATION_DELETE + "');";
                 //write LOT TRN record
@@ -198,7 +198,7 @@ namespace RogStock2025.Screens
                 SQLCmd.CommandText = "DELETE FROM " + Modules.clsData.CNST_STR_STOCK_LOT + " WHERE LOT_ItemID = '" + this.CMBLOT_ItemID.Text + "' AND LOT_ID = " + this.CMBLOT_Nbr.Text + ";";
                 SQLCmd.ExecuteNonQuery();
                 //save changes
-                SQLTran.Commit();
+                SQLTransaction.Commit();
                 //clear dataset record
                 BNSLOT.RemoveCurrent();
                 //reset form
@@ -210,7 +210,7 @@ namespace RogStock2025.Screens
             }
             catch (Exception ex)
             {
-                SQLTran.Rollback();
+                SQLTransaction.Rollback();
                 MessageBox.Show("Error Deleting Data\n\n" + ex.Message, "Delete Failed!", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
@@ -228,7 +228,7 @@ namespace RogStock2025.Screens
 
             */
 
-            SqlTransaction SQLTran = null;
+            SqlTransaction SQLTransaction = null;
             int intBoolean = 0;
 
             //commit changes to dataset
@@ -264,8 +264,8 @@ namespace RogStock2025.Screens
                     }
 
                     //start transaction
-                    SQLTran = SQLConn.BeginTransaction();
-                    SQLCmd.Transaction = SQLTran;
+                    SQLTransaction = SQLConn.BeginTransaction();
+                    SQLCmd.Transaction = SQLTransaction;
                     //update LOT record
                     SQLCmd.CommandText = "UPDATE " + Modules.clsData.CNST_STR_STOCK_LOT + " SET LOT_Qty = " + this.NUDLOT_Qty.Value + ", LOT_NonNet = " + intBoolean + " WHERE LOT_ID = " + this.CMBLOT_Nbr.Text + ";";
                     SQLCmd.ExecuteNonQuery();
@@ -274,7 +274,7 @@ namespace RogStock2025.Screens
                                          "VALUES ('" + this.CMBLOT_ItemID.Text + "'," + this.CMBLOT_Nbr.Text + "," + this.NUDLOT_Qty.Value + ",'" + this.CMBLOT_Location.Text + "','" + Modules.clsData.CNST_STR_OPERATION_ADJUST + "');";
                     SQLCmd.ExecuteNonQuery();
                     //commit changes
-                    SQLTran.Commit();
+                    SQLTransaction.Commit();
                     //clear form dataset
                     this.BNSLOT.RemoveCurrent();
 
@@ -289,9 +289,9 @@ namespace RogStock2025.Screens
                 {
                     MessageBox.Show("Error Saving Data:\n\n" + ex.Message, "Save Failed!", MessageBoxButtons.OK, MessageBoxIcon.Error);
 
-                    if (SQLTran != null)
+                    if (SQLTransaction != null)
                     {
-                        SQLTran.Rollback();
+                        SQLTransaction.Rollback();
                     }
                 }
             }
@@ -307,6 +307,11 @@ namespace RogStock2025.Screens
               Stock_LOT
 
             */
+
+            if (this.BNSLOT.Count > 0)
+            {
+                this.BNSLOT = new BindingSource();
+            }
 
             this.BNSLOT.DataSource = this.DSTLOT.Tables[Modules.clsData.CNST_STR_STOCK_LOT];
 

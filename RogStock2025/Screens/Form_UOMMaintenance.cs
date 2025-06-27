@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
-using System.Data.SqlClient;
+using Microsoft.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
 using System.Security.Cryptography.X509Certificates;
@@ -78,7 +78,7 @@ namespace RogStock2025.Screens
 
             */
 
-            SqlTransaction SQLTran = null;
+            SqlTransaction SQLTransaction = null;
             SqlConnection SQLConn;
             SqlCommand SQLCmd;
 
@@ -95,12 +95,12 @@ namespace RogStock2025.Screens
                     {
                         SQLConn.Open();
                         //start transaction
-                        SQLTran = SQLConn.BeginTransaction();
+                        SQLTransaction = SQLConn.BeginTransaction();
                         //delete from database
                         SQLCmd = new SqlCommand("DELETE FROM " + Modules.clsData.CNST_STR_STOCK_UOM + " WHERE STKU_Desc = '" + this.CMBSTKU_Desc.Text + "';", SQLConn);
-                        SQLCmd.Transaction = SQLTran;
+                        SQLCmd.Transaction = SQLTransaction;
                         SQLCmd.ExecuteNonQuery();
-                        SQLTran.Commit();
+                        SQLTransaction.Commit();
 
                         //reset form
                         ResetForm("", false);
@@ -111,7 +111,7 @@ namespace RogStock2025.Screens
             }
             catch (Exception ex)
             {
-                SQLTran.Rollback();
+                SQLTransaction.Rollback();
                 MessageBox.Show("Error Deleting Data\n\n" + ex.Message, "Delete Failed!", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
@@ -128,7 +128,7 @@ namespace RogStock2025.Screens
             */
 
             int intBoolean = 0;
-            SqlTransaction SQLTran = null;
+            SqlTransaction SQLTransaction = null;
             SqlConnection SQLConn;
             SqlCommand SQLCmd;
 
@@ -142,7 +142,7 @@ namespace RogStock2025.Screens
                     {
                         SQLConn.Open();
                         //start transaction
-                        SQLTran = SQLConn.BeginTransaction();
+                        SQLTransaction = SQLConn.BeginTransaction();
 
                         //save data to database
                         if (blnNew)
@@ -156,7 +156,7 @@ namespace RogStock2025.Screens
                             {
                                 SQLCmd = new SqlCommand("INSERT INTO " + Modules.clsData.CNST_STR_STOCK_UOM + " (STKU_Desc) " +
                                              "VALUES ('" + this.CMBSTKU_Desc.Text + "');", SQLConn);
-                                SQLCmd.Transaction = SQLTran;
+                                SQLCmd.Transaction = SQLTransaction;
                                 SQLCmd.ExecuteNonQuery();
                             }
                         }
@@ -177,7 +177,7 @@ namespace RogStock2025.Screens
                                 {
                                     SQLCmd = new SqlCommand("UPDATE " + Modules.clsData.CNST_STR_STOCK_ITEMS + " SET STKI_UOM = '" + this.CMBSTKU_Desc.Text + "' " +
                                                      " WHERE STKI_UOM = '" + strUOM + "';", SQLConn);
-                                    SQLCmd.Transaction = SQLTran;
+                                    SQLCmd.Transaction = SQLTransaction;
                                     SQLCmd.ExecuteNonQuery();
                                 }
                                 else
@@ -187,12 +187,12 @@ namespace RogStock2025.Screens
                             }
                         }
                         //write data
-                        SQLTran.Commit();
+                        SQLTransaction.Commit();
                     }
                 }
                 catch (Exception ex)
                 {
-                    SQLTran.Rollback();
+                    SQLTransaction.Rollback();
                     MessageBox.Show("Error Saving Data\n\n" + ex.Message, "Save Failed!", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
 

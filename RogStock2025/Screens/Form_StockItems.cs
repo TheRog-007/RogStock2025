@@ -7,7 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using System.Data.SqlClient;
+using Microsoft.Data.SqlClient;
 using System.Linq.Expressions;
 using System.Reflection;
 using System.Xml.Serialization;
@@ -43,6 +43,13 @@ namespace RogStock2025.Screens
         bool blnLoading = false;
         bool blnShow = true;
         Pen penTemp;
+        //binding sources to link tables to controls
+        BindingSource BNSStock_Item = new BindingSource();
+        BindingSource BNSStock_Description = new BindingSource();
+        //media list populated when loaded
+        List<string> lstMediaOld = new List<string>();
+        //compared to above to check for changes
+        List<string> lstMediaCur = new List<string>();
 
         public frmStockItems()
         {
@@ -50,11 +57,51 @@ namespace RogStock2025.Screens
         }
 
         //other
+        private void BindForm()
+        {
+            /*
+              Created 13/06/2025 By Roger Williams
 
+              binds form to tables: 
+            
+              Stock_Items
+              Stock_Description
+
+              Note: cant add media as listviews do not support binding!
+
+            */
+
+            if (this.BNSStock_Item.Count > 0) 
+            {
+                this.BNSStock_Item = new BindingSource();
+                this.BNSStock_Description = new BindingSource();
+            }
+
+            this.BNSStock_Item.DataSource = this.DSTDataItems.Tables[Modules.clsData.CNST_STR_STOCK_ITEMS];
+            this.BNSStock_Description.DataSource = this.DSTDataDescription.Tables[Modules.clsData.CNST_STR_STOCK_DESCRIPTION];
+
+            //clear bindings
+            this.TXTHidden.DataBindings.Clear();
+            this.CMBSTKI_ProductFamily.DataBindings.Clear();
+            this.CMBSTKI_UOM.DataBindings.Clear();
+            this.NUDSTKI_Price.DataBindings.Clear();
+            this.CHKSTKI_LocLot.DataBindings.Clear();
+            this.TXTSTKD_Desc.DataBindings.Clear();
+            this.TXTSTKD_LongDesc.DataBindings.Clear();
+
+            //bind form controls to stock_LOT
+            this.TXTHidden.DataBindings.Add("text", this.BNSStock_Item, "STKI_ItemID", true, DataSourceUpdateMode.OnPropertyChanged);
+            this.CMBSTKI_ProductFamily.DataBindings.Add("text", this.BNSStock_Item, "STKI_ProductFamily");
+            this.CMBSTKI_UOM.DataBindings.Add("text", this.BNSStock_Item, "STKI_UOM");
+            this.NUDSTKI_Price.DataBindings.Add("value", this.BNSStock_Item, "STKI_Price");
+            this.CHKSTKI_LocLot.DataBindings.Add("checked", this.BNSStock_Item, "STKI_LocLot");
+            this.TXTSTKD_Desc.DataBindings.Add("text", this.BNSStock_Description, "STKD_Desc");
+            this.TXTSTKD_LongDesc.DataBindings.Add("text", this.BNSStock_Description, "STKD_LongDesc");
+        }
         private void ResetForm(string strKeep, bool blnEnable)
         {
             /*
-              Created 25/02/2025 By Roger Williams
+             Created 25/02/2025 By Roger Williams
 
              Resets form 
              Enables/Disables form
@@ -70,10 +117,11 @@ namespace RogStock2025.Screens
             Modules.clsView.ResetForm(this, strKeep);
             Modules.clsView.EnableDisableForm(this, CNST_STR_FIRSTCONTROL, blnEnable);
             blnNew = false;
+            lstMediaCur.Clear();
+            lstMediaOld.Clear();
         }
 
         //data
-
         private bool CheckForUOMProdFam()
         /*
              Created 06/03/2025 By Roger Williams
@@ -123,9 +171,16 @@ namespace RogStock2025.Screens
                 return false;
             }
         }     
-        private void LoadRecord()
+
+           private void LoadRecord()
         {
             /*
+              Modified 16/06/2025 By Roger Williams
+
+              Added code to populate list: lstMediaold/cur with stockitem_media
+              this is used during save to see if anything has changed
+
+              
               Created 18/02/2025 By Roger Williams
               
               - Populates the form
@@ -208,6 +263,9 @@ namespace RogStock2025.Screens
                             LVITemp.Text = DARTemp["STKM_Path"].ToString();
                             LVITemp.SubItems.Add(DARTemp["STKM_Type"].ToString());
                             this.LVMedia.Items.Add(LVITemp);
+                            //add to media lists for comparison on save
+                            lstMediaOld.Add(DARTemp["STKM_Path"].ToString());
+                            lstMediaCur.Add(DARTemp["STKM_Path"].ToString());
                         }
 
                         SQLConn.Close();
@@ -215,6 +273,9 @@ namespace RogStock2025.Screens
                         Modules.clsView.EnableDisableForm(this, CNST_STR_FIRSTCONTROL, true);
                         //update hidden text control with item id
                         this.TXTHidden.Text = this.CMBSTKI_ItemID.Text;
+
+                        //bindform
+                        BindForm();
                     }
                     else
                     {
@@ -248,8 +309,7 @@ namespace RogStock2025.Screens
             SqlCommand SQLCmdItems;
             SqlCommand SQLCmdDesc;
             SqlCommand SQLCmdMedia;
-            SqlTransaction SQLTRNSave;
-            //int intDeleted = 0;
+            SqlTransaction SQLTransaction;
             int intWritten = 0;
 
             try
@@ -263,11 +323,11 @@ namespace RogStock2025.Screens
                     SQLCmdDesc = new SqlCommand("DELETE FROM " + Modules.clsData.CNST_STR_STOCK_DESCRIPTION + " WHERE STKD_ItemID = '" + this.CMBSTKI_ItemID.Text + "';", SQLConn);
                     SQLCmdMedia = new SqlCommand("DELETE FROM " + Modules.clsData.CNST_STR_STOCK_MEDIA + " WHERE STKM_ItemID = '" + this.CMBSTKI_ItemID.Text + "';", SQLConn);
                     //start transction
-                    SQLTRNSave = SQLConn.BeginTransaction();
+                    SQLTransaction = SQLConn.BeginTransaction();
                     //assign commands to the transaction
-                    SQLCmdDesc.Transaction = SQLTRNSave;
-                    SQLCmdItems.Transaction = SQLTRNSave;
-                    SQLCmdMedia.Transaction = SQLTRNSave;
+                    SQLCmdDesc.Transaction = SQLTransaction;
+                    SQLCmdItems.Transaction = SQLTransaction;
+                    SQLCmdMedia.Transaction = SQLTransaction;
 
 
                     try
@@ -293,7 +353,7 @@ namespace RogStock2025.Screens
                                     DADLot.Fill(DSTLot, Modules.clsData.CNST_STR_STOCK_LOT);
                                     SQLCmdLots = new SqlCommand();
                                     SQLCmdLots.Connection = SQLConnLot;
-                                    SQLCmdLots.Transaction = SQLTRNSave;
+                                    SQLCmdLots.Transaction = SQLTransaction;
 
                                     //get lot info write TRN delete
                                     foreach (DataRow DTRTemp in DSTLot.Tables[Modules.clsData.CNST_STR_STOCK_LOT].Rows)
@@ -313,14 +373,14 @@ namespace RogStock2025.Screens
                         }
                        
                         //write changes
-                        SQLTRNSave.Commit();
+                        SQLTransaction.Commit();
                         Modules.clsData.PopulateComboBoxes(this.CMBSTKI_ItemID, Modules.clsData.CNST_STR_STOCK_ITEMS, "", "", "", "", "");
                         ResetForm("", false);
                         MessageBox.Show("Record Deleted!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     }
                     catch (Exception ex)
                     {
-                        SQLTRNSave.Rollback();
+                        SQLTransaction.Rollback();
                         MessageBox.Show("Error Deleting Data:\n" + ex.Message, "Delete Failed!", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     }
 
@@ -336,6 +396,11 @@ namespace RogStock2025.Screens
         private void SaveRecord()
         {
             /*
+              Modified 13/06/2025 By Roger Williams
+            
+              Using databinds except for media table
+
+             
               Created 18/02/2025 By Roger Williams
 
               - Saves record to stock_teims and stock_description (stock_vendors -> v2)
@@ -349,86 +414,179 @@ namespace RogStock2025.Screens
             SqlCommand SQLCmdItems;
             SqlCommand SQLCmdDesc;
             SqlCommand SQLCmdMedia;
-            SqlTransaction SQLTRNSave;
+            SqlTransaction SQLTransaction;
             int intNum = 0;
-            int intWritten = 0;
             int intBoolean = 0;
-            SqlDataAdapter DADTemp1;
-            SqlDataAdapter DADTemp2;
+            bool blnOk = false;
 
-            string strSQL1 = "SELECT * FROM " + Modules.clsData.CNST_STR_STOCK_ITEMS+ " ORDER BY STKI_ItemID;";
-            string strSQL2 = "SELECT * FROM " + Modules.clsData.CNST_STR_STOCK_DESCRIPTION + ";";
-            string strSQL3 = "SELECT * FROM " + Modules.clsData.CNST_STR_STOCK_MEDIA + ";";
+            //commit changes to dataset
+            this.BNSStock_Item.EndEdit();
+            this.BNSStock_Description.EndEdit();
 
             //check required fields completed
             if (Modules.clsView.ValidateRequiredFields(this))
             {
 
-                //check if already exists
+             //check if already exists
+             if (blnNew)
+             { 
                 if (Modules.clsData.StockItemIDExists(this.CMBSTKI_ItemID.Text))
                 {
                     MessageBox.Show("Cannot Add " + this.CMBSTKI_ItemID.Text + " As It Already Exists!", "Duplicate Data Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;
                 }
+             }
+
+                //if existing record check something to save!
+                if (this.DSTDataItems .Tables[Modules.clsData.CNST_STR_STOCK_ITEMS].GetChanges() == null)
+                {
+                    if (this.DSTDataDescription.Tables[Modules.clsData.CNST_STR_STOCK_DESCRIPTION].GetChanges() == null)
+                    {
+                        //MANUALLY check if media changed
+                        if (!blnNew)
+                        {
+                            //check 1: is anything in lstmediacur not in lstmediaold?
+                            foreach (string strTemp in lstMediaCur)
+                            {
+                                if (!lstMediaOld.Contains(strTemp))
+                                {
+                                    blnOk = true;
+                                }
+                            }
+
+                            //check 2: is anything in the lstmedia and not in listview?
+                            foreach (string strTemp in lstMediaOld)
+                            {
+                                if (!lstMediaCur.Contains(strTemp))
+                                {
+                                    blnOk = true;
+                                }
+                            }
+
+                            if (!blnOk)
+                            {
+                                MessageBox.Show("Error Nothing Changed", "Nothing To Save!", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                                return;
+                            }
+                        }
+                    }
+                }
+
                 try
                 {
                     using (SQLConn = new SqlConnection(Modules.clsData.CNST_STR_ODBC))
                     {
                         SQLConn.Open();
-
-                        //create data adapters for update
-                        DADTemp1 = new SqlDataAdapter(strSQL1, SQLConn);
-                        DADTemp2 = new SqlDataAdapter(strSQL2, SQLConn);
                         //create command objects for each table
-                        SQLCmdItems = new SqlCommand("DELETE FROM " + Modules.clsData.CNST_STR_STOCK_ITEMS + " WHERE STKI_ItemID = '" + this.CMBSTKI_ItemID.Text +"';", SQLConn);          
-                        SQLCmdDesc = new SqlCommand("DELETE FROM " + Modules.clsData.CNST_STR_STOCK_DESCRIPTION + " WHERE STKD_ItemID = '" + this.CMBSTKI_ItemID.Text +"';", SQLConn);     
-                        SQLCmdMedia = new SqlCommand("DELETE FROM " + Modules.clsData.CNST_STR_STOCK_MEDIA + " WHERE STKM_ItemID = '"  + this.CMBSTKI_ItemID.Text + "';", SQLConn);          
+                        SQLCmdItems = new SqlCommand("SELECT;",SQLConn);
+                        SQLCmdDesc = new SqlCommand("SELECT;", SQLConn);
+                        SQLCmdMedia = new SqlCommand("SELECT;", SQLConn);
+
                         //start transction
-                        SQLTRNSave = SQLConn.BeginTransaction();
+                        SQLTransaction = SQLConn.BeginTransaction();
                         //assign commands to the transaction
-                        SQLCmdDesc.Transaction = SQLTRNSave;
-                        SQLCmdItems.Transaction = SQLTRNSave;
-                        SQLCmdMedia.Transaction = SQLTRNSave;
+                        SQLCmdDesc.Transaction = SQLTransaction;
+                        SQLCmdItems.Transaction = SQLTransaction;
+                        SQLCmdMedia.Transaction = SQLTransaction;
 
                         try
                         {
                             if (!blnNew)
                             {
-                                //delete existing
-                                intWritten = SQLCmdItems.ExecuteNonQuery();
-                                intWritten = SQLCmdDesc.ExecuteNonQuery();
-                                intWritten = SQLCmdMedia.ExecuteNonQuery();
+                                if (DSTDataItems.Tables[Modules.clsData.CNST_STR_STOCK_ITEMS].Rows[0].RowState == DataRowState.Modified)
+                                {
+                                    //Update records!
+                                    intBoolean = this.CHKSTKI_LocLot.Checked == true ? -1 : 0;
+                                    SQLCmdItems.CommandText = "UPDATE " + Modules.clsData.CNST_STR_STOCK_ITEMS + " " +
+                                                              "SET STKI_UOM = '" + this.CMBSTKI_UOM.Text + "', STKI_ProductFamily ='" + this.CMBSTKI_ProductFamily.Text + "', STKI_Price =" + this.NUDSTKI_Price.Value +
+                                                              ", STKI_LocLot =" + intBoolean + " WHERE STKI_ItemID ='" + this.CMBSTKI_ItemID.Text + "';";
+                                    SQLCmdItems.ExecuteNonQuery();
+                                }
+
+                                if (DSTDataDescription.Tables[Modules.clsData.CNST_STR_STOCK_DESCRIPTION].Rows[0].RowState != DataRowState.Unchanged )
+                                { 
+                                    if (DSTDataDescription.Tables[Modules.clsData.CNST_STR_STOCK_DESCRIPTION].Rows[0].RowState == DataRowState.Modified)
+                                    {
+                                        SQLCmdDesc.CommandText = "UPDATE " + Modules.clsData.CNST_STR_STOCK_DESCRIPTION + " " +
+                                                                 "SET STKD_Desc = '" + this.TXTSTKD_Desc.Text + "', STKD_LongDesc ='" + this.TXTSTKD_LongDesc.Text + "'" +
+                                                                 " WHERE STKD_ItemID ='" + this.CMBSTKI_ItemID.Text + "';";
+                                    }
+
+                                    SQLCmdDesc.ExecuteNonQuery();
+                                }
+                            }
+                            else
+                            {
+                                //add new records 
+                                intBoolean = this.CHKSTKI_LocLot.Checked == true ? -1 : 0;
+                                SQLCmdItems.CommandText = "INSERT INTO " + Modules.clsData.CNST_STR_STOCK_ITEMS + " (STKI_ItemID, STKI_UOM, STKI_ProductFamily, STKI_Price, STKI_LocLot) " +
+                                                          "VALUES('" + this.CMBSTKI_ItemID.Text + "','" + this.CMBSTKI_UOM.Text + "','" + this.CMBSTKI_ProductFamily.Text + "'," + this.NUDSTKI_Price.Value + "," + intBoolean + ");";
+                                SQLCmdDesc.CommandText = "INSERT INTO " + Modules.clsData.CNST_STR_STOCK_DESCRIPTION + " (STKD_ItemID, STKD_Desc, STKD_LongDesc) " +
+                                                          "VALUES('" + this.CMBSTKI_ItemID.Text + "','" + this.TXTSTKD_Desc.Text + "','" + this.TXTSTKD_LongDesc.Text + "');";
+
+                                SQLCmdDesc.ExecuteNonQuery();
                             }
 
-                            //insert records!
-                            intBoolean = this.CHKSTKI_LocLot.Checked == true ? -1 : 0;
-                            SQLCmdItems.CommandText = "INSERT INTO " + Modules.clsData.CNST_STR_STOCK_ITEMS + " (STKI_ItemID, STKI_UOM, STKI_ProductFamily, STKI_Price, STKI_LocLot) " +
-                                                      "VALUES('" + this.CMBSTKI_ItemID.Text + "','" + this.CMBSTKI_UOM.Text + "','" + this.CMBSTKI_ProductFamily.Text + "'," + this.NUDSTKI_Price.Value + "," + intBoolean + ");";
-                            SQLCmdDesc.CommandText = "INSERT INTO " + Modules.clsData.CNST_STR_STOCK_DESCRIPTION + " (STKD_ItemID, STKD_Desc, STKD_LongDesc) " +
-                                                      "VALUES('" + this.CMBSTKI_ItemID.Text + "','" + this.TXTSTKD_Desc.Text + "','" + this.TXTSTKD_LongDesc.Text + "');";
+                            //store media files if any handled differently as 1-many relationship
+                            if (blnNew)
+                            {
+                                //add everything in the listview
+                                for (intNum = 0; intNum != this.LVMedia.Items.Count; intNum++)
+                                {                                                                                                                                                                                                                    //subitems start at 1
+                                    SQLCmdMedia.CommandText = "INSERT INTO " + Modules.clsData.CNST_STR_STOCK_MEDIA + " (STKM_ItemID, STKM_Path, STKM_Type) VALUES ('" + this.CMBSTKI_ItemID.Text + "','" + this.LVMedia.Items[intNum].Text + "','" + this.LVMedia.Items[intNum].SubItems[1].Text + "');";
+                                    SQLCmdMedia.ExecuteNonQuery();
+                                }
+                            }
+                            else
+                            {
+                                //MANUALLY check if new/deleted/edited!
 
-                            intWritten = SQLCmdItems.ExecuteNonQuery();
-                            intWritten = SQLCmdDesc.ExecuteNonQuery();
+                                //check 1: is anything in lstmediacur not in lstmediaold?
+                                foreach (string strTemp in lstMediaCur)
+                                {
+                                    if (!lstMediaOld.Contains(strTemp))
+                                    {
+                                        //get listview item
+                                        foreach (ListViewItem LVITemp in this.LVMedia.Items)
+                                        {
+                                            if (LVITemp.Text == strTemp)
+                                            {
+                                                //add
+                                                SQLCmdMedia.CommandText = "INSERT INTO " + Modules.clsData.CNST_STR_STOCK_MEDIA + " (STKM_ItemID, STKM_Path, STKM_Type) VALUES ('" + this.CMBSTKI_ItemID.Text + "','" + LVITemp.Text + "','" + LVITemp.SubItems[1].Text + "');";
+                                                SQLCmdMedia.ExecuteNonQuery();
+                                            }
+                                        }
+                                    }
+                                }
 
-                            //store media files if any
-                            for (intNum = 0; intNum != this.LVMedia.Items.Count; intNum++)
-                            {                                                                                                                                                                                                                    //subitems start at 1
-                                SQLCmdMedia.CommandText = "INSERT INTO " + Modules.clsData.CNST_STR_STOCK_MEDIA + " (STKM_ItemID, STKM_Path, STKM_Type) VALUES ('" + this.CMBSTKI_ItemID.Text + "','" + this.LVMedia.Items[intNum].Text + "','" + this.LVMedia.Items[intNum].SubItems[1].Text + "');";
-                                intWritten = SQLCmdMedia.ExecuteNonQuery();
+                                //check 2: is anything in the lstmedia and not in listview?
+                                foreach (string strTemp in lstMediaOld)
+                                {
+                                    if (!lstMediaCur.Contains(strTemp))
+                                    {
+                                        //add
+                                        SQLCmdMedia.CommandText = "DELETE FROM " + Modules.clsData.CNST_STR_STOCK_MEDIA + " WHERE STKM_ItemID ='" + this.CMBSTKI_ItemID.Text + "' AND STKM_Path ='" + strTemp + "';";
+                                        SQLCmdMedia.ExecuteNonQuery();
+                                    }
+                                }
                             }
 
                             //check lots for item ID and loc/lot tracking switched OFF
                             if (this.CHKSTKI_LocLot.Checked == false)
-                            { 
-                               if (Modules.clsData.CheckForLotsForItemID(this.CMBSTKI_ItemID.Text))
-                               {
-                                   SQLCmdItems.CommandText = "DELETE FROM " + Modules.clsData.CNST_STR_STOCK_LOT + " WHERE LOT_ItemID = '" + this.CMBSTKI_ItemID.Text + "';";
-                                   SQLCmdItems.ExecuteNonQuery();
-                               }
+                            {
+                                if (Modules.clsData.CheckForLotsForItemID(this.CMBSTKI_ItemID.Text))
+                                {
+                                    SQLCmdItems.CommandText = "DELETE FROM " + Modules.clsData.CNST_STR_STOCK_LOT + " WHERE LOT_ItemID = '" + this.CMBSTKI_ItemID.Text + "';";
+                                    SQLCmdItems.ExecuteNonQuery();
+                                }
                             }
                            
                             //write changes
-                            SQLTRNSave.Commit();
+                            SQLTransaction.Commit();
+                            //clear form dataset
+                            this.BNSStock_Description.RemoveCurrent();
+                            this.BNSStock_Item.RemoveCurrent();
+
                             //reset form
                             ResetForm("", false);
                             Modules.clsData.PopulateComboBoxes(this.CMBSTKI_ItemID, Modules.clsData.CNST_STR_STOCK_ITEMS, "", "", "", "", "");
@@ -436,7 +594,7 @@ namespace RogStock2025.Screens
                         }
                         catch (Exception ex)
                         {
-                           SQLTRNSave.Rollback();
+                           SQLTransaction.Rollback();
                            MessageBox.Show("Error Saving Data:\n" + ex.Message,"Save Failed!",MessageBoxButtons.OK,MessageBoxIcon.Error);  
                         }
 
@@ -454,6 +612,10 @@ namespace RogStock2025.Screens
         private bool CheckForChanges()
         {
             /*
+              Modified 18/06/2025 By Roger Williams
+            
+              Now uses lstmediacur/old to check for media changes
+
               Created 19/02/2025 By Roger Williams
 
               Checks datasets and compares values to controls to see if any changes
@@ -499,9 +661,20 @@ namespace RogStock2025.Screens
                 intChangesMade++;
             }
             //check media
-            for (intNum = 0; intNum != this.LVMedia.Items.Count; intNum++)
+
+            //check 1: is anything in lstmediacur not in lstmediaold?
+            foreach (string strTemp in lstMediaCur)
             {
-                if (DSTDataMedia.Tables[Modules.clsData.CNST_STR_STOCK_MEDIA].Select("STKM_ItemID ='" + this.CMBSTKI_ItemID.Text + "' AND STKM_Path ='" + this.LVMedia.Items[intNum].Text + "'").Length == 0)
+                if (!lstMediaOld.Contains(strTemp))
+                {
+                    intChangesMade++;
+                }
+            }
+
+            //check 2: is anything in the lstmedia and not in listview?
+            foreach (string strTemp in lstMediaOld)
+            {
+                if (!lstMediaCur.Contains(strTemp))
                 {
                     intChangesMade++;
                 }
@@ -519,12 +692,18 @@ namespace RogStock2025.Screens
 
         private void AddFile()
         {
-                /*
-                Created 17/02/2025 By Roger Williams
+            /*
 
-                Adds selected file to list
+            Modified 17/06/2025 By Roger Williams
 
-                */
+            Adds to lstMediaCur as well
+
+
+            Created 17/02/2025 By Roger Williams
+
+            Adds selected file to list
+
+            */
 
             ListViewItem LVITemp;
             string strTemp1 = "";
@@ -538,10 +717,17 @@ namespace RogStock2025.Screens
 
             if (this.OFDSelectFile.FileName != "")
             {
+                //first make sure file not in list!
+                if (lstMediaCur.Contains(this.OFDSelectFile.FileName))
+                {
+                    MessageBox.Show("File Already In List!", "Duplicate Filename", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                    return;
+                }
+
                 LVITemp = new ListViewItem();
                 LVITemp.Text = this.OFDSelectFile.FileName;
                 intNum1 = this.OFDSelectFile.FilterIndex;
-
+                lstMediaCur.Add(this.OFDSelectFile.FileName);
 
                 //extract filter first part
                 if (intNum1 == 1)
@@ -564,6 +750,11 @@ namespace RogStock2025.Screens
         private void RemoveFile()
         {
             /*
+               Modified 17/06/2025 By Roger Williams
+
+               Removes from lstMediaCur as well
+               
+
                Created 17/02/2025 By Roger Williams
 
                Removes selectred item
@@ -571,6 +762,7 @@ namespace RogStock2025.Screens
              */
             if (this.LVMedia.SelectedItems.Count != 0)
             {
+                lstMediaCur.Remove(this.LVMedia.SelectedItems[0].Text);
                 this.LVMedia.Items.RemoveAt(this.LVMedia.SelectedItems[0].Index);
             }
         }
@@ -583,7 +775,7 @@ namespace RogStock2025.Screens
               
               Populates the comboboxes with table values and disables form 
 
-               First checks if any UOM and product family records, if not wont open!
+              First checks if any UOM and product family records, if not wont open!
 
             */
 
@@ -611,7 +803,6 @@ namespace RogStock2025.Screens
               
               Draws line across screen
             */
-
             //draw line
             e.Graphics.DrawLine(penTemp, 0, 80, this.Width, 80);
         }
@@ -756,6 +947,7 @@ namespace RogStock2025.Screens
               Created 17/02/2025 By Roger Williams
               
             */
+
             //if new record set txthidden and its changed property
             if (blnNew)
             { 

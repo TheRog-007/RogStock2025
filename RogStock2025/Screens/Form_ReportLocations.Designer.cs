@@ -151,7 +151,7 @@
             this.RPTLocations.Enabled = false;
             this.RPTLocations.Location = new System.Drawing.Point(11, 116);
             this.RPTLocations.Name = "RPTLocations";
-            this.RPTLocations.ServerReport.BearerToken = null;
+        //    this.RPTLocations.ServerReport.BearerToken = null;
             this.RPTLocations.ServerReport.DisplayName = "UOM Listing";
             this.RPTLocations.ServerReport.ReportPath = "/projects/VisualStudio/Csharp/RogStock2025/RogStock_Reports\\rptUOM";
             this.RPTLocations.ServerReport.ReportServerUrl = new System.Uri("http://DESKTOP-06NTVAV:80/ReportServer", System.UriKind.Absolute);

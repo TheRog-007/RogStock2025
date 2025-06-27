@@ -2,7 +2,7 @@
 <RptDataSource xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" Name="DASRogStock">
   <ConnectionProperties>
     <Extension>ODBC</Extension>
-    <ConnectString>Dsn=DATA2019</ConnectString>
+    <ConnectString>Dsn=DATA2019;app=Microsoft® Visual Studio®;wsid=DESKTOP-694Q8HR;database=RogStock;language=us_english;quotedid=No</ConnectString>
   </ConnectionProperties>
   <DataSourceID>85d93bd8-f578-4baf-8968-c9020e0bab8b</DataSourceID>
 </RptDataSource>

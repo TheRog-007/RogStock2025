@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
-using System.Data.SqlClient;
+using Microsoft.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
 using System.Text;
@@ -164,7 +164,7 @@ namespace RogStock2025.Screens
             */
 
             int intBoolean = 0;
-            SqlTransaction SQLTran = null;
+            SqlTransaction SQLTransaction = null;
             SqlParameter SQLParam;
             bool blnLocLot = Modules.clsData.CheckForLotTracking(this.CMBSTKI_ItemID.Text);
             DataTable tblLots = this.DSTTemp.Tables[Modules.clsData.CNST_STR_STOCK_LOT].GetChanges();
@@ -203,8 +203,8 @@ namespace RogStock2025.Screens
                 try
                 {
                     //start transaction
-                    SQLTran = SQLConn.BeginTransaction();
-                    SQLCmd.Transaction = SQLTran;
+                    SQLTransaction = SQLConn.BeginTransaction();
+                    SQLCmd.Transaction = SQLTransaction;
 
                     SQLCmd.ExecuteNonQuery();
                     SQLCmd.CommandText = "UPDATE " + Modules.clsData.CNST_STR_STOCK_LOC + " SET LOC_Qty = " + this.NUDLOC_Qty.Value + " WHERE LOC_ItemID = '" + this.CMBSTKI_ItemID.Text + "' AND LOC_Location ='" + this.CMBLOC_Location.Text + "';";
@@ -230,7 +230,7 @@ namespace RogStock2025.Screens
                         }
                     }
                     //write data
-                    SQLTran.Commit();
+                    SQLTransaction.Commit();
 
                     //reset form
                     ResetForm("", false);
@@ -241,7 +241,7 @@ namespace RogStock2025.Screens
                 }
                 catch (Exception ex)
                 {
-                    SQLTran.Rollback();
+                    SQLTransaction.Rollback();
                     MessageBox.Show("Error Saving Data:\n\n" + ex.Message, "Save Failed!", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }

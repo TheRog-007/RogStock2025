@@ -6,7 +6,7 @@ RogStock InstaLL
 - Install SQL Server Management Studio
 - Install SQL Reporting Services
 - Restore BAK file using SQL Server Management Studio
-- Install Visual Sutio Community if you do not already have Visual Studio
+- Install Visual Stuio Community if you do not already have Visual Studio
 - Compile!
 
 As the project advances, such as reports getting created these instructions will expand.

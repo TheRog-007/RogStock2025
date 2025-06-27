@@ -8,7 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Data;
-using System.Data.SqlClient;
+using Microsoft.Data.SqlClient;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 using System.Data.SqlTypes;
 using System.Diagnostics;
@@ -139,7 +139,7 @@ namespace RogStock2025.Screens
             DataSet DSTLot;
             SqlDataAdapter DADLot;
             bool blnLocLot = Modules.clsData.CheckForLotTracking(this.CMBLOC_ItemID.Text);
-            SqlTransaction SQLTran = null;
+            SqlTransaction SQLTransaction = null;
             SqlConnection SQLConnLot;
 
             if (this.DSTLoc.Tables[Modules.clsData.CNST_STR_STOCK_LOC].Rows.Count == 0)
@@ -150,8 +150,8 @@ namespace RogStock2025.Screens
             try
             {
                 //start transaction
-                SQLTran = SQLConn.BeginTransaction();
-                SQLCmd.Transaction = SQLTran;
+                SQLTransaction = SQLConn.BeginTransaction();
+                SQLCmd.Transaction = SQLTransaction;
                 //delete from database
                 SQLCmd.CommandText = "DELETE FROM " + Modules.clsData.CNST_STR_STOCK_LOC + " WHERE LOC_ItemID = '" + this.CMBLOC_ItemID.Text + "' AND LOC_Location = '" + this.CMBLOC_Location.Text + "';";
                 SQLCmd.ExecuteNonQuery();
@@ -187,7 +187,7 @@ namespace RogStock2025.Screens
                     }
                 }
 
-                SQLTran.Commit();
+                SQLTransaction.Commit();
 
                 BNSLoc.RemoveCurrent();
                 //reset form
@@ -199,7 +199,7 @@ namespace RogStock2025.Screens
             }
             catch (Exception ex)
             {
-                SQLTran.Rollback();
+                SQLTransaction.Rollback();
                 MessageBox.Show("Error Deleting Data\n\n" + ex.Message, "Delete Failed!", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
@@ -220,7 +220,7 @@ namespace RogStock2025.Screens
             */
 
             int intBoolean = 0;
-            SqlTransaction SQLTran = null;
+            SqlTransaction SQLTransaction = null;
             SqlParameter SQLParam;
             bool blnLocLot = Modules.clsData.CheckForLotTracking(this.CMBLOC_ItemID.Text);
 
@@ -250,8 +250,8 @@ namespace RogStock2025.Screens
                     intBoolean = this.CHK_LOC_NonNet.Checked == true ? -1 : 0;
 
                     //start transaction
-                    SQLTran = SQLConn.BeginTransaction();
-                    SQLCmd.Transaction = SQLTran;
+                    SQLTransaction = SQLConn.BeginTransaction();
+                    SQLCmd.Transaction = SQLTransaction;
 
                     //save data to database
                     if (blnNew)
@@ -314,7 +314,7 @@ namespace RogStock2025.Screens
                     }
 
                     //write data
-                    SQLTran.Commit();
+                    SQLTransaction.Commit();
 
                     //clear form bindings
                     this.BNSLoc.RemoveCurrent();
@@ -328,7 +328,7 @@ namespace RogStock2025.Screens
                 }
                 catch (Exception ex)
                 {
-                    SQLTran.Rollback();
+                    SQLTransaction.Rollback();
                     MessageBox.Show("Error Saving Data:\n\n" + ex.Message, "Save Failed!", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
@@ -344,6 +344,10 @@ namespace RogStock2025.Screens
               Stock_Loc
 
             */
+            if (this.BNSLoc.Count > 0)
+            {
+                this.BNSLoc = new BindingSource();
+            }
 
             this.BNSLoc.DataSource = this.DSTLoc.Tables[Modules.clsData.CNST_STR_STOCK_LOC];
            
