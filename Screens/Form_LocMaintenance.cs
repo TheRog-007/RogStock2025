@@ -68,6 +68,9 @@ namespace RogStock2025.Screens
         //holds current location used if renaming an existing location
         string strLocation = string.Empty;
 
+        //find form
+        frmFind frmTemp = new frmFind(Modules.clsTables.CNST_STR_FINDLOC);
+
         public frmLocMaintenance()
         {
             InitializeComponent();
@@ -94,13 +97,13 @@ namespace RogStock2025.Screens
             if (this.DSTLoc != null)
             {
                 try
-                { 
-                    if (this.DSTLoc.Tables[Modules.clsData.CNST_STR_STOCK_LOC].GetChanges() != null)
+                {
+                    if (this.DSTLoc.Tables[Modules.clsTables.CNST_STR_STOCK_LOC].GetChanges() != null)
                     {
                         this.BNSLoc.CancelEdit();
                     }
                 }
-               catch (Exception ex)
+                catch (Exception ex)
                 {
                     //should never get here!
                 }
@@ -110,7 +113,8 @@ namespace RogStock2025.Screens
             Modules.clsView.ResetForm(this, strKeep);
             Modules.clsView.EnableDisableForm(this, CNST_STR_FIRSTCONTROL, blnEnable);
             blnNew = false;
-            strItemID = string.Empty;;
+            strItemID = string.Empty;
+            this.BTNFind.Enabled = true;
 
             if (blnShow)
             {
@@ -142,7 +146,7 @@ namespace RogStock2025.Screens
             SqlTransaction SQLTransaction = null;
             SqlConnection SQLConnLot;
 
-            if (this.DSTLoc.Tables[Modules.clsData.CNST_STR_STOCK_LOC].Rows.Count == 0)
+            if (this.DSTLoc.Tables[Modules.clsTables.CNST_STR_STOCK_LOC].Rows.Count == 0)
             {
                 return;
             }
@@ -153,10 +157,10 @@ namespace RogStock2025.Screens
                 SQLTransaction = SQLConn.BeginTransaction();
                 SQLCmd.Transaction = SQLTransaction;
                 //delete from database
-                SQLCmd.CommandText = "DELETE FROM " + Modules.clsData.CNST_STR_STOCK_LOC + " WHERE LOC_ItemID = '" + this.CMBLOC_ItemID.Text + "' AND LOC_Location = '" + this.CMBLOC_Location.Text + "';";
+                SQLCmd.CommandText = "DELETE FROM " + Modules.clsTables.CNST_STR_STOCK_LOC + " WHERE LOC_ItemID = '" + this.CMBLOC_ItemID.Text + "' AND LOC_Location = '" + this.CMBLOC_Location.Text + "';";
                 SQLCmd.ExecuteNonQuery();
                 //write TRN
-                SQLCmd.CommandText = "INSERT INTO " + Modules.clsData.CNST_STR_LOCTRN + " (LOCT_ItemID, LOCT_Location, LOCT_Qty, LOCT_Operation) " +
+                SQLCmd.CommandText = "INSERT INTO " + Modules.clsTables.CNST_STR_LOCTRN + " (LOCT_ItemID, LOCT_Location, LOCT_Qty, LOCT_Operation) " +
                                         "VALUES ('" + this.CMBLOC_ItemID.Text + "','" + this.CMBLOC_Location.Text + "'," + this.NUDLOC_Qty.Value + ",'" + Modules.clsData.CNST_STR_OPERATION_DELETE + "');";
                 SQLCmd.ExecuteNonQuery();
 
@@ -166,23 +170,23 @@ namespace RogStock2025.Screens
                     //get lot rows into dstlot
                     using (SQLConnLot = new SqlConnection(Modules.clsData.CNST_STR_ODBC))
                     {
-                        DADLot = new SqlDataAdapter("SELECT * FROM " + Modules.clsData.CNST_STR_STOCK_LOT + " WHERE LOT_ItemID = '" + this.CMBLOC_ItemID.Text + "' AND LOT_Location = '" + this.CMBLOC_Location.Text + "';", SQLConnLot);
+                        DADLot = new SqlDataAdapter("SELECT * FROM " + Modules.clsTables.CNST_STR_STOCK_LOT + " WHERE LOT_ItemID = '" + this.CMBLOC_ItemID.Text + "' AND LOT_Location = '" + this.CMBLOC_Location.Text + "';", SQLConnLot);
                         DSTLot = new DataSet();
-                        DADLot.Fill(DSTLot, Modules.clsData.CNST_STR_STOCK_LOT);
+                        DADLot.Fill(DSTLot, Modules.clsTables.CNST_STR_STOCK_LOT);
 
                         //get lot info write TRN delete
-                        foreach (DataRow DTRTemp in DSTLot.Tables[Modules.clsData.CNST_STR_STOCK_LOT].Rows)
+                        foreach (DataRow DTRTemp in DSTLot.Tables[Modules.clsTables.CNST_STR_STOCK_LOT].Rows)
                         {
-                                //create TRN lot
-                                SQLCmd.CommandText = "INSERT INTO " + Modules.clsData.CNST_STR_LOTTRN + " (LOTT_ItemID, LOTT_Nbr, LOTT_Qty, LOTT_Location, LOTT_Operation) " +
-                                                    "VALUES ('" + this.CMBLOC_ItemID.Text + "'," + DTRTemp["LOT_ID"] + "," + DTRTemp["LOT_Qty"] + ",'" + DTRTemp["LOT_Location"] + "','" + Modules.clsData.CNST_STR_OPERATION_DELETE + "');";
-                                //write LOT TRN record
-                                SQLCmd.ExecuteNonQuery();
+                            //create TRN lot
+                            SQLCmd.CommandText = "INSERT INTO " + Modules.clsTables.CNST_STR_LOTTRN + " (LOTT_ItemID, LOTT_Nbr, LOTT_Qty, LOTT_Location, LOTT_Operation) " +
+                                                "VALUES ('" + this.CMBLOC_ItemID.Text + "'," + DTRTemp["LOT_ID"] + "," + DTRTemp["LOT_Qty"] + ",'" + DTRTemp["LOT_Location"] + "','" + Modules.clsData.CNST_STR_OPERATION_DELETE + "');";
+                            //write LOT TRN record
+                            SQLCmd.ExecuteNonQuery();
 
-                                //delete existing lot
-                                SQLCmd.CommandText = "DELETE FROM " + Modules.clsData.CNST_STR_STOCK_LOT + "  WHERE LOT_ID = " + DTRTemp["LOT_ID"] + ";";
-                                //write LOT record
-                                SQLCmd.ExecuteNonQuery();
+                            //delete existing lot
+                            SQLCmd.CommandText = "DELETE FROM " + Modules.clsTables.CNST_STR_STOCK_LOT + "  WHERE LOT_ID = " + DTRTemp["LOT_ID"] + ";";
+                            //write LOT record
+                            SQLCmd.ExecuteNonQuery();
                         }
                     }
                 }
@@ -192,8 +196,8 @@ namespace RogStock2025.Screens
                 BNSLoc.RemoveCurrent();
                 //reset form
                 ResetForm("", false);
-                Modules.clsData.PopulateComboBoxes(this.CMBLOC_ItemID, Modules.clsData.CNST_STR_STOCK_ITEMS, "", "", "", "", "WHERE STKI_LocLot = 0",false);
-                Modules.clsData.PopulateComboBoxes(this.CMBLOC_Location, Modules.clsData.CNST_STR_STOCK_LOC, "LOC_ItemID", this.CMBLOC_ItemID.Text, "", "", "",false);
+                Modules.clsData.PopulateComboBoxes(this.CMBLOC_ItemID, Modules.clsTables.CNST_STR_STOCK_ITEMS, "", "", "", "", "WHERE STKI_LocLot = 0", false);
+                Modules.clsData.PopulateComboBoxes(this.CMBLOC_Location, Modules.clsTables.CNST_STR_STOCK_LOC, "LOC_ItemID", this.CMBLOC_ItemID.Text, "", "", "", false);
                 MessageBox.Show("Record Deleted!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
             }
@@ -230,13 +234,13 @@ namespace RogStock2025.Screens
 
 
             if (this.DSTLoc != null)
-            { 
-                if (this.DSTLoc.Tables[Modules.clsData.CNST_STR_STOCK_LOC].Rows.Count == 0)
+            {
+                if (this.DSTLoc.Tables[Modules.clsTables.CNST_STR_STOCK_LOC].Rows.Count == 0)
                 {
                     return;
                 }
 
-                if (this.DSTLoc.Tables[Modules.clsData.CNST_STR_STOCK_LOC].Rows.Count == 0 && !blnNew)
+                if (this.DSTLoc.Tables[Modules.clsTables.CNST_STR_STOCK_LOC].Rows.Count == 0 && !blnNew)
                 {
                     return;
                 }
@@ -262,13 +266,13 @@ namespace RogStock2025.Screens
                             return;
                         }
                         else
-                        { 
-                            SQLCmd.CommandText = "INSERT INTO " + Modules.clsData.CNST_STR_STOCK_LOC + " (LOC_ItemID, LOC_Location, LOC_Qty, LOC_Description, LOC_NonNet) " +
+                        {
+                            SQLCmd.CommandText = "INSERT INTO " + Modules.clsTables.CNST_STR_STOCK_LOC + " (LOC_ItemID, LOC_Location, LOC_Qty, LOC_Description, LOC_NonNet) " +
                                                  "VALUES ('" + this.CMBLOC_ItemID.Text + "','" + this.CMBLOC_Location.Text + "'," + this.NUDLOC_Qty.Value + ",'" + this.TXTLOC_Desc.Text + "'," + intBoolean + ");";
                             SQLCmd.ExecuteNonQuery();
 
                             //create TRN loc
-                            SQLCmd.CommandText = "INSERT INTO " + Modules.clsData.CNST_STR_LOCTRN + " (LOCT_ItemID, LOCT_Location, LOCT_Qty, LOCT_Operation) " +
+                            SQLCmd.CommandText = "INSERT INTO " + Modules.clsTables.CNST_STR_LOCTRN + " (LOCT_ItemID, LOCT_Location, LOCT_Qty, LOCT_Operation) " +
                                                     "VALUES ('" + this.CMBLOC_ItemID.Text + "','" + this.CMBLOC_Location.Text + "'," + this.NUDLOC_Qty.Value + ",'" + Modules.clsData.CNST_STR_OPERATION_CREATE + "');";
                             SQLCmd.ExecuteNonQuery();
 
@@ -287,7 +291,7 @@ namespace RogStock2025.Screens
 
                                 //write LOT TRN record
                                 SQLCmd.CommandType = CommandType.Text;
-                                SQLCmd.CommandText = "INSERT INTO " + Modules.clsData.CNST_STR_LOTTRN + " (LOTT_ItemID, LOTT_Nbr, LOTT_Location, LOTT_Qty, LOTT_Operation) " +
+                                SQLCmd.CommandText = "INSERT INTO " + Modules.clsTables.CNST_STR_LOTTRN + " (LOTT_ItemID, LOTT_Nbr, LOTT_Location, LOTT_Qty, LOTT_Operation) " +
                                                      "VALUES ('" + this.CMBLOC_ItemID.Text + "'," + SQLCmd.Parameters["@lotNbr"].Value + ",'" + this.CMBLOC_Location.Text + "'," + this.NUDLOC_Qty.Value + ",'" + Modules.clsData.CNST_STR_OPERATION_CREATE + "');";
                                 SQLCmd.ExecuteNonQuery();
                             }
@@ -296,18 +300,18 @@ namespace RogStock2025.Screens
                     else
                     {
                         //if existing record check something to save!
-                        if (this.DSTLoc.Tables[Modules.clsData.CNST_STR_STOCK_LOC].GetChanges() == null)
+                        if (this.DSTLoc.Tables[Modules.clsTables.CNST_STR_STOCK_LOC].GetChanges() == null)
                         {
                             MessageBox.Show("Error Nothing Changed", "Nothing To Save!", MessageBoxButtons.OK, MessageBoxIcon.Error);
                             return;
                         }
 
-                        SQLCmd.CommandText = "UPDATE " + Modules.clsData.CNST_STR_STOCK_LOC + " SET LOC_Qty = " + this.NUDLOC_Qty.Value + ", LOC_Description = '" + this.TXTLOC_Desc.Text + "', LOC_NonNet = " + intBoolean + " WHERE LOC_ItemID = '" + this.CMBLOC_ItemID.Text +
+                        SQLCmd.CommandText = "UPDATE " + Modules.clsTables.CNST_STR_STOCK_LOC + " SET LOC_Qty = " + this.NUDLOC_Qty.Value + ", LOC_Description = '" + this.TXTLOC_Desc.Text + "', LOC_NonNet = " + intBoolean + " WHERE LOC_ItemID = '" + this.CMBLOC_ItemID.Text +
                                              "' AND LOC_Location = '" + strLocation + "';";
                         SQLCmd.ExecuteNonQuery();
 
                         //create TRN loc
-                        SQLCmd.CommandText = "INSERT INTO " + Modules.clsData.CNST_STR_LOCTRN + " (LOCT_ItemID, LOCT_Location, LOCT_Qty, LOCT_Operation) " +
+                        SQLCmd.CommandText = "INSERT INTO " + Modules.clsTables.CNST_STR_LOCTRN + " (LOCT_ItemID, LOCT_Location, LOCT_Qty, LOCT_Operation) " +
                                                 "VALUES ('" + this.CMBLOC_ItemID.Text + "','" + this.CMBLOC_Location.Text + "'," + this.NUDLOC_Qty.Value + ",'" + Modules.clsData.CNST_STR_OPERATION_ADJUST + "');";
                         SQLCmd.ExecuteNonQuery();
 
@@ -321,8 +325,8 @@ namespace RogStock2025.Screens
 
                     //reset form
                     ResetForm("", false);
-                    Modules.clsData.PopulateComboBoxes(this.CMBLOC_ItemID, Modules.clsData.CNST_STR_STOCK_ITEMS, "", "", "", "", "WHERE STKI_LocLot = 0", false);
-                    Modules.clsData.PopulateComboBoxes(this.CMBLOC_Location, Modules.clsData.CNST_STR_STOCK_LOC, "LOC_ItemID", this.CMBLOC_ItemID.Text, "", "", "", false);
+                    Modules.clsData.PopulateComboBoxes(this.CMBLOC_ItemID, Modules.clsTables.CNST_STR_STOCK_ITEMS, "", "", "", "", "WHERE STKI_LocLot = 0", false);
+                    Modules.clsData.PopulateComboBoxes(this.CMBLOC_Location, Modules.clsTables.CNST_STR_STOCK_LOC, "LOC_ItemID", this.CMBLOC_ItemID.Text, "", "", "", false);
                     MessageBox.Show("Record Saved!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                 }
@@ -349,8 +353,8 @@ namespace RogStock2025.Screens
                 this.BNSLoc = new BindingSource();
             }
 
-            this.BNSLoc.DataSource = this.DSTLoc.Tables[Modules.clsData.CNST_STR_STOCK_LOC];
-           
+            this.BNSLoc.DataSource = this.DSTLoc.Tables[Modules.clsTables.CNST_STR_STOCK_LOC];
+
             //clear bindings
             this.LBLSTKD_Desc.DataBindings.Clear();
             this.TXTHidden.DataBindings.Clear();
@@ -383,24 +387,24 @@ namespace RogStock2025.Screens
               This approach of load ONE record into the dataset means each loads reads current data
              
             */
-     
+
             blnLoading = true;
 
             try
             {
                 //get location data
                 this.DSTLoc = new DataSet();
-                this.SQLCmd.CommandText = "SELECT * FROM " + Modules.clsData.CNST_STR_STOCK_LOC + " WHERE LOC_ItemID = '" + this.CMBLOC_ItemID.Text + "' AND LOC_Location ='" + this.CMBLOC_Location.Text + "';";
+                this.SQLCmd.CommandText = "SELECT * FROM " + Modules.clsTables.CNST_STR_STOCK_LOC + " WHERE LOC_ItemID = '" + this.CMBLOC_ItemID.Text + "' AND LOC_Location ='" + this.CMBLOC_Location.Text + "';";
                 this.DADLoc = new SqlDataAdapter(SQLCmd);
-                this.DADLoc.Fill(this.DSTLoc, Modules.clsData.CNST_STR_STOCK_LOC);
+                this.DADLoc.Fill(this.DSTLoc, Modules.clsTables.CNST_STR_STOCK_LOC);
 
                 if (this.TXTHidden.Text.Length == 0)
                 {
-                    Modules.clsData.PopulateComboBoxes(this.CMBLOC_Location, Modules.clsData.CNST_STR_STOCK_LOC, "", "", "", "", "", false);
+                    Modules.clsData.PopulateComboBoxes(this.CMBLOC_Location, Modules.clsTables.CNST_STR_STOCK_LOC, "", "", "", "", "", false);
                 }
                 else
                 {
-                    Modules.clsData.PopulateComboBoxes(this.CMBLOC_Location, Modules.clsData.CNST_STR_STOCK_LOC, "LOC_ItemID", this.TXTHidden.Text, "", "", "", false);
+                    Modules.clsData.PopulateComboBoxes(this.CMBLOC_Location, Modules.clsTables.CNST_STR_STOCK_LOC, "LOC_ItemID", this.TXTHidden.Text, "", "", "", false);
                     this.CMBLOC_ItemID.Text = this.TXTHidden.Text;
                 }
 
@@ -411,7 +415,7 @@ namespace RogStock2025.Screens
                 Modules.clsView.EnableDisableForm(this, CNST_STR_FIRSTCONTROL, true);
 
                 //check if new record
-                if (this.DSTLoc.Tables[Modules.clsData.CNST_STR_STOCK_LOC].Rows.Count == 0)
+                if (this.DSTLoc.Tables[Modules.clsTables.CNST_STR_STOCK_LOC].Rows.Count == 0)
                 {
                     if (MessageBox.Show("No Records Found Create New Record?", "No Matching Record", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
                     {
@@ -454,18 +458,18 @@ namespace RogStock2025.Screens
 
             blnLoading = true;
             this.SQLConn = new SqlConnection(Modules.clsData.CNST_STR_ODBC);
-  
+
             try
             {
                 //SQLConn and DSTLoc stay open for duration of appplication run 
                 SQLConn.Open();
                 //get location data
                 this.DSTLoc = new DataSet();
-                this.SQLCmd = new SqlCommand(Modules.clsData.CNST_STR_SELECT_STOCK_LOC, SQLConn); 
+                this.SQLCmd = new SqlCommand(Modules.clsTables.CNST_STR_SELECT_STOCK_LOC, SQLConn);
                 this.DADLoc = new SqlDataAdapter(SQLCmd);
-                this.DADLoc.Fill(this.DSTLoc, Modules.clsData.CNST_STR_STOCK_LOC);
+                this.DADLoc.Fill(this.DSTLoc, Modules.clsTables.CNST_STR_STOCK_LOC);
                 //populate combbox with available item ids
-                Modules.clsData.PopulateComboBoxes(this.CMBLOC_ItemID, Modules.clsData.CNST_STR_STOCK_ITEMS, "", "", "", "", "", false);  // "WHERE STKI_LocLot = 0");
+                Modules.clsData.PopulateComboBoxes(this.CMBLOC_ItemID, Modules.clsTables.CNST_STR_STOCK_ITEMS, "", "", "", "", "", false);  // "WHERE STKI_LocLot = 0");
 
                 blnShow = this.CMBLOC_ItemID.Items.Count != 0;
                 BindForm();
@@ -492,7 +496,7 @@ namespace RogStock2025.Screens
             SqlDataReader SQLRead;
             SqlCommand SQLCmdDesc;
 
-            SQLCmdDesc = new SqlCommand("SELECT STKD_Desc FROM " + Modules.clsData.CNST_STR_STOCK_DESCRIPTION + " WHERE STKD_ItemID = '" + this.CMBLOC_ItemID.Text + "';", SQLConn);
+            SQLCmdDesc = new SqlCommand("SELECT STKD_Desc FROM " + Modules.clsTables.CNST_STR_STOCK_DESCRIPTION + " WHERE STKD_ItemID = '" + this.CMBLOC_ItemID.Text + "';", SQLConn);
             SQLRead = SQLCmdDesc.ExecuteReader();
 
             //load from dataset
@@ -503,10 +507,10 @@ namespace RogStock2025.Screens
             }
             else
             {
-                this.LBLSTKD_Desc.Text = string.Empty;;
+                this.LBLSTKD_Desc.Text = string.Empty; ;
             }
 
-                SQLRead.Close();
+            SQLRead.Close();
         }
 
 
@@ -525,12 +529,14 @@ namespace RogStock2025.Screens
             penTemp.Color = Color.Black;
             ResetForm("", false);
             this.LocationChanged += Modules.clsView.FormLocationChanged;
+            //apply system theme
+            Modules.clsView.SetTheme(this, null);
 
             if (Modules.clsData.CheckForStockItems())
             {
                 if (InitData() == false)
                 {
-                   blnShow = false;
+                    blnShow = false;
                 }
                 else
                 {
@@ -586,7 +592,7 @@ namespace RogStock2025.Screens
             SaveRecord();
         }
 
- 
+
         private void BTNNew_Click(object sender, EventArgs e)
         {
             /*
@@ -595,7 +601,7 @@ namespace RogStock2025.Screens
             
             */
             //Modules.clsView.EnableDisableForm(this, CNST_STR_FIRSTCONTROL, true);
-            ResetForm(CNST_STR_FIRSTCONTROL,true);
+            ResetForm(CNST_STR_FIRSTCONTROL, true);
             //add new blank record
             this.BNSLoc.AddNew();
             blnNew = true;
@@ -612,13 +618,13 @@ namespace RogStock2025.Screens
             
             */
             //undo changes
-            if (this.DSTLoc.Tables[Modules.clsData.CNST_STR_STOCK_LOC].GetChanges() != null)
+            if (this.DSTLoc.Tables[Modules.clsTables.CNST_STR_STOCK_LOC].GetChanges() != null)
             {
-                if (MessageBox.Show("Changes Made Undo?","Lose Changes",MessageBoxButtons.YesNo,MessageBoxIcon.Exclamation,MessageBoxDefaultButton.Button2) == DialogResult.Yes)
-                { 
-                   this.BNSLoc.CancelEdit();
-                   blnNew = false;
-                   strItemID = string.Empty;;
+                if (MessageBox.Show("Changes Made Undo?", "Lose Changes", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation, MessageBoxDefaultButton.Button2) == DialogResult.Yes)
+                {
+                    this.BNSLoc.CancelEdit();
+                    blnNew = false;
+                    strItemID = string.Empty; ;
                 }
             }
         }
@@ -630,7 +636,7 @@ namespace RogStock2025.Screens
 
             
             */
-            string strMessage = string.Empty;;
+            string strMessage = string.Empty; ;
             DialogResult resChoice;
 
             if (blnNew)
@@ -648,14 +654,14 @@ namespace RogStock2025.Screens
                 {
                     strMessage = "DeleteLocation?";
                 }
-             
+
                 if (MessageBox.Show(strMessage, "Delete Data", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation, MessageBoxDefaultButton.Button2) == DialogResult.Yes)
                 {
                     DeleteRecord();
                 }
             }
 
-           blnNew = false;
+            blnNew = false;
         }
 
         private void CMBLOC_ItemID_SelectedValueChanged(object sender, EventArgs e)
@@ -667,7 +673,7 @@ namespace RogStock2025.Screens
             */
             blnOk = true;
             strItemID = this.CMBLOC_ItemID.Text;
-            
+
             if (blnNew)
             {
                 //if new record do nothing
@@ -685,7 +691,7 @@ namespace RogStock2025.Screens
                     //enable location combobox
                     this.CMBLOC_Location.Enabled = true;
                     //populate locations for item list
-                    Modules.clsData.PopulateComboBoxes(this.CMBLOC_Location, Modules.clsData.CNST_STR_STOCK_LOC, "LOC_ItemID", this.CMBLOC_ItemID.Text, "", "", "", false);
+                    Modules.clsData.PopulateComboBoxes(this.CMBLOC_Location, Modules.clsTables.CNST_STR_STOCK_LOC, "LOC_ItemID", this.CMBLOC_ItemID.Text, "", "", "", false);
                     this.BTNNew.Enabled = true;
                 }
             }
@@ -711,9 +717,9 @@ namespace RogStock2025.Screens
             if (this.CMBLOC_Location.SelectedIndex != -1)
             {
                 if (!blnLoading)
-                { 
-                   //if records load!
-                   LoadRecord();
+                {
+                    //if records load!
+                    LoadRecord();
                 }
             }
         }
@@ -737,7 +743,7 @@ namespace RogStock2025.Screens
                         //enable location combobox
                         this.CMBLOC_Location.Enabled = true;
                         //populate locations for item list
-                        Modules.clsData.PopulateComboBoxes(this.CMBLOC_Location, Modules.clsData.CNST_STR_STOCK_LOC, "LOC_ItemID", this.CMBLOC_ItemID.Text, "", "", "", false);
+                        Modules.clsData.PopulateComboBoxes(this.CMBLOC_Location, Modules.clsTables.CNST_STR_STOCK_LOC, "LOC_ItemID", this.CMBLOC_ItemID.Text, "", "", "", false);
                         this.BTNNew.Enabled = true;
                     }
                 }
@@ -787,6 +793,16 @@ namespace RogStock2025.Screens
                 SQLConn.Close();
                 MessageBox.Show("Cannot Continue No Stock Items Found", "load Failed!", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 BTNClose_Click(sender, e);
+            }
+        }
+
+        private void BTNFind_Click(object sender, EventArgs e)
+        {
+            frmTemp.ShowDialog();
+
+            if (Modules.clsData.objFindSelected != null)
+            {
+                this.CMBLOC_ItemID.Text = Modules.clsData.objFindSelected.ToString();
             }
         }
     }

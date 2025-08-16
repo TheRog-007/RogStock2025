@@ -62,7 +62,7 @@ namespace RogStock2025.Screens
                     SQLConn.Open();
                     SQLCmd = SQLConn.CreateCommand();
 
-                    SQLCmd.CommandText = "SELECT DISTINCT LOTT_Nbr FROM " + Modules.clsData.CNST_STR_LOTTRN + " ORDER BY LOTT_Nbr;";
+                    SQLCmd.CommandText = "SELECT DISTINCT LOTT_Nbr FROM " + Modules.clsTables.CNST_STR_LOTTRN + " ORDER BY LOTT_Nbr;";
                     SQLCmd.CommandType = CommandType.Text;
                     SQLRead = SQLCmd.ExecuteReader();
 
@@ -82,7 +82,7 @@ namespace RogStock2025.Screens
             catch (Exception ex)
             {
                 //Whoops!
-                MessageBox.Show("Error Opening Table " + Modules.clsData.CNST_STR_LOTTRN + " - Check SQL Server", "Database Open Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Error Opening Table " + Modules.clsTables.CNST_STR_LOTTRN + " - Check SQL Server", "Database Open Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
         }
@@ -112,7 +112,7 @@ namespace RogStock2025.Screens
                     SQLConn.Open();
                     SQLCmd = SQLConn.CreateCommand();
 
-                    SQLCmd.CommandText = "SELECT DISTINCT LOTT_Location FROM " + Modules.clsData.CNST_STR_LOTTRN + " ORDER BY LOTT_Location;";
+                    SQLCmd.CommandText = "SELECT DISTINCT LOTT_Location FROM " + Modules.clsTables.CNST_STR_LOTTRN + " ORDER BY LOTT_Location;";
                     SQLCmd.CommandType = CommandType.Text;
                     SQLRead = SQLCmd.ExecuteReader();
 
@@ -132,7 +132,7 @@ namespace RogStock2025.Screens
             catch (Exception ex)
             {
                 //Whoops!
-                MessageBox.Show("Error Opening Table " + Modules.clsData.CNST_STR_LOTTRN + " - Check SQL Server", "Database Open Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Error Opening Table " + Modules.clsTables.CNST_STR_LOTTRN + " - Check SQL Server", "Database Open Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
         }
@@ -163,7 +163,7 @@ namespace RogStock2025.Screens
                     SQLConn.Open();
                     SQLCmd = SQLConn.CreateCommand();
 
-                    SQLCmd.CommandText = "SELECT DISTINCT LOTT_ItemID FROM " + Modules.clsData.CNST_STR_LOTTRN + " WHERE LOTT_ItemID IS NOT NULL ORDER BY LOTT_ItemID;";
+                    SQLCmd.CommandText = "SELECT DISTINCT LOTT_ItemID FROM " + Modules.clsTables.CNST_STR_LOTTRN + " WHERE LOTT_ItemID IS NOT NULL ORDER BY LOTT_ItemID;";
                     SQLCmd.CommandType = CommandType.Text;
                     SQLRead = SQLCmd.ExecuteReader();
 
@@ -183,7 +183,7 @@ namespace RogStock2025.Screens
             catch (Exception ex)
             {
                 //Whoops!
-                MessageBox.Show("Error Opening Table " + Modules.clsData.CNST_STR_LOTTRN + " - Check SQL Server", "Database Open Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Error Opening Table " + Modules.clsTables.CNST_STR_LOTTRN + " - Check SQL Server", "Database Open Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
         }
@@ -212,7 +212,7 @@ namespace RogStock2025.Screens
                     SQLConn.Open();
                     SQLCmd = SQLConn.CreateCommand();
 
-                    SQLCmd.CommandText = "SELECT DISTINCT LOTT_Operation FROM " + Modules.clsData.CNST_STR_LOTTRN + " WHERE LOTT_Operation IS NOT NULL ORDER BY LOTT_Operation;";
+                    SQLCmd.CommandText = "SELECT DISTINCT LOTT_Operation FROM " + Modules.clsTables.CNST_STR_LOTTRN + " WHERE LOTT_Operation IS NOT NULL ORDER BY LOTT_Operation;";
                     SQLCmd.CommandType = CommandType.Text;
                     SQLRead = SQLCmd.ExecuteReader();
 
@@ -227,7 +227,7 @@ namespace RogStock2025.Screens
             catch (Exception ex)
             {
                 //Whoops!
-                MessageBox.Show("Error Opening Table " + Modules.clsData.CNST_STR_LOTTRN + " - Check SQL Server", "Database Open Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Error Opening Table " + Modules.clsTables.CNST_STR_LOTTRN + " - Check SQL Server", "Database Open Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
         }
@@ -259,6 +259,8 @@ namespace RogStock2025.Screens
                     this.LocationChanged += Modules.clsView.FormLocationChanged;
                     penTemp = new Pen(Color.Black, 1);
                     penTemp.Color = Color.Black;
+                    //apply system theme
+                    Modules.clsView.SetTheme(this, null);
                 }
                 catch (Exception ex)
                 {
@@ -310,11 +312,11 @@ namespace RogStock2025.Screens
                 //check if filtering lot nbr
                 if (this.CHKALLLots.Checked)
                 {
-                    SQLCmd.CommandText = "SELECT * FROM " + Modules.clsData.CNST_STR_LOTTRN;
+                    SQLCmd.CommandText = "SELECT * FROM " + Modules.clsTables.CNST_STR_LOTTRN;
                 }
                 else
                 {
-                    SQLCmd.CommandText = "SELECT * FROM " + Modules.clsData.CNST_STR_LOTTRN + " WHERE LOTT_Nbr = " + this.CMBLOT_Nbr.Text;
+                    SQLCmd.CommandText = "SELECT * FROM " + Modules.clsTables.CNST_STR_LOTTRN + " WHERE LOTT_Nbr = " + this.CMBLOT_Nbr.Text;
                 }
 
                 //check if filtering item ID
@@ -322,7 +324,7 @@ namespace RogStock2025.Screens
                 {
                     if (SQLCmd.CommandText.Length == 0)
                     {
-                        SQLCmd.CommandText = "SELECT * FROM " + Modules.clsData.CNST_STR_LOTTRN + " WHERE LOTT_ItemID = '" + this.CMBSTKI_ItemID.Text + "'";
+                        SQLCmd.CommandText = "SELECT * FROM " + Modules.clsTables.CNST_STR_LOTTRN + " WHERE LOTT_ItemID = '" + this.CMBSTKI_ItemID.Text + "'";
                     }
                     else
                     {
@@ -342,7 +344,7 @@ namespace RogStock2025.Screens
                 {
                     if (SQLCmd.CommandText.Length == 0)
                     {
-                        SQLCmd.CommandText = "SELECT * FROM " + Modules.clsData.CNST_STR_LOTTRN + " WHERE LOTT_Location = '" + this.CMBLOC_Location.Text + "'";
+                        SQLCmd.CommandText = "SELECT * FROM " + Modules.clsTables.CNST_STR_LOTTRN + " WHERE LOTT_Location = '" + this.CMBLOC_Location.Text + "'";
                     }
                     else
                     {
@@ -362,7 +364,7 @@ namespace RogStock2025.Screens
                 {
                     if (SQLCmd.CommandText.Length == 0)
                     {
-                        SQLCmd.CommandText = "SELECT * FROM " + Modules.clsData.CNST_STR_LOTTRN + " WHERE LOTT_Operation = '" + this.CMBLOTT_Operation.Text + "'";
+                        SQLCmd.CommandText = "SELECT * FROM " + Modules.clsTables.CNST_STR_LOTTRN + " WHERE LOTT_Operation = '" + this.CMBLOTT_Operation.Text + "'";
                     }
                     else
                     {
@@ -385,7 +387,7 @@ namespace RogStock2025.Screens
 
                     if (SQLCmd.CommandText.Length == 0)
                     {
-                        SQLCmd.CommandText = "SELECT * FROM " + Modules.clsData.CNST_STR_LOTTRN + " WHERE LOTT_DateTime BETWEEN '" + strDateFrom + "' AND '" + strDateTo + "'";
+                        SQLCmd.CommandText = "SELECT * FROM " + Modules.clsTables.CNST_STR_LOTTRN + " WHERE LOTT_DateTime BETWEEN '" + strDateFrom + "' AND '" + strDateTo + "'";
                     }
                     else
                     {
@@ -402,13 +404,13 @@ namespace RogStock2025.Screens
 
                 SQLCmd.CommandText += ";";
                 DADLotTRN = new SqlDataAdapter(SQLCmd);
-                DADLotTRN.Fill(DSTLotTRN, Modules.clsData.CNST_STR_LOTTRN);
+                DADLotTRN.Fill(DSTLotTRN, Modules.clsTables.CNST_STR_LOTTRN);
 
-                if (DSTLotTRN.Tables[Modules.clsData.CNST_STR_LOTTRN].Rows.Count != 0)
+                if (DSTLotTRN.Tables[Modules.clsTables.CNST_STR_LOTTRN].Rows.Count != 0)
                 {
                     //main report datasource
                     RDSReportDataSource.Name = "DataSet1";
-                    RDSReportDataSource.Value = DSTLotTRN.Tables[Modules.clsData.CNST_STR_LOTTRN];
+                    RDSReportDataSource.Value = DSTLotTRN.Tables[Modules.clsTables.CNST_STR_LOTTRN];
 
                     this.RPTItems.LocalReport.DataSources.Clear();
                     this.RPTItems.LocalReport.DataSources.Add(RDSReportDataSource);

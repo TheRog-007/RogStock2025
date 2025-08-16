@@ -64,8 +64,8 @@
             toolStripSeparator4 = new ToolStripSeparator();
             BTNShowMenu = new Button();
             PANOptions = new Panel();
-            CMBOpenScreens = new ComboBox();
-            label1 = new Label();
+            MNUOpenWindows = new MenuStrip();
+            MNUWindows = new ToolStripMenuItem();
             PANMenu = new Panel();
             MNUMainMenu = new MenuStrip();
             MNUForms = new ToolStripMenuItem();
@@ -77,6 +77,7 @@
             BTNShowHide = new Button();
             TLSMenu.SuspendLayout();
             PANOptions.SuspendLayout();
+            MNUOpenWindows.SuspendLayout();
             PANMenu.SuspendLayout();
             MNUMainMenu.SuspendLayout();
             PANSections.SuspendLayout();
@@ -332,63 +333,60 @@
             // 
             // PANOptions
             // 
-            PANOptions.BackColor = Color.Olive;
-            PANOptions.Controls.Add(CMBOpenScreens);
-            PANOptions.Controls.Add(label1);
+            PANOptions.BackColor = Color.Teal;
+            PANOptions.Controls.Add(MNUOpenWindows);
             PANOptions.ForeColor = Color.White;
             PANOptions.Location = new Point(31, 0);
             PANOptions.Margin = new Padding(4);
             PANOptions.Name = "PANOptions";
-            PANOptions.Size = new Size(178, 59);
+            PANOptions.Size = new Size(121, 59);
             PANOptions.TabIndex = 8;
             // 
-            // CMBOpenScreens
+            // MNUOpenWindows
             // 
-            CMBOpenScreens.BackColor = Color.Olive;
-            CMBOpenScreens.FlatStyle = FlatStyle.Flat;
-            CMBOpenScreens.ForeColor = Color.White;
-            CMBOpenScreens.FormattingEnabled = true;
-            CMBOpenScreens.Location = new Point(13, 29);
-            CMBOpenScreens.Name = "CMBOpenScreens";
-            CMBOpenScreens.Size = new Size(153, 24);
-            CMBOpenScreens.TabIndex = 1;
-            CMBOpenScreens.SelectedIndexChanged += CMBOpenScreens_SelectedIndexChanged;
-            CMBOpenScreens.KeyDown += CMBOpenScreens_KeyDown;
+            MNUOpenWindows.BackColor = Color.SteelBlue;
+            MNUOpenWindows.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            MNUOpenWindows.Items.AddRange(new ToolStripItem[] { MNUWindows });
+            MNUOpenWindows.Location = new Point(0, 0);
+            MNUOpenWindows.Name = "MNUOpenWindows";
+            MNUOpenWindows.Size = new Size(121, 27);
+            MNUOpenWindows.TabIndex = 2;
             // 
-            // label1
+            // MNUWindows
             // 
-            label1.AutoSize = true;
-            label1.Font = new Font("Microsoft Sans Serif", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label1.Location = new Point(15, 8);
-            label1.Name = "label1";
-            label1.Size = new Size(99, 17);
-            label1.TabIndex = 0;
-            label1.Text = "Open Screens";
+            MNUWindows.BackColor = Color.SteelBlue;
+            MNUWindows.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            MNUWindows.Name = "MNUWindows";
+            MNUWindows.Size = new Size(122, 23);
+            MNUWindows.Text = "Open Windows";
             // 
             // PANMenu
             // 
-            PANMenu.BackColor = Color.Olive;
+            PANMenu.BackColor = Color.Teal;
             PANMenu.Controls.Add(MNUMainMenu);
             PANMenu.ForeColor = Color.White;
-            PANMenu.Location = new Point(208, 0);
+            PANMenu.Location = new Point(152, 0);
             PANMenu.Margin = new Padding(4);
             PANMenu.Name = "PANMenu";
-            PANMenu.Size = new Size(250, 59);
+            PANMenu.Size = new Size(242, 59);
             PANMenu.TabIndex = 9;
             // 
             // MNUMainMenu
             // 
+            MNUMainMenu.BackColor = Color.SteelBlue;
+            MNUMainMenu.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             MNUMainMenu.Items.AddRange(new ToolStripItem[] { MNUForms, MNUReports, MNUOperations });
             MNUMainMenu.Location = new Point(0, 0);
             MNUMainMenu.Name = "MNUMainMenu";
             MNUMainMenu.RenderMode = ToolStripRenderMode.System;
-            MNUMainMenu.Size = new Size(250, 27);
+            MNUMainMenu.Size = new Size(242, 27);
             MNUMainMenu.TabIndex = 0;
             MNUMainMenu.Text = "menuStrip1";
             // 
             // MNUForms
             // 
             MNUForms.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            MNUForms.ForeColor = Color.White;
             MNUForms.Name = "MNUForms";
             MNUForms.Size = new Size(68, 23);
             MNUForms.Text = "Forrms";
@@ -396,6 +394,7 @@
             // MNUReports
             // 
             MNUReports.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            MNUReports.ForeColor = Color.White;
             MNUReports.Name = "MNUReports";
             MNUReports.Size = new Size(73, 23);
             MNUReports.Text = "Reports";
@@ -403,19 +402,20 @@
             // MNUOperations
             // 
             MNUOperations.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            MNUOperations.ForeColor = Color.White;
             MNUOperations.Name = "MNUOperations";
             MNUOperations.Size = new Size(95, 23);
             MNUOperations.Text = "Operations";
             // 
             // PANSections
             // 
-            PANSections.BackColor = Color.Olive;
+            PANSections.BackColor = Color.Teal;
             PANSections.Controls.Add(PANExit);
             PANSections.ForeColor = Color.White;
             PANSections.Location = new Point(0, 55);
             PANSections.Margin = new Padding(4);
             PANSections.Name = "PANSections";
-            PANSections.Size = new Size(145, 488);
+            PANSections.Size = new Size(152, 488);
             PANSections.TabIndex = 10;
             // 
             // PANExit
@@ -443,7 +443,7 @@
             // 
             // BTNShowHide
             // 
-            BTNShowHide.BackColor = Color.Green;
+            BTNShowHide.BackColor = Color.PowderBlue;
             BTNShowHide.FlatAppearance.MouseDownBackColor = Color.LightGreen;
             BTNShowHide.FlatAppearance.MouseOverBackColor = Color.OliveDrab;
             BTNShowHide.FlatStyle = FlatStyle.Flat;
@@ -482,6 +482,8 @@
             TLSMenu.PerformLayout();
             PANOptions.ResumeLayout(false);
             PANOptions.PerformLayout();
+            MNUOpenWindows.ResumeLayout(false);
+            MNUOpenWindows.PerformLayout();
             PANMenu.ResumeLayout(false);
             PANMenu.PerformLayout();
             MNUMainMenu.ResumeLayout(false);
@@ -538,5 +540,7 @@
         private System.Windows.Forms.ToolStripMenuItem MNUOperations;
         private Panel PANExit;
         private Button BTNExit;
+        private MenuStrip MNUOpenWindows;
+        private ToolStripMenuItem MNUWindows;
     }
 }

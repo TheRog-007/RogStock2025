@@ -109,7 +109,7 @@ namespace RogStock2025.Screens
                             return;
                         }
 
-                        SQLCmd.CommandText = "UPDATE " + Modules.clsData.CNST_STR_STOCK_ITEMS + " SET STKI_UOM = '" + this.CMBUOM_DescTo.Text + "' WHERE STKI_UOM = '" + this.CMBUOM_DescFrom.Text + "';";
+                        SQLCmd.CommandText = "UPDATE " + Modules.clsTables.CNST_STR_STOCK_ITEMS + " SET STKI_UOM = '" + this.CMBUOM_DescTo.Text + "' WHERE STKI_UOM = '" + this.CMBUOM_DescFrom.Text + "';";
                         SQLCmd.ExecuteNonQuery();
 
                         //write data
@@ -117,8 +117,8 @@ namespace RogStock2025.Screens
 
                         //reset form
                         ResetForm("", false);
-                        Modules.clsData.PopulateComboBoxes(this.CMBUOM_DescFrom, Modules.clsData.CNST_STR_STOCK_UOM, "", "", "", "", "", false);
-                        Modules.clsData.PopulateComboBoxes(this.CMBUOM_DescTo, Modules.clsData.CNST_STR_STOCK_UOM, "", "", "", "", "", false);
+                        Modules.clsData.PopulateComboBoxes(this.CMBUOM_DescFrom, Modules.clsTables.CNST_STR_STOCK_UOM, "", "", "", "", "", false);
+                        Modules.clsData.PopulateComboBoxes(this.CMBUOM_DescTo, Modules.clsTables.CNST_STR_STOCK_UOM, "", "", "", "", "", false);
                         MessageBox.Show("Record Saved!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                     }
@@ -173,9 +173,11 @@ namespace RogStock2025.Screens
             }
             else
             {
-                Modules.clsData.PopulateComboBoxes(this.CMBUOM_DescFrom, Modules.clsData.CNST_STR_STOCK_UOM, "", "", "", "", "", false);
-                Modules.clsData.PopulateComboBoxes(this.CMBUOM_DescTo, Modules.clsData.CNST_STR_STOCK_UOM, "", "", "", "", "", false);
+                Modules.clsData.PopulateComboBoxes(this.CMBUOM_DescFrom, Modules.clsTables.CNST_STR_STOCK_UOM, "", "", "", "", "", false);
+                Modules.clsData.PopulateComboBoxes(this.CMBUOM_DescTo, Modules.clsTables.CNST_STR_STOCK_UOM, "", "", "", "", "", false);
                 this.LocationChanged += Modules.clsView.FormLocationChanged;
+                //apply system theme
+                Modules.clsView.SetTheme(this, null);
             }
         }
 

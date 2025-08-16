@@ -113,7 +113,7 @@ namespace RogStock2025.Screens
                             return;
                         }
 
-                        SQLCmd.CommandText = "UPDATE " + Modules.clsData.CNST_STR_STOCK_ITEMS + " SET STKI_ProductFamily = '" + this.CMBProdFamTo.Text + "' WHERE STKI_PRODUCTFAMILY = '" + this.CMBProdFamFrom.Text + "';";
+                        SQLCmd.CommandText = "UPDATE " + Modules.clsTables.CNST_STR_STOCK_ITEMS + " SET STKI_ProductFamily = '" + this.CMBProdFamTo.Text + "' WHERE STKI_PRODUCTFAMILY = '" + this.CMBProdFamFrom.Text + "';";
                         SQLCmd.ExecuteNonQuery();
 
                         //write data
@@ -121,8 +121,8 @@ namespace RogStock2025.Screens
 
                         //reset form
                         ResetForm("", false);
-                        Modules.clsData.PopulateComboBoxes(this.CMBProdFamFrom, Modules.clsData.CNST_STR_STOCK_PRODUCTFAMILY, "", "", "", "", "", false);
-                        Modules.clsData.PopulateComboBoxes(this.CMBProdFamTo, Modules.clsData.CNST_STR_STOCK_PRODUCTFAMILY, "", "", "", "", "", false);
+                        Modules.clsData.PopulateComboBoxes(this.CMBProdFamFrom, Modules.clsTables.CNST_STR_STOCK_PRODUCTFAMILY, "", "", "", "", "", false);
+                        Modules.clsData.PopulateComboBoxes(this.CMBProdFamTo, Modules.clsTables.CNST_STR_STOCK_PRODUCTFAMILY, "", "", "", "", "", false);
                         MessageBox.Show("Record Saved!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                     }
@@ -159,9 +159,11 @@ namespace RogStock2025.Screens
             }
             else
             {
-                Modules.clsData.PopulateComboBoxes(this.CMBProdFamFrom, Modules.clsData.CNST_STR_STOCK_PRODUCTFAMILY, "", "", "", "", "", false);
-                Modules.clsData.PopulateComboBoxes(this.CMBProdFamTo, Modules.clsData.CNST_STR_STOCK_PRODUCTFAMILY, "", "", "", "", "", false);
+                Modules.clsData.PopulateComboBoxes(this.CMBProdFamFrom, Modules.clsTables.CNST_STR_STOCK_PRODUCTFAMILY, "", "", "", "", "", false);
+                Modules.clsData.PopulateComboBoxes(this.CMBProdFamTo, Modules.clsTables.CNST_STR_STOCK_PRODUCTFAMILY, "", "", "", "", "", false);
                 this.LocationChanged += Modules.clsView.FormLocationChanged;
+                //apply system theme
+                Modules.clsView.SetTheme(this, null);
             }
         }
 

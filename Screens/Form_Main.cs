@@ -102,13 +102,37 @@ namespace RogStock2025.Screens
             //}
             if (sender is ToolStripMenuItem)
             {
-                e.Graphics.FillRectangle(Brushes.Olive, rctTemp);
+                e.Graphics.FillRectangle(Brushes.SteelBlue, rctTemp);
                 e.Graphics.DrawString(((ToolStripMenuItem)sender).Text, fntMenu, bruMenu, pntMenu);
             }
             if (sender is MenuStrip)
             {
-                e.Graphics.FillRectangle(Brushes.Olive, rctTemp);
+                e.Graphics.FillRectangle(Brushes.SteelBlue, rctTemp);
             }
+        }
+
+        public void WindowMenuClickEvent(object sender, EventArgs e)
+        {
+            /*
+
+                  Created 07/08/2025 By Roger Williams
+           
+                  Opens menu item for Windows menu
+
+            */
+
+            //discover which button
+
+            //            ShowMenuItem(this.MNUItemListing.Text);
+
+
+            if (((ToolStripMenuItem)sender).Name == "MNUWindows")
+            {
+                return;
+            }
+
+            Modules.clsView.ShowForm(((ToolStripMenuItem)sender).Text);
+
         }
 
         private void MenuClickEvent(object sender, EventArgs e)
@@ -166,6 +190,7 @@ namespace RogStock2025.Screens
             {
                 blnCont = true;
 
+                //get forms
                 if (aryUserMenuItems[0, intNum, 0, 0] == "Form" && aryUserMenuItems[intNum, 0, 0, 0] == ((Button)sender).Text)
                 {
                     //make sure does not already exist!
@@ -187,6 +212,56 @@ namespace RogStock2025.Screens
                         MNUTemp.Tag = aryUserMenuItems[0, 0, 0, intNum]; //object name
                         MNUTemp.Click += MenuClickEvent;
                         this.MNUForms.DropDownItems.Add(MNUTemp);
+                    }
+                }
+
+                //get operations
+                if (aryUserMenuItems[0, intNum, 0, 0] == "Operation" && aryUserMenuItems[intNum, 0, 0, 0] == ((Button)sender).Text)
+                {
+                    //make sure does not already exist!
+                    foreach (ToolStripMenuItem MNUFind in this.MNUOperations.DropDownItems)
+                    {
+                        strTemp = aryUserMenuItems[0, 0, intNum, 0];
+
+                        if (MNUFind.Text == aryUserMenuItems[0, 0, intNum, 0])
+                        {
+                            blnCont = false;
+                            break;
+                        }
+                    }
+
+                    if (blnCont)
+                    {
+                        MNUTemp = new ToolStripMenuItem();
+                        MNUTemp.Text = aryUserMenuItems[0, 0, intNum, 0];
+                        MNUTemp.Tag = aryUserMenuItems[0, 0, 0, intNum]; //object name
+                        MNUTemp.Click += MenuClickEvent;
+                        this.MNUOperations.DropDownItems.Add(MNUTemp);
+                    }
+                }
+
+                //get reports
+                if (aryUserMenuItems[0, intNum, 0, 0] == "Report" && aryUserMenuItems[intNum, 0, 0, 0] == ((Button)sender).Text)
+                {
+                    //make sure does not already exist!
+                    foreach (ToolStripMenuItem MNUFind in this.MNUReports.DropDownItems)
+                    {
+                        strTemp = aryUserMenuItems[0, 0, intNum, 0];
+
+                        if (MNUFind.Text == aryUserMenuItems[0, 0, intNum, 0])
+                        {
+                            blnCont = false;
+                            break;
+                        }
+                    }
+
+                    if (blnCont)
+                    {
+                        MNUTemp = new ToolStripMenuItem();
+                        MNUTemp.Text = aryUserMenuItems[0, 0, intNum, 0];
+                        MNUTemp.Tag = aryUserMenuItems[0, 0, 0, intNum]; //object name
+                        MNUTemp.Click += MenuClickEvent;
+                        this.MNUReports.DropDownItems.Add(MNUTemp);
                     }
                 }
             }
@@ -361,6 +436,9 @@ namespace RogStock2025.Screens
 
             */
             frmLogin frmTemp;
+
+            //load theme
+            Modules.clsView.ReadThemeData();
             //open login screen
             frmTemp = new frmLogin();
             frmTemp.ShowDialog();
@@ -401,6 +479,8 @@ namespace RogStock2025.Screens
                 this.MNUForms.Click += MenuClickEvent;
                 this.MNUOperations.Click += MenuClickEvent;
                 this.MNUReports.Click += MenuClickEvent;
+                //get sql table schemas into dictionary
+                Modules.clsData.GetSQLSchema();
             }
         }
 
@@ -608,7 +688,7 @@ namespace RogStock2025.Screens
 
             */
             //show form
-            Modules.clsView.OpenSelectedForm(this.TSCMBOpenForms.Text);
+       //     Modules.clsView.OpenSelectedForm(this.TSCMBOpenForms.Text);
         }
 
 
@@ -816,7 +896,7 @@ namespace RogStock2025.Screens
 
             */
                         //show form
-            Modules.clsView.OpenSelectedForm(this.CMBOpenScreens.Text);
+         //   Modules.clsView.OpenSelectedForm(this.CMBOpenScreens.Text);
         }
 
         private void BTNBuy_Click(object sender, EventArgs e)

@@ -61,7 +61,7 @@ namespace RogStock2025.Screens
                     SQLConn.Open();
                     SQLCmd = SQLConn.CreateCommand();
 
-                    SQLCmd.CommandText = "SELECT DISTINCT LOCT_ItemID FROM " + Modules.clsData.CNST_STR_LOCTRN + " WHERE LOCT_ItemID IS NOT NULL ORDER BY LOCT_ItemID;";
+                    SQLCmd.CommandText = "SELECT DISTINCT LOCT_ItemID FROM " + Modules.clsTables.CNST_STR_LOCTRN + " WHERE LOCT_ItemID IS NOT NULL ORDER BY LOCT_ItemID;";
                     SQLCmd.CommandType = CommandType.Text;
                     SQLRead = SQLCmd.ExecuteReader();
 
@@ -81,7 +81,7 @@ namespace RogStock2025.Screens
             catch (Exception ex)
             {
                 //Whoops!
-                MessageBox.Show("Error Opening Table " + Modules.clsData.CNST_STR_LOCTRN + " - Check SQL Server", "Database Open Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Error Opening Table " + Modules.clsTables.CNST_STR_LOCTRN + " - Check SQL Server", "Database Open Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
         }
@@ -110,7 +110,7 @@ namespace RogStock2025.Screens
                     SQLConn.Open();
                     SQLCmd = SQLConn.CreateCommand();
 
-                    SQLCmd.CommandText = "SELECT DISTINCT LOCT_Operation FROM " + Modules.clsData.CNST_STR_LOCTRN + " WHERE LOCT_Operation IS NOT NULL ORDER BY LOCT_Operation;";
+                    SQLCmd.CommandText = "SELECT DISTINCT LOCT_Operation FROM " + Modules.clsTables.CNST_STR_LOCTRN + " WHERE LOCT_Operation IS NOT NULL ORDER BY LOCT_Operation;";
                     SQLCmd.CommandType = CommandType.Text;
                     SQLRead = SQLCmd.ExecuteReader();
 
@@ -125,7 +125,7 @@ namespace RogStock2025.Screens
             catch (Exception ex)
             {
                 //Whoops!
-                MessageBox.Show("Error Opening Table " + Modules.clsData.CNST_STR_LOCTRN + " - Check SQL Server", "Database Open Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Error Opening Table " + Modules.clsTables.CNST_STR_LOCTRN + " - Check SQL Server", "Database Open Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
         }
@@ -170,11 +170,11 @@ namespace RogStock2025.Screens
                 //check if filtering item ID
                 if (this.CHKALLItems.Checked)
                 {
-                    SQLCmd.CommandText = "SELECT * FROM " + Modules.clsData.CNST_STR_LOCTRN;
+                    SQLCmd.CommandText = "SELECT * FROM " + Modules.clsTables.CNST_STR_LOCTRN;
                 }
                 else
                 {
-                    SQLCmd.CommandText = "SELECT * FROM " + Modules.clsData.CNST_STR_LOCTRN + " WHERE LOCT_ItemID = '" + this.CMBSTKI_ItemID.Text + "'";
+                    SQLCmd.CommandText = "SELECT * FROM " + Modules.clsTables.CNST_STR_LOCTRN + " WHERE LOCT_ItemID = '" + this.CMBSTKI_ItemID.Text + "'";
                 }
 
                 //check if filtering location
@@ -182,7 +182,7 @@ namespace RogStock2025.Screens
                 {
                     if (SQLCmd.CommandText.Length == 0)
                     {
-                        SQLCmd.CommandText = "SELECT * FROM " + Modules.clsData.CNST_STR_LOCTRN + " WHERE LOCT_Location = '" + this.CMBLOC_Location.Text + "'";
+                        SQLCmd.CommandText = "SELECT * FROM " + Modules.clsTables.CNST_STR_LOCTRN + " WHERE LOCT_Location = '" + this.CMBLOC_Location.Text + "'";
                     }
                     else
                     {
@@ -202,7 +202,7 @@ namespace RogStock2025.Screens
                 {
                     if (SQLCmd.CommandText.Length == 0)
                     {
-                        SQLCmd.CommandText = "SELECT * FROM " + Modules.clsData.CNST_STR_LOCTRN + " WHERE LOCT_Operation = '" + this.CMBLOCT_Operation.Text + "'";
+                        SQLCmd.CommandText = "SELECT * FROM " + Modules.clsTables.CNST_STR_LOCTRN + " WHERE LOCT_Operation = '" + this.CMBLOCT_Operation.Text + "'";
                     }
                     else
                     {
@@ -225,7 +225,7 @@ namespace RogStock2025.Screens
 
                     if (SQLCmd.CommandText.Length == 0)
                     {
-                        SQLCmd.CommandText = "SELECT * FROM " + Modules.clsData.CNST_STR_LOCTRN + " WHERE LOCT_DateTime BETWEEN '" +strDateFrom + "' AND '" + strDateTo + "'";
+                        SQLCmd.CommandText = "SELECT * FROM " + Modules.clsTables.CNST_STR_LOCTRN + " WHERE LOCT_DateTime BETWEEN '" +strDateFrom + "' AND '" + strDateTo + "'";
                     }
                     else
                     {
@@ -242,13 +242,13 @@ namespace RogStock2025.Screens
 
                 SQLCmd.CommandText += ";";
                 DADLocTRN = new SqlDataAdapter(SQLCmd);
-                DADLocTRN.Fill(DSTLocTRN, Modules.clsData.CNST_STR_LOCTRN);
+                DADLocTRN.Fill(DSTLocTRN, Modules.clsTables.CNST_STR_LOCTRN);
 
-                if (DSTLocTRN.Tables[Modules.clsData.CNST_STR_LOCTRN].Rows.Count != 0)
+                if (DSTLocTRN.Tables[Modules.clsTables.CNST_STR_LOCTRN].Rows.Count != 0)
                 {
                     //main report datasource
                     RDSReportDataSource.Name = "DataSet1";
-                    RDSReportDataSource.Value = DSTLocTRN.Tables[Modules.clsData.CNST_STR_LOCTRN];
+                    RDSReportDataSource.Value = DSTLocTRN.Tables[Modules.clsTables.CNST_STR_LOCTRN];
 
                     this.RPTItems.LocalReport.DataSources.Clear();
                     this.RPTItems.LocalReport.DataSources.Add(RDSReportDataSource);
@@ -282,14 +282,16 @@ namespace RogStock2025.Screens
                 {
                     SQLConn = new SqlConnection(Modules.clsData.CNST_STR_ODBC);
                     SQLConn.Open();
-                    Modules.clsData.PopulateComboBoxes(this.CMBSTKI_ItemID, Modules.clsData.CNST_STR_LOCTRN, "", "", "", "", "", false);
-                    Modules.clsData.PopulateComboBoxes(this.CMBLOC_Location, Modules.clsData.CNST_STR_STOCK_LOC, "", "", "", "", "", false);
+                    Modules.clsData.PopulateComboBoxes(this.CMBSTKI_ItemID, Modules.clsTables.CNST_STR_LOCTRN, "", "", "", "", "", false);
+                    Modules.clsData.PopulateComboBoxes(this.CMBLOC_Location, Modules.clsTables.CNST_STR_STOCK_LOC, "", "", "", "", "", false);
                     PopulateOperationComboBox();
                     PopulateItemIDComboBox();
                     //set event handlers
                     this.LocationChanged += Modules.clsView.FormLocationChanged;
                     penTemp = new Pen(Color.Black, 1);
                     penTemp.Color = Color.Black;
+                    //apply system theme
+                    Modules.clsView.SetTheme(this, null);
                 }
                 catch (Exception ex)
                 {

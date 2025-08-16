@@ -46,8 +46,10 @@ namespace RogStock2025.Screens
             {
                 penTemp = new Pen(Color.Black, 1);
                 penTemp.Color = Color.Black;
-                Modules.clsData.PopulateComboBoxes(this.CMBSTKP_ProductFamily, Modules.clsData.CNST_STR_STOCK_PRODUCTFAMILY, "", "", "", "", "", false);
+                Modules.clsData.PopulateComboBoxes(this.CMBSTKP_ProductFamily, Modules.clsTables.CNST_STR_STOCK_PRODUCTFAMILY, "", "", "", "", "", false);
                 this.LocationChanged += Modules.clsView.FormLocationChanged;
+                //apply system theme
+                Modules.clsView.SetTheme(this, null);
             }
             else
             {
@@ -121,22 +123,22 @@ namespace RogStock2025.Screens
 
                     if (this.CHKAll.Checked)
                     {
-                        SQLCmd = new SqlCommand(Modules.clsData.CNST_STR_SELECT_STOCK_PRODUCTFAMILY, SQLConn);
+                        SQLCmd = new SqlCommand(Modules.clsTables.CNST_STR_SELECT_STOCK_PRODUCTFAMILY, SQLConn);
                     }
                     else
                     {
-                        SQLCmd = new SqlCommand(" SELECT * FROM " + Modules.clsData.CNST_STR_STOCK_PRODUCTFAMILY + " WHERE STKP_ProductFamily = '" + this.CMBSTKP_ProductFamily.Text + "';", SQLConn);
+                        SQLCmd = new SqlCommand(" SELECT * FROM " + Modules.clsTables.CNST_STR_STOCK_PRODUCTFAMILY + " WHERE STKP_ProductFamily = '" + this.CMBSTKP_ProductFamily.Text + "';", SQLConn);
                     }
 
                     DADProdFam = new SqlDataAdapter(SQLCmd);
-                    DADProdFam.Fill(DSTProdFam, Modules.clsData.CNST_STR_STOCK_PRODUCTFAMILY);
+                    DADProdFam.Fill(DSTProdFam, Modules.clsTables.CNST_STR_STOCK_PRODUCTFAMILY);
                     this.RPTProdFam.LocalReport.ReportPath = Modules.clsData.CNST_STR_REPORT_PRODUCTFAMILY;
 
-                    if (DSTProdFam.Tables[Modules.clsData.CNST_STR_STOCK_PRODUCTFAMILY].Rows.Count != 0)
+                    if (DSTProdFam.Tables[Modules.clsTables.CNST_STR_STOCK_PRODUCTFAMILY].Rows.Count != 0)
                     {
                         // Must match the DataSource in the RDLC
                         RDSReportDataSource.Name = "DataSet1";
-                        RDSReportDataSource.Value = DSTProdFam.Tables[Modules.clsData.CNST_STR_STOCK_PRODUCTFAMILY];
+                        RDSReportDataSource.Value = DSTProdFam.Tables[Modules.clsTables.CNST_STR_STOCK_PRODUCTFAMILY];
 
                         this.RPTProdFam.LocalReport.DataSources.Clear();
                         this.RPTProdFam.LocalReport.DataSources.Add(RDSReportDataSource);

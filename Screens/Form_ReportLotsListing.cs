@@ -57,11 +57,11 @@ namespace RogStock2025.Screens
                 if (this.CHKALLItems.Checked)
                 {
                     //check if filtering item ID
-                    SQLCmd.CommandText = "SELECT * FROM " + Modules.clsData.CNST_STR_STOCK_LOT;
+                    SQLCmd.CommandText = "SELECT * FROM " + Modules.clsTables.CNST_STR_STOCK_LOT;
                 }
                 else
                 {
-                    SQLCmd.CommandText = "SELECT * FROM " + Modules.clsData.CNST_STR_STOCK_LOT + " WHERE LOT_ItemID = '" + this.CMBSTKI_ItemID.Text + "'";
+                    SQLCmd.CommandText = "SELECT * FROM " + Modules.clsTables.CNST_STR_STOCK_LOT + " WHERE LOT_ItemID = '" + this.CMBSTKI_ItemID.Text + "'";
                 }
 
 
@@ -83,14 +83,14 @@ namespace RogStock2025.Screens
                 this.RPTLots.LocalReport.ReportPath = Modules.clsData.CNST_STR_REPORT_LOTS;
 
                 this.DADLot = new SqlDataAdapter(SQLCmd);
-                this.DADLot.Fill(DSTLot, Modules.clsData.CNST_STR_STOCK_LOT);
+                this.DADLot.Fill(DSTLot, Modules.clsTables.CNST_STR_STOCK_LOT);
 
                 //cehck if records to print
-                if (this.DSTLot.Tables[Modules.clsData.CNST_STR_STOCK_LOT].Rows.Count != 0)
+                if (this.DSTLot.Tables[Modules.clsTables.CNST_STR_STOCK_LOT].Rows.Count != 0)
                 { 
                     //main report datasource
                     RDSReportDataSource.Name = "DataSet1";
-                    RDSReportDataSource.Value = DSTLot.Tables[Modules.clsData.CNST_STR_STOCK_LOT];
+                    RDSReportDataSource.Value = DSTLot.Tables[Modules.clsTables.CNST_STR_STOCK_LOT];
 
                     this.RPTLots.LocalReport.DataSources.Clear();
                     this.RPTLots.LocalReport.DataSources.Add(RDSReportDataSource);
@@ -137,11 +137,13 @@ namespace RogStock2025.Screens
                 {
                     SQLConn = new SqlConnection(Modules.clsData.CNST_STR_ODBC);
                     SQLConn.Open();
-                    Modules.clsData.PopulateComboBoxes(this.CMBLOT_ID, Modules.clsData.CNST_STR_STOCK_LOT, "", "", "", "", "", false);
-                    Modules.clsData.PopulateComboBoxes(this.CMBSTKI_ItemID, Modules.clsData.CNST_STR_STOCK_ITEMS, "", "", "", "", "", false);
+                    Modules.clsData.PopulateComboBoxes(this.CMBLOT_ID, Modules.clsTables.CNST_STR_STOCK_LOT, "", "", "", "", "", false);
+                    Modules.clsData.PopulateComboBoxes(this.CMBSTKI_ItemID, Modules.clsTables.CNST_STR_STOCK_ITEMS, "", "", "", "", "", false);
                     this.LocationChanged += Modules.clsView.FormLocationChanged;
                     penTemp = new Pen(Color.Black, 1);
                     penTemp.Color = Color.Black;
+                    //apply system theme
+                    Modules.clsView.SetTheme(this, null);
                 }
                 catch (Exception ex)
                 {

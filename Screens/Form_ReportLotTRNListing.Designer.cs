@@ -133,7 +133,7 @@
             // 
             // DTETo
             // 
-            this.DTETo.CustomFormat = string.Empty;;
+//            this.DTETo.CustomFormat = string.Empty;;
             this.DTETo.Format = System.Windows.Forms.DateTimePickerFormat.Short;
             this.DTETo.Location = new System.Drawing.Point(243, 6);
             this.DTETo.MinDate = new System.DateTime(2025, 1, 1, 0, 0, 0, 0);
@@ -144,7 +144,7 @@
             // 
             // DTEFrom
             // 
-            this.DTEFrom.CustomFormat = string.Empty;;
+  //          this.DTEFrom.CustomFormat = string.Empty;;
             this.DTEFrom.Format = System.Windows.Forms.DateTimePickerFormat.Short;
             this.DTEFrom.Location = new System.Drawing.Point(89, 5);
             this.DTEFrom.MinDate = new System.DateTime(2025, 1, 1, 0, 0, 0, 0);

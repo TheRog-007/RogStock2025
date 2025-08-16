@@ -15,6 +15,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using static System.Net.Mime.MediaTypeNames;
+//using static System.Runtime.InteropServices.JavaScript.JSType;
 //using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace RogStock2025.Modules
@@ -24,49 +25,13 @@ namespace RogStock2025.Modules
         //SQL server custom error handling
         static string CNST_STR_ERRORFILEPATH = string.Empty;
         public static Dictionary<int, string> dicSQLErrors = new Dictionary<int, string>();
-        
-        //SQl tables schema data - name, key field name
-        //primary key list
-        public static Dictionary<string, string> dicSQLSchema_PrimaryKey = new Dictionary<string, string>();
-        //"secondary key" (most commonly used in form searches is actually second column in table)
-        public static Dictionary<string, string> dicSQLSchema_SecondaryKey = new Dictionary<string, string>();
-        //"tertiary" key (least commonly used in form searches is actually third column in table)
-        public static Dictionary<string, string> dicSQLSchema_TertiaryKey= new Dictionary<string, string>();
+
+        //find screen comparison operators
+        public static List<string> lstFindOperators = new List<string> {"=", "<", ">", "<>", "LIKE"};
 
         //data source = server name
         public static readonly string CNST_STR_ODBC = "Data Source=DESKTOP-694Q8HR;Initial Catalog=RogStock;Persist Security Info=True;User ID=sa;Password=RogSQLServer1;TrustServerCertificate=true";
-        //tables
-        public static readonly string CNST_STR_LOCTRN = "Loc_TRN";
 
-        public static readonly string CNST_STR_LOGIN = "Login";
-        public static readonly string CNST_STR_LOGINCURRENT = "Login_Current";
-
-        public static readonly string CNST_STR_LOTTRN = "Lot_TRN";
-
-        public static readonly string CNST_STR_MENU_GROUPS = "Menu_Groups";
-        public static readonly string CNST_STR_MENU_MENUITEMS= "Menu_MenuItems";
-        public static readonly string CNST_STR_MENU_AREAS = "Menu_Areas";
-        public static readonly string CNST_STR_MENU_USERGROUPS = "Menu_UsersGroups";
-
-        public static readonly string CNST_STR_STOCK_LOC = "Stock_Loc";
-        public static readonly string CNST_STR_STOCK_LOT = "Stock_Lot";
-        public static readonly string CNST_STR_STOCK_ITEMS = "Stock_Items";
-        public static readonly string CNST_STR_STOCK_VENDORS = "Stock_Vendors";
-        public static readonly string CNST_STR_STOCK_DESCRIPTION = "Stock_Description";
-        public static readonly string CNST_STR_STOCK_MEDIA = "Stock_Media";
-        public static readonly string CNST_STR_STOCK_PRODUCTFAMILY = "Stock_ProductFamily";
-        public static readonly string CNST_STR_STOCK_UOM = "Stock_UOM";
-
-        //select queries
-        public static readonly string CNST_STR_SELECT_STOCK_ITEMS = "SELECT * FROM " + CNST_STR_STOCK_ITEMS + " ORDER BY STKI_ItemID;";
-        public static readonly string CNST_STR_SELECT_STOCK_DESCRIPTION = "SELECT * FROM " + CNST_STR_STOCK_DESCRIPTION + ";";
-        public static readonly string CNST_STR_SELECT_STOCK_MEDIA = "SELECT * FROM " + CNST_STR_STOCK_MEDIA + ";";
-        public static readonly string CNST_STR_SELECT_STOCK_LOC = "SELECT * FROM " + CNST_STR_STOCK_LOC + " ORDER BY LOC_ItemID;";
-        public static readonly string CNST_STR_SELECT_STOCK_LOT = "SELECT * FROM " + CNST_STR_STOCK_LOT + " ORDER BY LOT_ItemID;";
-        public static readonly string CNST_STR_SELECT_STOCK_UOM = "SELECT * FROM " + CNST_STR_STOCK_UOM + " ORDER BY STKU_Desc";
-        public static readonly string CNST_STR_SELECT_STOCK_PRODUCTFAMILY = "SELECT * FROM " + CNST_STR_STOCK_PRODUCTFAMILY + ";";
-        public static readonly string CNST_STR_SELECT_LOCTRN = "SELECT * FROM " + CNST_STR_LOCTRN + " ORDER BY LOCT_ItemID;";
-        public static readonly string CNST_STR_SELECT_LOTTRN = "SELECT * FROM " + CNST_STR_LOTTRN + " ORDER BY LOTT_ItemID;";
         //TRN operation types
         public static readonly string CNST_STR_OPERATION_CREATE = "created";
         public static readonly string CNST_STR_OPERATION_ADJUST = "adjusted";
@@ -85,6 +50,8 @@ namespace RogStock2025.Modules
         public static readonly string CNST_STR_REPORT_STOCKITEMS_PRODUCTFAMILY = "C:\\projects\\VisualStudio\\Csharp\\RogStock2025\\RogStock_Reports\\rptStockItems_ProductFamily.rdl";
         public static readonly string CNST_STR_REPORT_STOCKITEMS_LOCLOT = "C:\\projects\\VisualStudio\\Csharp\\RogStock2025\\RogStock_Reports\\rptStockItems_LocLot.rdl";
 
+        //global variable for passback selected primary key from frmFind
+        public static object objFindSelected = null;
 
         //struct typPassword
         //{
@@ -371,7 +338,7 @@ namespace RogStock2025.Modules
                 {
                     SQLConn.Open();
                     SQLCmd = SQLConn.CreateCommand();
-                    SQLCmd.CommandText = "SELECT * FROM " + CNST_STR_LOGIN + " WHERE LOG_User ='" + strUser + "';";
+                    SQLCmd.CommandText = "SELECT * FROM " + Modules.clsTables.CNST_STR_LOGIN + " WHERE LOG_User ='" + strUser + "';";
                     SQLCmd.CommandType = CommandType.Text;
                     SQLRead = SQLCmd.ExecuteReader();
 
@@ -467,7 +434,7 @@ namespace RogStock2025.Modules
                 {
                     SQLConn.Open();
                     SQLCmd = SQLConn.CreateCommand();
-                    SQLCmd.CommandText = "INSERT INTO " + CNST_STR_LOGINCURRENT + " (LOGC_User, LOGC_PCIP)  VALUES ('" + strUser + "','" + GetLocalIP() + "');";
+                    SQLCmd.CommandText = "INSERT INTO " + Modules.clsTables.CNST_STR_LOGINCURRENT + " (LOGC_User, LOGC_PCIP)  VALUES ('" + strUser + "','" + GetLocalIP() + "');";
                     SQLCmd.CommandType = CommandType.Text;
                     SQLCmd.ExecuteNonQuery();
                     SQLConn.Close();
@@ -496,7 +463,7 @@ namespace RogStock2025.Modules
                 {
                     SQLConn.Open();
                     SQLCmd = SQLConn.CreateCommand();
-                    SQLCmd.CommandText = "DELETE FROM " + CNST_STR_LOGINCURRENT + " WHERE LOGC_User = '" + strLoggedInUser + "' AND LOGC_PCIP = '" + strLoggedInIP + "';";
+                    SQLCmd.CommandText = "DELETE FROM " + Modules.clsTables.CNST_STR_LOGINCURRENT + " WHERE LOGC_User = '" + strLoggedInUser + "' AND LOGC_PCIP = '" + strLoggedInIP + "';";
                     SQLCmd.CommandType = CommandType.Text;
                     SQLCmd.ExecuteNonQuery();
                     SQLConn.Close();
@@ -535,7 +502,7 @@ namespace RogStock2025.Modules
                 {
                     SQLConn.Open();
                     SQLCmd = SQLConn.CreateCommand();
-                    SQLCmd.CommandText = "SELECT * FROM " + CNST_STR_MENU_USERGROUPS + " WHERE USRGRP_User ='" + strUser + "' AND USRGRP_Group ='" + strGroup + "';";
+                    SQLCmd.CommandText = "SELECT * FROM " + Modules.clsTables.CNST_STR_MENU_USERGROUPS + " WHERE USRGRP_User ='" + strUser + "' AND USRGRP_Group ='" + strGroup + "';";
                     SQLCmd.CommandType = CommandType.Text;
 
                     if (SQLCmd.ExecuteScalar() != null)
@@ -642,7 +609,7 @@ namespace RogStock2025.Modules
                 {
                     SQLConn.Open();
                     SQLCmd = SQLConn.CreateCommand();
-                    SQLCmd.CommandText = "SELECT * FROM " + CNST_STR_MENU_GROUPS + " WHERE GRP_Group ='" + strGroup + "';";
+                    SQLCmd.CommandText = "SELECT * FROM " + Modules.clsTables.CNST_STR_MENU_GROUPS + " WHERE GRP_Group ='" + strGroup + "';";
                     SQLCmd.CommandType = CommandType.Text;
 
                     if (SQLCmd.ExecuteScalar() != null)
@@ -690,7 +657,7 @@ namespace RogStock2025.Modules
                 {
                     SQLConn.Open();
                     SQLCmd = SQLConn.CreateCommand();
-                    SQLCmd.CommandText = "SELECT * FROM " + CNST_STR_MENU_MENUITEMS+ " WHERE MNU_MenuItemName ='" + strItem + "';";
+                    SQLCmd.CommandText = "SELECT * FROM " + Modules.clsTables.CNST_STR_MENU_MENUITEMS + " WHERE MNU_MenuItemName ='" + strItem + "';";
                     SQLCmd.CommandType = CommandType.Text;
 
                     if (SQLCmd.ExecuteScalar() != null)
@@ -738,7 +705,7 @@ namespace RogStock2025.Modules
                 {
                     SQLConn.Open();
                     SQLCmd = SQLConn.CreateCommand();
-                    SQLCmd.CommandText = "SELECT * FROM " + CNST_STR_MENU_USERGROUPS + " WHERE USRGRP_Group ='" + strUserGroup + "';";
+                    SQLCmd.CommandText = "SELECT * FROM " + Modules.clsTables.CNST_STR_MENU_USERGROUPS + " WHERE USRGRP_Group ='" + strUserGroup + "';";
                     SQLCmd.CommandType = CommandType.Text;
 
                     if (SQLCmd.ExecuteScalar() != null )
@@ -788,7 +755,7 @@ namespace RogStock2025.Modules
                 {
                     SQLConn.Open();
                     SQLCmd = SQLConn.CreateCommand();
-                    SQLCmd.CommandText = "SELECT * FROM " + CNST_STR_MENU_AREAS + " WHERE SEC_Area ='" + strArea + "';";
+                    SQLCmd.CommandText = "SELECT * FROM " + Modules.clsTables.CNST_STR_MENU_AREAS + " WHERE SEC_Area ='" + strArea + "';";
                     SQLCmd.CommandType = CommandType.Text;
 
                     if (SQLCmd.ExecuteScalar() != null)
@@ -833,10 +800,10 @@ namespace RogStock2025.Modules
                 {
                     SQLConnStock.Open();
                     //load stock items
-                    SQLCmdStock = new SqlCommand("SELECT * FROM " + CNST_STR_STOCK_LOT + " WHERE LOT_ItemID = '" + strItemID + "';", SQLConnStock);
+                    SQLCmdStock = new SqlCommand("SELECT * FROM " + Modules.clsTables.CNST_STR_STOCK_LOT + " WHERE LOT_ItemID = '" + strItemID + "';", SQLConnStock);
                     DADLOTStock = new SqlDataAdapter(SQLCmdStock);
                     DSTLOTStock = new DataSet();
-                    intRows = DADLOTStock.Fill(DSTLOTStock, CNST_STR_STOCK_LOT);
+                    intRows = DADLOTStock.Fill(DSTLOTStock, Modules.clsTables.CNST_STR_STOCK_LOT);
 
                     //any records?
                     if (intRows == 0)
@@ -876,13 +843,13 @@ namespace RogStock2025.Modules
 
                     SQLConnStock.Open();
                     //load stock items
-                    SQLCmdStock = new SqlCommand("SELECT * FROM " + CNST_STR_STOCK_ITEMS + ";", SQLConnStock);
+                    SQLCmdStock = new SqlCommand("SELECT * FROM " + Modules.clsTables.CNST_STR_STOCK_ITEMS + ";", SQLConnStock);
                     DADStock = new SqlDataAdapter(SQLCmdStock);
                     DSTStock = new DataSet();
-                    DADStock.Fill(DSTStock, CNST_STR_STOCK_ITEMS);
+                    DADStock.Fill(DSTStock, Modules.clsTables.CNST_STR_STOCK_ITEMS);
 
                     //check stock item record exist
-                    if (DSTStock.Tables[CNST_STR_STOCK_ITEMS].Rows.Count == 0)
+                    if (DSTStock.Tables[Modules.clsTables.CNST_STR_STOCK_ITEMS].Rows.Count == 0)
                     {
                         {
                             MessageBox.Show("Cannot Edit locations As No Stock Items Created!", "Missing Data", MessageBoxButtons.OK, MessageBoxIcon.Error);
@@ -923,13 +890,13 @@ namespace RogStock2025.Modules
                 {
                     SQLConnStock.Open();
                     //load stock items
-                    SQLCmdStock = new SqlCommand("SELECT * FROM " + CNST_STR_STOCK_LOC + ";", SQLConnStock);
+                    SQLCmdStock = new SqlCommand("SELECT * FROM " + Modules.clsTables.CNST_STR_STOCK_LOC + ";", SQLConnStock);
                     DADLOTStock = new SqlDataAdapter(SQLCmdStock);
                     DSTLOTStock = new DataSet();
-                    DADLOTStock.Fill(DSTLOTStock, CNST_STR_STOCK_LOC);
+                    DADLOTStock.Fill(DSTLOTStock, Modules.clsTables.CNST_STR_STOCK_LOC);
 
                     //return loc/lot tracking setting
-                    return DSTLOTStock.Tables[CNST_STR_STOCK_LOC].Rows.Count != 0;
+                    return DSTLOTStock.Tables[Modules.clsTables.CNST_STR_STOCK_LOC].Rows.Count != 0;
                 }
             }
             catch (Exception ex)
@@ -962,13 +929,13 @@ namespace RogStock2025.Modules
                 {
                     SQLConnStock.Open();
                     //load stock items
-                    SQLCmdStock = new SqlCommand("SELECT * FROM " + CNST_STR_STOCK_LOT + " WHERE LOT_Location ='" + strLocation + "';", SQLConnStock);
+                    SQLCmdStock = new SqlCommand("SELECT * FROM " + Modules.clsTables.CNST_STR_STOCK_LOT + " WHERE LOT_Location ='" + strLocation + "';", SQLConnStock);
                     DADLOTStock = new SqlDataAdapter(SQLCmdStock);
                     DSTLOTStock = new DataSet();
-                    DADLOTStock.Fill(DSTLOTStock, CNST_STR_STOCK_LOT);
+                    DADLOTStock.Fill(DSTLOTStock, Modules.clsTables.CNST_STR_STOCK_LOT);
 
                     //return loc/lot tracking setting
-                    return DSTLOTStock.Tables[CNST_STR_STOCK_LOT].Rows.Count != 0;
+                    return DSTLOTStock.Tables[Modules.clsTables.CNST_STR_STOCK_LOT].Rows.Count != 0;
                 }
             }
             catch (Exception ex)
@@ -999,13 +966,13 @@ namespace RogStock2025.Modules
                 {
                     SQLConnStock.Open();
                     //load stock items
-                    SQLCmdStock = new SqlCommand("SELECT * FROM " + CNST_STR_STOCK_ITEMS + " WHERE STKI_ItemID ='" + strItemID + "';", SQLConnStock);
+                    SQLCmdStock = new SqlCommand("SELECT * FROM " + Modules.clsTables.CNST_STR_STOCK_ITEMS + " WHERE STKI_ItemID ='" + strItemID + "';", SQLConnStock);
                     DADLOTStock = new SqlDataAdapter(SQLCmdStock);
                     DSTLOTStock = new DataSet();
-                    DADLOTStock.Fill(DSTLOTStock, CNST_STR_STOCK_ITEMS);
+                    DADLOTStock.Fill(DSTLOTStock, Modules.clsTables.CNST_STR_STOCK_ITEMS);
 
                     //return loc/lot tracking setting
-                    return (bool)DSTLOTStock.Tables[CNST_STR_STOCK_ITEMS].Rows[0]["STKI_LocLot"];
+                    return (bool)DSTLOTStock.Tables[Modules.clsTables.CNST_STR_STOCK_ITEMS].Rows[0]["STKI_LocLot"];
                 }
             }
             catch (Exception ex)
@@ -1036,10 +1003,10 @@ namespace RogStock2025.Modules
                 {
                     SQLConnStock.Open();
                     //load stock items
-                    SQLCmdStock = new SqlCommand("SELECT * FROM " + CNST_STR_MENU_AREAS + ";", SQLConnStock);
+                    SQLCmdStock = new SqlCommand("SELECT * FROM " + Modules.clsTables.CNST_STR_MENU_AREAS + ";", SQLConnStock);
                     DADLOTStock = new SqlDataAdapter(SQLCmdStock);
                     DSTLOTStock = new DataSet();
-                    intRows = DADLOTStock.Fill(DSTLOTStock, CNST_STR_MENU_AREAS);
+                    intRows = DADLOTStock.Fill(DSTLOTStock, Modules.clsTables.CNST_STR_MENU_AREAS);
 
                     //any records?
                     if (intRows == 0)
@@ -1079,10 +1046,10 @@ namespace RogStock2025.Modules
                 {
                     SQLConnArea.Open();
                     //load Area items
-                    SQLCmdArea = new SqlCommand("SELECT * FROM " + CNST_STR_MENU_AREAS + " WHERE SEC_Area = '" + strArea + "';", SQLConnArea);
+                    SQLCmdArea = new SqlCommand("SELECT * FROM " + Modules.clsTables.CNST_STR_MENU_AREAS + " WHERE SEC_Area = '" + strArea + "';", SQLConnArea);
                     DADArea = new SqlDataAdapter(SQLCmdArea);
                     DSTArea = new DataSet();
-                    intRows = DADArea.Fill(DSTArea, CNST_STR_MENU_AREAS);
+                    intRows = DADArea.Fill(DSTArea, Modules.clsTables.CNST_STR_MENU_AREAS);
 
                     //any records?
                     if (intRows == 0)
@@ -1123,10 +1090,10 @@ namespace RogStock2025.Modules
                 {
                     SQLConnStock.Open();
                     //load stock items
-                    SQLCmdStock = new SqlCommand("SELECT * FROM " + CNST_STR_STOCK_LOT + ";", SQLConnStock);
+                    SQLCmdStock = new SqlCommand("SELECT * FROM " + Modules.clsTables.CNST_STR_STOCK_LOT + ";", SQLConnStock);
                     DADLOTStock = new SqlDataAdapter(SQLCmdStock);
                     DSTLOTStock = new DataSet();
-                    intRows = DADLOTStock.Fill(DSTLOTStock, CNST_STR_STOCK_LOT);
+                    intRows = DADLOTStock.Fill(DSTLOTStock, Modules.clsTables.CNST_STR_STOCK_LOT);
 
                     //any records?
                     if (intRows == 0)
@@ -1167,10 +1134,10 @@ namespace RogStock2025.Modules
                 {
                     SQLConnStock.Open();
                     //load stock items
-                    SQLCmdStock = new SqlCommand("SELECT * FROM " + CNST_STR_STOCK_PRODUCTFAMILY + " WHERE STKP_ProductFamily = '" + strProdFam + "';", SQLConnStock);
+                    SQLCmdStock = new SqlCommand("SELECT * FROM " + Modules.clsTables.CNST_STR_STOCK_PRODUCTFAMILY + " WHERE STKP_ProductFamily = '" + strProdFam + "';", SQLConnStock);
                     DADStock = new SqlDataAdapter(SQLCmdStock);
                     DSTStock = new DataSet();
-                    intRows = DADStock.Fill(DSTStock, CNST_STR_STOCK_PRODUCTFAMILY);
+                    intRows = DADStock.Fill(DSTStock, Modules.clsTables.CNST_STR_STOCK_PRODUCTFAMILY);
 
                     //any records?
                     if (intRows == 0)
@@ -1209,10 +1176,10 @@ namespace RogStock2025.Modules
                 {
                     SQLConnStock.Open();
                     //load stock items
-                    SQLCmdStock = new SqlCommand("SELECT * FROM " + CNST_STR_STOCK_ITEMS + " WHERE STKI_ItemID = '" + strItemID + "';", SQLConnStock);
+                    SQLCmdStock = new SqlCommand("SELECT * FROM " + Modules.clsTables.CNST_STR_STOCK_ITEMS + " WHERE STKI_ItemID = '" + strItemID + "';", SQLConnStock);
                     DADStock = new SqlDataAdapter(SQLCmdStock);
                     DSTStock = new DataSet();
-                    intRows = DADStock.Fill(DSTStock, CNST_STR_STOCK_ITEMS);
+                    intRows = DADStock.Fill(DSTStock, Modules.clsTables.CNST_STR_STOCK_ITEMS);
 
                     //any records?
                     if (intRows == 0)
@@ -1251,10 +1218,10 @@ namespace RogStock2025.Modules
                 {
                     SQLConnStock.Open();
                     //load stock items
-                    SQLCmdStock = new SqlCommand("SELECT * FROM " + CNST_STR_STOCK_LOC + " WHERE LOC_Location = '" + strLocation + "';", SQLConnStock);
+                    SQLCmdStock = new SqlCommand("SELECT * FROM " + Modules.clsTables.CNST_STR_STOCK_LOC + " WHERE LOC_Location = '" + strLocation + "';", SQLConnStock);
                     DADStock = new SqlDataAdapter(SQLCmdStock);
                     DSTStock = new DataSet();
-                    intRows = DADStock.Fill(DSTStock, CNST_STR_STOCK_LOC);
+                    intRows = DADStock.Fill(DSTStock, Modules.clsTables.CNST_STR_STOCK_LOC);
 
                     //any records?
                     if (intRows == 0)
@@ -1293,10 +1260,10 @@ namespace RogStock2025.Modules
                 {
                     SQLConnStock.Open();
                     //load stock items
-                    SQLCmdStock = new SqlCommand("SELECT * FROM " + CNST_STR_STOCK_PRODUCTFAMILY + ";", SQLConnStock);
+                    SQLCmdStock = new SqlCommand("SELECT * FROM " + Modules.clsTables.CNST_STR_STOCK_PRODUCTFAMILY + ";", SQLConnStock);
                     DADStock = new SqlDataAdapter(SQLCmdStock);
                     DSTStock = new DataSet();
-                    intRows = DADStock.Fill(DSTStock, CNST_STR_STOCK_PRODUCTFAMILY);
+                    intRows = DADStock.Fill(DSTStock, Modules.clsTables.CNST_STR_STOCK_PRODUCTFAMILY);
 
                     //any records?
                     if (intRows == 0)
@@ -1336,10 +1303,10 @@ namespace RogStock2025.Modules
 
                     SQLConnStock.Open();
                     //load stock items
-                    SQLCmdStock = new SqlCommand("SELECT * FROM " + CNST_STR_STOCK_UOM + ";", SQLConnStock);
+                    SQLCmdStock = new SqlCommand("SELECT * FROM " + Modules.clsTables.CNST_STR_STOCK_UOM + ";", SQLConnStock);
                     DADStock = new SqlDataAdapter(SQLCmdStock);
                     DSTStock = new DataSet();
-                    intRows = DADStock.Fill(DSTStock, CNST_STR_STOCK_UOM);
+                    intRows = DADStock.Fill(DSTStock, Modules.clsTables.CNST_STR_STOCK_UOM);
 
                     //any records?
                     if (intRows == 0)
@@ -1379,10 +1346,10 @@ namespace RogStock2025.Modules
                 {
                     SQLConnStock.Open();
                     //load stock items
-                    SQLCmdStock = new SqlCommand("SELECT * FROM " + CNST_STR_STOCK_UOM + " WHERE STKU_Desc = '" + strUOM + "';", SQLConnStock);
+                    SQLCmdStock = new SqlCommand("SELECT * FROM " + Modules.clsTables.CNST_STR_STOCK_UOM + " WHERE STKU_Desc = '" + strUOM + "';", SQLConnStock);
                     DADStock = new SqlDataAdapter(SQLCmdStock);
                     DSTStock = new DataSet();
-                    intRows = DADStock.Fill(DSTStock, CNST_STR_STOCK_UOM);
+                    intRows = DADStock.Fill(DSTStock, Modules.clsTables.CNST_STR_STOCK_UOM);
 
                     //any records?
                     if (intRows == 0)
@@ -1430,7 +1397,7 @@ namespace RogStock2025.Modules
                 {
                     SQLConn.Open();
                     SQLCmd = SQLConn.CreateCommand();
-                    SQLCmd.CommandText = "SELECT  COUNT (*) FROM " + CNST_STR_MENU_MENUITEMS + " WHERE MNU_DisplayWhere ='" + strArea + "';";
+                    SQLCmd.CommandText = "SELECT  COUNT (*) FROM " + Modules.clsTables.CNST_STR_MENU_MENUITEMS + " WHERE MNU_DisplayWhere ='" + strArea + "';";
                     SQLCmd.CommandType = CommandType.Text;
 
                     intNum =(int) SQLCmd.ExecuteScalar();
@@ -1472,7 +1439,7 @@ namespace RogStock2025.Modules
                 {
                     SQLConn.Open();
                     SQLCmd = SQLConn.CreateCommand();
-                    SQLCmd.CommandText = "SELECT  COUNT (*) FROM " + CNST_STR_MENU_GROUPS + " WHERE GRP_Group ='" + strGroup + "';";
+                    SQLCmd.CommandText = "SELECT  COUNT (*) FROM " + Modules.clsTables.CNST_STR_MENU_GROUPS + " WHERE GRP_Group ='" + strGroup + "';";
                     SQLCmd.CommandType = CommandType.Text;
 
                     intNum = (int)SQLCmd.ExecuteScalar();
@@ -1514,7 +1481,7 @@ namespace RogStock2025.Modules
                 {
                     SQLConn.Open();
                     SQLCmd = SQLConn.CreateCommand();
-                    SQLCmd.CommandText = "SELECT * FROM " + CNST_STR_MENU_MENUITEMS + " WHERE MNU_DisplayWhere ='" + strArea + "' ORDER BY MNU_MenuItemName;";
+                    SQLCmd.CommandText = "SELECT * FROM " + Modules.clsTables.CNST_STR_MENU_MENUITEMS + " WHERE MNU_DisplayWhere ='" + strArea + "' ORDER BY MNU_MenuItemName;";
                     SQLCmd.CommandType = CommandType.Text;
 
                     sqlRead = SQLCmd.ExecuteReader();
@@ -1559,13 +1526,13 @@ namespace RogStock2025.Modules
                     {
                         SQLConnStock.Open();
                         //load stock items
-                        SQLCmdStock = new SqlCommand("SELECT * FROM " + CNST_STR_STOCK_LOC + " WHERE LOC_Location ='" + strLocation + "';", SQLConnStock);
+                        SQLCmdStock = new SqlCommand("SELECT * FROM " + Modules.clsTables.CNST_STR_STOCK_LOC + " WHERE LOC_Location ='" + strLocation + "';", SQLConnStock);
                         DADStock = new SqlDataAdapter(SQLCmdStock);
                         DSTStock = new DataSet();
-                        DADStock.Fill(DSTStock, CNST_STR_STOCK_LOC);
+                        DADStock.Fill(DSTStock, Modules.clsTables.CNST_STR_STOCK_LOC);
 
                         //check stock item record exist
-                        if (DSTStock.Tables[CNST_STR_STOCK_LOC].Rows.Count == 0)
+                        if (DSTStock.Tables[Modules.clsTables.CNST_STR_STOCK_LOC].Rows.Count == 0)
                         {
                             {
                                 MessageBox.Show("Cannot Edit locations As No Stock Items Created!", "Missing Data", MessageBoxButtons.OK, MessageBoxIcon.Error);
@@ -1580,7 +1547,7 @@ namespace RogStock2025.Modules
                     return 0;
                 }
 
-                return Convert.ToInt16(DSTStock.Tables[CNST_STR_STOCK_LOC].Rows[0]["LOC_Qty"]);
+                return Convert.ToInt16(DSTStock.Tables[Modules.clsTables.CNST_STR_STOCK_LOC].Rows[0]["LOC_Qty"]);
             }
         }
 
@@ -1671,55 +1638,55 @@ namespace RogStock2025.Modules
 
                     while (SQLRead.Read())
                     {
-                        if (strTable == CNST_STR_LOCTRN)
+                        if (strTable == Modules.clsTables.CNST_STR_LOCTRN)
                         {
                             CMBTemp.Items.Add(SQLRead[1].ToString());
                         }
-                        if (strTable == CNST_STR_LOTTRN)
+                        if (strTable == Modules.clsTables.CNST_STR_LOTTRN)
                         {
                             CMBTemp.Items.Add(SQLRead[1].ToString());
                         }
-                        if (strTable == CNST_STR_STOCK_ITEMS)
+                        if (strTable == Modules.clsTables.CNST_STR_STOCK_ITEMS)
                         {
                             CMBTemp.Items.Add(SQLRead[1].ToString());
                         }
-                        if (strTable == CNST_STR_STOCK_LOT)
+                        if (strTable == Modules.clsTables.CNST_STR_STOCK_LOT)
                         {
                             CMBTemp.Items.Add(SQLRead[0].ToString());
                         }
-                        if (strTable == CNST_STR_STOCK_VENDORS)
+                        if (strTable == Modules.clsTables.CNST_STR_STOCK_VENDORS)
                         {
                             CMBTemp.Items.Add(SQLRead[2].ToString());
                         }
-                        if (strTable == CNST_STR_LOGIN)
+                        if (strTable == Modules.clsTables.CNST_STR_LOGIN)
                         {
                            CMBTemp.Items.Add(SQLRead[1].ToString());
                         }
-                        if (strTable == CNST_STR_STOCK_LOC)
+                        if (strTable == Modules.clsTables.CNST_STR_STOCK_LOC)
+                        {
+                            CMBTemp.Items.Add(SQLRead[2].ToString());
+                        }
+                        if (strTable == Modules.clsTables.CNST_STR_STOCK_PRODUCTFAMILY)
                         {
                             CMBTemp.Items.Add(SQLRead[1].ToString());
                         }
-                        if (strTable == CNST_STR_STOCK_PRODUCTFAMILY)
+                        if (strTable == Modules.clsTables.CNST_STR_STOCK_UOM)
                         {
                             CMBTemp.Items.Add(SQLRead[1].ToString());
                         }
-                        if (strTable == CNST_STR_STOCK_UOM)
-                        {
-                            CMBTemp.Items.Add(SQLRead[1].ToString());
-                        }
-                        if (strTable == CNST_STR_MENU_GROUPS)
+                        if (strTable == Modules.clsTables.CNST_STR_MENU_GROUPS)
                         {
                             CMBTemp.Items.Add(SQLRead[0].ToString());
                         }
-                        if (strTable == CNST_STR_MENU_MENUITEMS)
+                        if (strTable == Modules.clsTables.CNST_STR_MENU_MENUITEMS)
                         {
                             CMBTemp.Items.Add(SQLRead[1].ToString());
                         }
-                        if (strTable == CNST_STR_MENU_AREAS)
+                        if (strTable == Modules.clsTables.CNST_STR_MENU_AREAS)
                         {
                             CMBTemp.Items.Add(SQLRead[1].ToString());
                         }
-                        if (strTable == CNST_STR_MENU_USERGROUPS)
+                        if (strTable == Modules.clsTables.CNST_STR_MENU_USERGROUPS)
                         {
                             CMBTemp.Items.Add(SQLRead[1].ToString());
                         }
@@ -1769,16 +1736,16 @@ namespace RogStock2025.Modules
                 {
                     //get Location data
                     DSTLOC = new DataSet();
-                    SQLCmd = new SqlCommand("SELECT * FROM " + CNST_STR_STOCK_LOC + " WHERE LOC_ItemID = '" + strItemID + "' AND LOC_Location = '" + strLoc + "';", SQLConn);
+                    SQLCmd = new SqlCommand("SELECT * FROM " + Modules.clsTables.CNST_STR_STOCK_LOC + " WHERE LOC_ItemID = '" + strItemID + "' AND LOC_Location = '" + strLoc + "';", SQLConn);
                     DADTemp = new SqlDataAdapter(SQLCmd);
-                    DADTemp.Fill(DSTLOC, CNST_STR_STOCK_LOC);
+                    DADTemp.Fill(DSTLOC, Modules.clsTables.CNST_STR_STOCK_LOC);
                     //get lot data
                     DSTLOT = new DataSet();
-                    SQLCmd = new SqlCommand("SELECT * FROM " + CNST_STR_STOCK_LOT + " WHERE LOT_ItemID = '" + strItemID + "' AND LOT_Location = '" + strLoc + "';", SQLConn);
+                    SQLCmd = new SqlCommand("SELECT * FROM " + Modules.clsTables.CNST_STR_STOCK_LOT + " WHERE LOT_ItemID = '" + strItemID + "' AND LOT_Location = '" + strLoc + "';", SQLConn);
                     DADTemp = new SqlDataAdapter(SQLCmd);
-                    DADTemp.Fill(DSTLOT, CNST_STR_STOCK_LOT);
+                    DADTemp.Fill(DSTLOT, Modules.clsTables.CNST_STR_STOCK_LOT);
 
-                    tblTempLoc = DSTLOC.Tables[CNST_STR_STOCK_LOC];
+                    tblTempLoc = DSTLOC.Tables[Modules.clsTables.CNST_STR_STOCK_LOC];
 
                     //iterate through the changed rows collating location and quantities
                     foreach (DataRow DARTemp in tblTempLoc.Rows)
@@ -1789,7 +1756,7 @@ namespace RogStock2025.Modules
                         intQtyLot = 0;
 
                         //check lots (if any)
-                        tblTempLot = DSTLOT.Tables[CNST_STR_STOCK_LOT];
+                        tblTempLot = DSTLOT.Tables[Modules.clsTables.CNST_STR_STOCK_LOT];
 
                         if (tblTempLot is null)
                         {
@@ -1801,7 +1768,7 @@ namespace RogStock2025.Modules
                             // aryLots = DSTLOT.Tables[CNST_STR_STOCK_LOT].Select("LOT_Location = '" + DARTemp["LOC_Location"] + "' AND LOT_ItemID ='" + strItemID + "'");
 
                             //  if (aryLots.Length == 0)
-                            if (DSTLOT.Tables[CNST_STR_STOCK_LOT].Rows.Count == 0)
+                            if (DSTLOT.Tables[Modules.clsTables.CNST_STR_STOCK_LOT].Rows.Count == 0)
                             {
                                 //no lots found no error!
                                 return true;
@@ -1809,7 +1776,7 @@ namespace RogStock2025.Modules
                             else
                             {
                                 //get lot qtys
-                                foreach (DataRow DARLot in DSTLOT.Tables[CNST_STR_STOCK_LOT].Rows) // aryLots)
+                                foreach (DataRow DARLot in DSTLOT.Tables[Modules.clsTables.CNST_STR_STOCK_LOT].Rows) // aryLots)
                                 {
                                     intQtyLot += Convert.ToInt16(DARLot["LOT_Qty"]);
                                 }
@@ -1851,10 +1818,10 @@ namespace RogStock2025.Modules
                 {
                     SQLConnStock.Open();
                     //load stock items
-                    SQLCmdStock = new SqlCommand("SELECT * FROM " + CNST_STR_STOCK_ITEMS + " WHERE STKI_ProductFamily = '" + strProdFam + "';", SQLConnStock);
+                    SQLCmdStock = new SqlCommand("SELECT * FROM " + Modules.clsTables.CNST_STR_STOCK_ITEMS + " WHERE STKI_ProductFamily = '" + strProdFam + "';", SQLConnStock);
                     DADStock = new SqlDataAdapter(SQLCmdStock);
                     DSTStock = new DataSet();
-                    intRows = DADStock.Fill(DSTStock, CNST_STR_STOCK_ITEMS);
+                    intRows = DADStock.Fill(DSTStock, Modules.clsTables.CNST_STR_STOCK_ITEMS);
 
                     //any records?
                     if (intRows == 0)
@@ -1894,10 +1861,10 @@ namespace RogStock2025.Modules
                 {
                     SQLConnStock.Open();
                     //load stock items
-                    SQLCmdStock = new SqlCommand("SELECT * FROM " + CNST_STR_STOCK_ITEMS + " WHERE STKI_UOM = '" + strUOM + "';", SQLConnStock);
+                    SQLCmdStock = new SqlCommand("SELECT * FROM " + Modules.clsTables.CNST_STR_STOCK_ITEMS + " WHERE STKI_UOM = '" + strUOM + "';", SQLConnStock);
                     DADStock = new SqlDataAdapter(SQLCmdStock);
                     DSTStock = new DataSet();
-                    intRows = DADStock.Fill(DSTStock, CNST_STR_STOCK_ITEMS);
+                    intRows = DADStock.Fill(DSTStock, Modules.clsTables.CNST_STR_STOCK_ITEMS);
 
                     //any records?
                     if (intRows == 0)
@@ -1975,8 +1942,9 @@ namespace RogStock2025.Modules
 
                     if (SDRTable != null)
                     {
-                        dicSQLSchema_SecondaryKey.Clear();
-                        dicSQLSchema_TertiaryKey.Clear();
+                        Modules.clsTables.dicSQLSchema_PrimaryKey.Clear();
+                        Modules.clsTables.dicSQLSchema_SecondaryKey.Clear();
+                        Modules.clsTables.dicSQLSchema_TertiaryKey.Clear();
 
                         //iterate through tables list
                         while (SDRTable.Read())
@@ -1992,12 +1960,12 @@ namespace RogStock2025.Modules
                             //add to dictionaries
                             if (intColNbr == 1)
                             {
-                                dicSQLSchema_PrimaryKey.Add(SDRTable["TABLE_NAME"].ToString(), SDRTable["COLUMN_NAME"].ToString());
+                                Modules.clsTables.dicSQLSchema_PrimaryKey.Add(SDRTable["TABLE_NAME"].ToString(), SDRTable["COLUMN_NAME"].ToString());
                             }
 
                             if (intColNbr == 2)
                             {
-                                    dicSQLSchema_SecondaryKey.Add(SDRTable["TABLE_NAME"].ToString(), SDRTable["COLUMN_NAME"].ToString());
+                                Modules.clsTables.dicSQLSchema_SecondaryKey.Add(SDRTable["TABLE_NAME"].ToString(), SDRTable["COLUMN_NAME"].ToString());
                             }
 
                             //technically this is not ideal, but add anyway!
@@ -2005,8 +1973,8 @@ namespace RogStock2025.Modules
                             {
                                 //make surenot trying to add timestamp or text as these cannot be key types in SQL Server!
                                 if (SDRTable["DATA_TYPE"].ToString() != "timestamp" && SDRTable["DATA_TYPE"].ToString() != "text")
-                                { 
-                                    dicSQLSchema_TertiaryKey.Add(SDRTable["TABLE_NAME"].ToString(), SDRTable["COLUMN_NAME"].ToString());
+                                {
+                                    Modules.clsTables.dicSQLSchema_TertiaryKey.Add(SDRTable["TABLE_NAME"].ToString(), SDRTable["COLUMN_NAME"].ToString());
                                 }
                             }
 
@@ -2021,6 +1989,237 @@ namespace RogStock2025.Modules
             {
                 MessageBox.Show(ex.Message, "Error Opening Database", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+        }
+
+        public static string SaveRecord(SqlConnection SQLConn, string strTableName, Form frmFrom,bool blnEdit, SqlTransaction SQLTrans)
+        {
+            /*
+                 Created 07/08/2025 By Roger Williams
+
+                 Saves record to passed table, using passed form for the data AND the column names
+                 as controls with data follow naming convention: <control type><column name>
+
+                 VARS
+
+                 SQLConn        - open SQL connection
+                 strTableName   - table name
+                 frmFrom        - form to read data from
+                 boolEdit       - false if new record else true
+                 SQLTrans       - SQl transaction to use
+
+            */
+            string strTemp = String.Empty;
+            string strSQL = String.Empty;
+            string strFieldsName = String.Empty;
+            string strFieldsValue = String.Empty;
+            string strPrimaryKey = String.Empty;
+            string strWhere = String.Empty;
+            string strError = String.Empty;
+            SqlCommand SQLCmd = null;
+
+            string FormatValue(string strValue, string strTag)
+            {
+                /*
+                     Created 07/08/2025 By Roger Williams
+
+                     Looks through passed tag for data type then returns the passed value in the formattin
+                     e.g.: FormatValue(hello,string) returns:
+
+                     "hello"
+
+                     Note: sometimes there will be a | in the tag this is ignored
+
+                */
+
+
+                string strTagTemp = strTag;
+                string strReturn = String.Empty;
+
+                if (strTagTemp.IndexOf("|") != -1)
+                {
+                    //remove |
+                    strTagTemp = strTagTemp.Substring(strTagTemp.IndexOf("|"), strTagTemp.Length - 2);
+                }
+                else
+                {
+                    strTagTemp = strTag;
+                }
+
+                switch (strTagTemp)
+                {
+                    case "string":
+                        strReturn = "'" + strValue + "'";
+                        break;
+                    case "date":
+                        strReturn = "'" + strValue + "'";
+                        break;
+                    case "number":
+                        strReturn =  strValue;
+                        break;
+                    case "boolean":
+                        if (strValue == "true")
+                        {
+                            strReturn = "-1";
+                        }
+                        else
+                        {
+                            strReturn = "0";
+                        }
+
+                        break;
+                }
+
+                return strReturn;
+            }
+
+            //func start
+
+            if (SQLConn == null)
+            {
+                strError = "SQL Connection Not Found!";
+                return strError;
+            }
+
+            if (blnEdit)
+            {
+                strSQL = " UPDATE " + strTableName + " SET ";
+            }
+            else
+            {
+                strSQL = "INSERT INTO " + strTableName + " (";
+            }
+
+            //get table primarykey
+            strPrimaryKey = Modules.clsTables.GetPrimaryField(strTableName);
+
+            //create SQl value strings from controls
+                foreach (Control ctlTemp in frmFrom.Controls)
+                {
+                    if (ctlTemp.Tag != null)
+                    {
+                        //strip any | from tag
+                        if (ctlTemp.Tag.ToString().Contains("|"))
+                        {
+                            //strip |
+                            strTemp = ctlTemp.Tag.ToString().Substring(2, ctlTemp.Tag.ToString().Length - 2);
+                        }
+                        else
+                        {
+                            strTemp = ctlTemp.Tag.ToString();
+                        }
+
+                        //skip first 3 chars as they are control type
+                        strFieldsName += ctlTemp.Name.Substring(3, ctlTemp.Name.Length) + ", ";
+
+                        if (blnEdit == false)
+                        {
+
+                            //add new record
+                            switch (strTemp)
+                            {
+                                case "TextBox":
+                                    //skip first 3 chars as they are control type
+                                    strFieldsName += ctlTemp.Name.Substring(3, ctlTemp.Name.Length) + ", ";
+                                    strFieldsValue += FormatValue(((TextBox)ctlTemp).Text, ((TextBox)ctlTemp).Tag.ToString()) + ",";
+                                    break;
+                                case "ComboBox":
+                                    //skip first 3 chars as they are control type
+                                    strFieldsName += ctlTemp.Name.Substring(3, ctlTemp.Name.Length) + ", ";
+                                    strFieldsValue += FormatValue(((ComboBox)ctlTemp).Text, ((ComboBox)ctlTemp).Tag.ToString()) + ",";
+                                    break;
+                                case "NumericUpDown":
+                                    //skip first 3 chars as they are control type
+                                    strFieldsName += ctlTemp.Name.Substring(3, ctlTemp.Name.Length) + ", ";
+                                    strFieldsValue += FormatValue(((NumericUpDown)ctlTemp).Value.ToString(), ((NumericUpDown)ctlTemp).Tag.ToString()) + ",";
+                                    break;
+                                case "CheckBox":
+                                    //skip first 3 chars as they are control type
+                                    strFieldsName += ctlTemp.Name.Substring(3, ctlTemp.Name.Length) + ", ";
+                                    strFieldsValue += FormatValue(((CheckBox)ctlTemp).Checked.ToString(), ((CheckBox)ctlTemp).Tag.ToString()) + ",";
+                                    break;
+                            }
+                        }
+                        else
+                        {
+                            //edit record
+                            switch (strTemp)
+                            {
+                                case "TextBox":
+                                    //skip first 3 chars as they are control type
+                                    strFieldsValue += ctlTemp.Name.Substring(3, ctlTemp.Name.Length) + "= " + FormatValue(((TextBox)ctlTemp).Text, ((TextBox)ctlTemp).Tag.ToString()) + ",";
+                                    break;
+                                case "ComboBox":
+                                    //skip first 3 chars as they are control type
+                                    strFieldsValue += ctlTemp.Name.Substring(3, ctlTemp.Name.Length) + "= " + FormatValue(((ComboBox)ctlTemp).Text, ((ComboBox)ctlTemp).Tag.ToString()) + ",";
+                                break;
+                                case "NumericUpDown":
+                                    //skip first 3 chars as they are control type
+                                    strFieldsValue += ctlTemp.Name.Substring(3, ctlTemp.Name.Length) + "= " + FormatValue(((NumericUpDown)ctlTemp).Value.ToString(), ((NumericUpDown)ctlTemp).Tag.ToString()) + ",";
+                                    break;
+                                case "CheckBox":
+                                    //skip first 3 chars as they are control type
+                                    strFieldsValue += ctlTemp.Name.Substring(3, ctlTemp.Name.Length) + "= " + FormatValue(((CheckBox)ctlTemp).Checked.ToString(), ((CheckBox)ctlTemp).Tag.ToString()) + ",";
+                                    break;
+                            }
+                        }
+     
+                    }
+                }
+
+            //aave data!
+            try
+            {
+                //trim trailing ,
+                strFieldsName = strFieldsName.Substring(0, strFieldsName.Length - 2);
+                strFieldsValue = strFieldsValue.Substring(0, strFieldsName.Length - 2);
+
+                if (blnEdit)
+                {
+                    strSQL += strFieldsValue + strWhere;
+                }
+                else
+                {
+                    //new record
+                    strFieldsName += ") ";
+                    strFieldsValue = " VALUES (" + strFieldsValue + ")";
+                    strSQL += strFieldsName +  strFieldsValue + ";";
+                }
+
+                //save record
+                SQLCmd = new SqlCommand(strSQL, SQLConn);
+                SQLCmd.Transaction = SQLTrans;
+                SQLCmd.ExecuteNonQuery();
+            }
+            catch (Exception ex)
+            {
+                //Whoops!                
+                strError = "Error Accessing Database:\n\n" + ex.Message;
+                // MessageBox.Show("Error Accessing Database:\n" + ex.Message, "Save Failed!", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+
+            return strError;
+        }
+
+        public static void SaveRecordFromListbox(SqlConnection SQLConn, string strTableName, string strPrimaryKeyValue, ListView LVFrom, bool blnEdit)
+        {
+            /*
+                 Created 07/08/2025 By Roger Williams
+
+                 Saves record to passed table, using passed listview for the data AND the column names
+                 as listview items have column name in tag
+
+                 VARS
+
+                 SQLConn                - open SQL connection
+                 strTableName           - table name
+                 frmFrom                - form to read data from
+                 strPrimaryKeyValue     - pirmary key value
+                 LVFrom                 - listview tocheck
+                 boolEdit               - false if new record else true
+
+
+            */
+
         }
         //class end
     }

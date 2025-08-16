@@ -114,11 +114,11 @@ namespace RogStock2025.Screens
                             return;
                         }
 
-                        SQLCmd.CommandText = "UPDATE " + Modules.clsData.CNST_STR_STOCK_LOC + " SET LOC_Location = '" + this.TXTLocTo.Text + "' WHERE LOC_Location = '" + this.CMBLOC_Location.Text + "';";
+                        SQLCmd.CommandText = "UPDATE " + Modules.clsTables.CNST_STR_STOCK_LOC + " SET LOC_Location = '" + this.TXTLocTo.Text + "' WHERE LOC_Location = '" + this.CMBLOC_Location.Text + "';";
                         SQLCmd.ExecuteNonQuery();
 
                         //create TRN loc for old location NULL for item ID as multiple items can use same location       (LOCT_ItemID,
-                        SQLCmd.CommandText = "INSERT INTO " + Modules.clsData.CNST_STR_LOCTRN + " (LOCT_Location, LOCT_OldLocation LOCT_Qty, LOCT_Operation) " +
+                        SQLCmd.CommandText = "INSERT INTO " + Modules.clsTables.CNST_STR_LOCTRN + " (LOCT_Location, LOCT_OldLocation LOCT_Qty, LOCT_Operation) " +
                                                 "VALUES ('" + this.TXTLocTo.Text + "','" + this.CMBLOC_Location.Text + "',0,'" + Modules.clsData.CNST_STR_OPERATION_RENAME + "');";
                         SQLCmd.ExecuteNonQuery();
 
@@ -128,18 +128,18 @@ namespace RogStock2025.Screens
                             SQLCmd.CommandText = "SELECT * FROM Stock_Lot WHERE LOT_Location ='" + this.CMBLOC_Location.Text + "';";
                             DADTemp = new SqlDataAdapter(SQLCmd);
                             DSTTemp = new DataSet();
-                            DADTemp.Fill(DSTTemp, Modules.clsData.CNST_STR_STOCK_LOT);
+                            DADTemp.Fill(DSTTemp, Modules.clsTables.CNST_STR_STOCK_LOT);
 
-                            foreach (DataRow DARTemp in DSTTemp.Tables[Modules.clsData.CNST_STR_STOCK_LOT].Rows)
+                            foreach (DataRow DARTemp in DSTTemp.Tables[Modules.clsTables.CNST_STR_STOCK_LOT].Rows)
                             {
                                 //write LOT TRN record
-                                SQLCmd.CommandText = "INSERT INTO " + Modules.clsData.CNST_STR_LOTTRN + " (LOTT_ItemID, LOTT_Nbr, LOTT_Qty, LOTT_Location, LOTT_Operation) " +
+                                SQLCmd.CommandText = "INSERT INTO " + Modules.clsTables.CNST_STR_LOTTRN + " (LOTT_ItemID, LOTT_Nbr, LOTT_Qty, LOTT_Location, LOTT_Operation) " +
                                                      "VALUES ('" + DARTemp["LOT_ItemID"] + "'," + DARTemp["LOT_ID"] + "," + DARTemp["LOT_Qty"] + ",'" + this.CMBLOC_Location.Text + "','" + Modules.clsData.CNST_STR_OPERATION_RENAME + "');";
                                 SQLCmd.ExecuteNonQuery();
                             }
 
                             //update LOT records
-                            SQLCmd.CommandText = "UPDATE " + Modules.clsData.CNST_STR_STOCK_LOT + " SET LOT_Location = '" + this.TXTLocTo.Text + "' WHERE LOT_Location = '" + this.CMBLOC_Location.Text + "';";
+                            SQLCmd.CommandText = "UPDATE " + Modules.clsTables.CNST_STR_STOCK_LOT + " SET LOT_Location = '" + this.TXTLocTo.Text + "' WHERE LOT_Location = '" + this.CMBLOC_Location.Text + "';";
                             SQLCmd.ExecuteNonQuery();
                         }
 
@@ -149,7 +149,7 @@ namespace RogStock2025.Screens
 
                         //reset form
                         ResetForm("", false);
-                        Modules.clsData.PopulateComboBoxes(this.CMBLOC_Location, Modules.clsData.CNST_STR_STOCK_LOC, "", "", "", "", "", false);
+                        Modules.clsData.PopulateComboBoxes(this.CMBLOC_Location, Modules.clsTables.CNST_STR_STOCK_LOC, "", "", "", "", "", false);
                         MessageBox.Show("Record Saved!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                     }
@@ -183,8 +183,10 @@ namespace RogStock2025.Screens
             }
             else
             {
-                Modules.clsData.PopulateComboBoxes(this.CMBLOC_Location, Modules.clsData.CNST_STR_STOCK_LOC, "", "", "", "", "", false);
+                Modules.clsData.PopulateComboBoxes(this.CMBLOC_Location, Modules.clsTables.CNST_STR_STOCK_LOC, "", "", "", "", "", false);
                 this.LocationChanged += Modules.clsView.FormLocationChanged;
+                //apply system theme
+                Modules.clsView.SetTheme(this, null);
             }
         }
 

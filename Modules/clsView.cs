@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Diagnostics.Eventing.Reader;
 using System.Drawing;
 using System.Net.NetworkInformation;
 using System.Reflection;
@@ -22,11 +23,11 @@ namespace RogStock2025.Modules
         //list used to store theme colours
         static string[,,] aryThemeColours = new string[51, 51, 51];
         static int intAryPos = 1;
-        static Form frmMain = null;
+        static Form frmMainForm = null;
 
         //used for readonly datagrid columns
         public static Color CNST_INT_READONLYCOLUMNSCOLOUR = Color.LightGray; // .DarkGray;
-        public static string CNST_STR_OPENFORMSCONTROL = "CMBOpenScreens";
+        public static string CNST_STR_OPENFORMSCONTROL = "MNUOpenWindows"; // "CMBOpenScreens";
 
         //array - user menu items
         //contents:
@@ -723,6 +724,11 @@ namespace RogStock2025.Modules
         public static void RemoveFromOpenForms(string strText)
         {
             /*
+             Modified 07/08/2025 By Roger Williams
+            
+             Now uses menu form open forms
+  
+            
              Created 10/03/2025 By Roger Williams
          
              remove from open forms combobox on the main form
@@ -737,25 +743,29 @@ namespace RogStock2025.Modules
             */
 
             Control[] aryTemp;
-            ComboBox CMBTemp = null;
+            ToolStripMenuItem MNUWindows = null;
+            object objTemp = null;
            
-            aryTemp = frmMain.Controls.Find(CNST_STR_OPENFORMSCONTROL, true);
-            //TSCMBOpenForms
+            aryTemp = frmMainForm.Controls.Find(CNST_STR_OPENFORMSCONTROL, true);
+    
             foreach (Control ctlTemp in aryTemp)
             {
                 if (ctlTemp != null)
                 {
-                    CMBTemp = (ComboBox)ctlTemp;
-                    //remove if already exists
-                    CMBTemp.Items.Remove(strText);
-                    CMBTemp.Sorted = true;
-                    CMBTemp.Update();
+                    //get MNUWindows
+                    objTemp = ((MenuStrip)ctlTemp).Items[0]; 
+                    MNUWindows = (ToolStripMenuItem)objTemp;
+                    MNUWindows.DropDownItems.Remove(MNUWindows.DropDownItems[strText]);
                 }
             }
         }
         public static void AddToOpenForms(string strText)
         {
-            /*
+            /*     
+             Modified 07/08/2025 By Roger Williams
+            
+             Now uses menu form open forms
+
              Created 10/03/2025 By Roger Williams
          
              stores form name in open forms combobox on the main form
@@ -770,23 +780,66 @@ namespace RogStock2025.Modules
             */
 
             Control[] aryTemp;
-            ComboBox CMBTemp = null;
-       
-            aryTemp = frmMain.Controls.Find(CNST_STR_OPENFORMSCONTROL, true);
-            //TSCMBOpenForms
+            ToolStripMenuItem MNUTemp = null;
+            ToolStripMenuItem MNUWindows = null;
+
+            object objTemp = null;
+
+            aryTemp = frmMainForm.Controls.Find(CNST_STR_OPENFORMSCONTROL, true);
+         
             foreach (Control ctlTemp in aryTemp)
             {
                 if (ctlTemp != null)
                 {
-                    CMBTemp = (ComboBox)ctlTemp;
-                    //remove if already exists
-                    CMBTemp.Items.Remove(strText);
-                    CMBTemp.Items.Add(strText);
-                    CMBTemp.Sorted = true;
+                    //get MNUWindows
+                    objTemp = ((MenuStrip)ctlTemp).Items[0]; //.DropDownItems[0];
+                    MNUWindows = (ToolStripMenuItem)objTemp;
+
+                    //make sure not adding duplicate
+                    if (MNUWindows.DropDownItems.IndexOfKey(strText) != -1)
+                    {
+                        return;
+                    }
+                    else
+                    {
+                        //create menu item
+                        MNUTemp = new ToolStripMenuItem();
+                        MNUTemp.Text = strText;
+                        MNUTemp.Name = strText;
+                        MNUTemp.BackColor = Color.CadetBlue;
+                        MNUTemp.ForeColor = Color.White;
+                        MNUTemp.Font = new Font("Segoe UI", 10, FontStyle.Bold);
+                        MNUTemp.Click += ((frmMain)frmMainForm).WindowMenuClickEvent;
+                        //add menu item      
+                        MNUWindows.DropDownItems.Add(MNUTemp);
+                    }
                 }
             }
+        }
 
-         
+        public static void ShowForm(string strWhat)
+        {
+            /*
+
+                Created 07/08/2025 By Roger Williams
+           
+                Shows form
+            
+
+                VARS
+
+                strWhat  - form caption of form to show
+
+            */
+
+            foreach (Form frmTemp in Application.OpenForms)
+            {
+                if (frmTemp.Text == strWhat)
+                {
+                    frmTemp.BringToFront();
+                    break;
+                }
+            }
         }
 
         public static bool HasUserAccessToForms(string strArea)
@@ -805,16 +858,18 @@ namespace RogStock2025.Modules
 
             */
 
-            int intNum = 0;
+            int intNum = 1;
             bool blnOk = false;
 
-            for (intNum = 1; intNum != CNST_INT_USERMENUITEMSARRAYSIZE; intNum++)
+            while (aryUserMenuItems[intNum, 0, 0, 0] != null)
             {
                 if (aryUserMenuItems[0,intNum,0,0] == "Form" && aryUserMenuItems[intNum, 0, 0, 0] == strArea)
                 {
                     blnOk = true;
                     break;
                 }
+
+                intNum++;
             }
 
             return blnOk;
@@ -905,6 +960,18 @@ namespace RogStock2025.Modules
                 }
             }
 
+            //get main form
+            if (frmMainForm == null)
+            {
+                frmMainForm = Application.OpenForms["frmMain"];
+            }
+
+            //if for some bizarre reason the main form is not open (??)
+            if (frmMainForm == null)
+            {
+                return;
+            }
+
             //get forms 
             //Note: need to pass an existing form e.g. frmMain as type NOT Form
             foreach (Type formType in Assembly.GetAssembly(typeof(frmMain)).GetTypes())
@@ -929,25 +996,33 @@ namespace RogStock2025.Modules
 
             if (frmTemp != null)
             {
-                if (frmMain == null)
-                {
-                    frmMain = Application.OpenForms["frmMain"];
-                }
-
-                if (frmMain != null)
-                {
-                    frmTemp.MdiParent = frmMain;
-                    //add to open form combobox
-                    AddToOpenForms(frmTemp.Text);
-                    BTNTemp = (Button)frmMain.Controls["BTNShowHide"];
-                    BTNTemp.PerformClick();
-                }
+                frmTemp.MdiParent = frmMainForm;
+                //add to open form menu
+                AddToOpenForms(frmTemp.Text);
+                BTNTemp = (Button)frmMainForm.Controls["BTNShowHide"];
+                BTNTemp.PerformClick();
                 //position form
                 frmTemp.StartPosition = FormStartPosition.Manual;
                 frmTemp.Left = 50;
                 frmTemp.Top = 5;
                 frmTemp.Visible = true;
                 SetTheme(frmTemp, aryThemeColours);
+            }
+        }
+
+        public static void FormLocationChanged(object sender, EventArgs e)
+        {
+            /*
+               Created 13/03/2025 By Roger Williams
+
+               Stops form being moved over show menu button!
+
+            */
+            Form frmTemp = (Form)sender;
+
+            if (frmTemp.Left < 20)
+            {
+                frmTemp.Left = 20;
             }
         }
 
@@ -1127,20 +1202,6 @@ namespace RogStock2025.Modules
                             }
                         }
                     }
-                    //else
-                    //{
-                    //    //first check if top level (type) is unchecked if so uncheck all children
-                    //    if (ndeType.Checked == false)
-                    //    {
-                    //        ndeTemp.Checked = true;
-
-                    //        //check children
-                    //        foreach (TreeNode ndeChild in ndeType.Nodes)
-                    //        {
-                    //            ndeChild.Checked = true;
-                    //        }
-                    //    }
-                    //}
                 }
             }
         }
@@ -1376,42 +1437,6 @@ namespace RogStock2025.Modules
             ResetAllChildren(ndeParent);
         }
 
-        public static void FormLocationChanged(object sender, EventArgs e)
-        {
-            /*
-               Created 13/03/2025 By Roger Williams
-
-               Stops form being moved over show menu button!
-
-            */
-            Form frmTemp = (Form)sender;
-            
-            if (frmTemp.Left < 20)
-            {
-                frmTemp.Left = 20;
-            }
-        }
-
-        public static void OpenSelectedForm(string strForm)
-        {
-            /*
-               Created 10/03/2025 By Roger Williams
-
-               shows the form in strForm
-
-            */
-
-
-            foreach (Form frmTemp in Application.OpenForms)
-            {
-                if (frmTemp.Text == strForm)
-                {
-                    frmTemp.BringToFront();
-                }
-            }
-
-        }
-    
         public static void EnableDisableForm(Form frmTemp, string strFirstControl, bool blnEnable)
         {
             /*

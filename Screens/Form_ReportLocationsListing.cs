@@ -136,11 +136,13 @@ namespace RogStock2025.Screens
                 {
                     SQLConn = new SqlConnection(Modules.clsData.CNST_STR_ODBC);
                     SQLConn.Open();
-                    Modules.clsData.PopulateComboBoxes(this.CMBLOC_Location, Modules.clsData.CNST_STR_STOCK_LOC, "", "", "", "", "", false);
-                    Modules.clsData.PopulateComboBoxes(this.CMBSTKI_ItemID, Modules.clsData.CNST_STR_STOCK_ITEMS, "", "", "", "", "", false);
+                    Modules.clsData.PopulateComboBoxes(this.CMBLOC_Location, Modules.clsTables.CNST_STR_STOCK_LOC, "", "", "", "", "", false);
+                    Modules.clsData.PopulateComboBoxes(this.CMBSTKI_ItemID, Modules.clsTables.CNST_STR_STOCK_ITEMS, "", "", "", "", "", false);
                     this.LocationChanged += Modules.clsView.FormLocationChanged;
                     penTemp = new Pen(Color.Black, 1);
                     penTemp.Color = Color.Black;
+                    //apply system theme
+                    Modules.clsView.SetTheme(this, null);
                 }
                 catch (Exception ex)
                 {
@@ -186,11 +188,11 @@ namespace RogStock2025.Screens
                 if (this.CHKALLItems.Checked)
                 {
                     //check if filtering item ID
-                    SQLCmd.CommandText = "SELECT * FROM " + Modules.clsData.CNST_STR_STOCK_LOC;
+                    SQLCmd.CommandText = "SELECT * FROM " + Modules.clsTables.CNST_STR_STOCK_LOC;
                 }
                 else
                 {
-                    SQLCmd.CommandText = "SELECT * FROM " + Modules.clsData.CNST_STR_STOCK_LOC + " WHERE LOC_ItemID = '" + this.CMBSTKI_ItemID.Text + "'";
+                    SQLCmd.CommandText = "SELECT * FROM " + Modules.clsTables.CNST_STR_STOCK_LOC + " WHERE LOC_ItemID = '" + this.CMBSTKI_ItemID.Text + "'";
                 }
 
 
@@ -212,13 +214,13 @@ namespace RogStock2025.Screens
                 this.RPTLocations.LocalReport.ReportPath = Modules.clsData.CNST_STR_REPORT_LOCATIONS;
 
                 DADLoc = new SqlDataAdapter(SQLCmd);
-                DADLoc.Fill(DSTLoc, Modules.clsData.CNST_STR_STOCK_LOC);
+                DADLoc.Fill(DSTLoc, Modules.clsTables.CNST_STR_STOCK_LOC);
 
-                if (DSTLoc.Tables[Modules.clsData.CNST_STR_STOCK_LOC].Rows.Count != 0) 
+                if (DSTLoc.Tables[Modules.clsTables.CNST_STR_STOCK_LOC].Rows.Count != 0) 
                 {
                       //main report datasource
                     RDSReportDataSource.Name = "DataSet1";
-                    RDSReportDataSource.Value = DSTLoc.Tables[Modules.clsData.CNST_STR_STOCK_LOC];
+                    RDSReportDataSource.Value = DSTLoc.Tables[Modules.clsTables.CNST_STR_STOCK_LOC];
 
                     this.RPTLocations.LocalReport.DataSources.Clear();
                     this.RPTLocations.LocalReport.DataSources.Add(RDSReportDataSource);

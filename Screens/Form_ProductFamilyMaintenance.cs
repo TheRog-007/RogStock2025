@@ -92,14 +92,14 @@ namespace RogStock2025.Screens
                         //start transaction
                         SQLTransaction = SQLConn.BeginTransaction();
                         //delete from database
-                        SQLCmd = new SqlCommand("DELETE FROM " + Modules.clsData.CNST_STR_STOCK_PRODUCTFAMILY + " WHERE STKP_ProductFamily = '" + this.CMBSTKP_ProductFamily.Text + "';", SQLConn);
+                        SQLCmd = new SqlCommand("DELETE FROM " + Modules.clsTables.CNST_STR_STOCK_PRODUCTFAMILY + " WHERE STKP_ProductFamily = '" + this.CMBSTKP_ProductFamily.Text + "';", SQLConn);
                         SQLCmd.Transaction = SQLTransaction;
                         SQLCmd.ExecuteNonQuery();
                         SQLTransaction.Commit();
 
                         //reset form
                         ResetForm("", false);
-                        Modules.clsData.PopulateComboBoxes(this.CMBSTKP_ProductFamily, Modules.clsData.CNST_STR_STOCK_PRODUCTFAMILY, "", "", "", "", "", false);
+                        Modules.clsData.PopulateComboBoxes(this.CMBSTKP_ProductFamily, Modules.clsTables.CNST_STR_STOCK_PRODUCTFAMILY, "", "", "", "", "", false);
                         MessageBox.Show("Record Deleted!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     }
                 }
@@ -148,7 +148,7 @@ namespace RogStock2025.Screens
                             }
                             else
                             {
-                                SQLCmd = new SqlCommand("INSERT INTO " + Modules.clsData.CNST_STR_STOCK_PRODUCTFAMILY + " (STKP_ProductFamily, STKP_Desc) " +
+                                SQLCmd = new SqlCommand("INSERT INTO " + Modules.clsTables.CNST_STR_STOCK_PRODUCTFAMILY + " (STKP_ProductFamily, STKP_Desc) " +
                                              "VALUES ('" + this.CMBSTKP_ProductFamily.Text + "','" + this.TXTSTKP_Desc.Text + "');", SQLConn);
                                 SQLCmd.Transaction = SQLTransaction;
                                 SQLCmd.ExecuteNonQuery();
@@ -164,7 +164,7 @@ namespace RogStock2025.Screens
                             }
 
                             //update ONLY description
-                            SQLCmd = new SqlCommand("UPDATE " + Modules.clsData.CNST_STR_STOCK_PRODUCTFAMILY + " SET STKP_Desc = '" + this.TXTSTKP_Desc.Text + "' " +
+                            SQLCmd = new SqlCommand("UPDATE " + Modules.clsTables.CNST_STR_STOCK_PRODUCTFAMILY + " SET STKP_Desc = '" + this.TXTSTKP_Desc.Text + "' " +
                                              " WHERE STKP_ProductFamily = '" + this.CMBSTKP_ProductFamily.Text + "';", SQLConn);
                             SQLCmd.Transaction = SQLTransaction;
                             SQLCmd.ExecuteNonQuery();
@@ -181,7 +181,7 @@ namespace RogStock2025.Screens
 
                     //reset form
                     ResetForm("", false);
-                    Modules.clsData.PopulateComboBoxes(this.CMBSTKP_ProductFamily, Modules.clsData.CNST_STR_STOCK_PRODUCTFAMILY, "", "", "", "", "", false);
+                    Modules.clsData.PopulateComboBoxes(this.CMBSTKP_ProductFamily, Modules.clsTables.CNST_STR_STOCK_PRODUCTFAMILY, "", "", "", "", "", false);
                     MessageBox.Show("Record Saved!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
         }
@@ -203,7 +203,7 @@ namespace RogStock2025.Screens
                 using (SQLConn = new SqlConnection(Modules.clsData.CNST_STR_ODBC))
                 {
                     SQLConn.Open();
-                    SQLCmdDesc = new SqlCommand("SELECT STKP_Desc FROM " + Modules.clsData.CNST_STR_STOCK_PRODUCTFAMILY + " WHERE STKP_ProductFamily= '" + this.CMBSTKP_ProductFamily.Text + "';", SQLConn);
+                    SQLCmdDesc = new SqlCommand("SELECT STKP_Desc FROM " + Modules.clsTables.CNST_STR_STOCK_PRODUCTFAMILY + " WHERE STKP_ProductFamily= '" + this.CMBSTKP_ProductFamily.Text + "';", SQLConn);
                     SQLRead = SQLCmdDesc.ExecuteReader();
 
                     //load from dataset
@@ -248,8 +248,10 @@ namespace RogStock2025.Screens
             penTemp = new Pen(Color.Black, 1);
             penTemp.Color = Color.Black;
             ResetForm(CNST_STR_FIRSTCONTROL, false);
-            Modules.clsData.PopulateComboBoxes(this.CMBSTKP_ProductFamily, Modules.clsData.CNST_STR_STOCK_PRODUCTFAMILY, "", "", "", "", "", false);
+            Modules.clsData.PopulateComboBoxes(this.CMBSTKP_ProductFamily, Modules.clsTables.CNST_STR_STOCK_PRODUCTFAMILY, "", "", "", "", "", false);
             this.LocationChanged += Modules.clsView.FormLocationChanged;
+            //apply system theme
+            Modules.clsView.SetTheme(this, null);
         }
 
         private void frmProductFamilyMaintenance_Paint(object sender, PaintEventArgs e)
@@ -322,7 +324,7 @@ namespace RogStock2025.Screens
                     this.CMBSTKP_ProductFamily.Text = strProductFamily;
                     strProductFamily = string.Empty;;
                     strDesc = string.Empty;;
-                    Modules.clsData.PopulateComboBoxes(this.CMBSTKP_ProductFamily, Modules.clsData.CNST_STR_STOCK_PRODUCTFAMILY, "", "", "", "", "", false);
+                    Modules.clsData.PopulateComboBoxes(this.CMBSTKP_ProductFamily, Modules.clsTables.CNST_STR_STOCK_PRODUCTFAMILY, "", "", "", "", "", false);
                 }
             }
         }

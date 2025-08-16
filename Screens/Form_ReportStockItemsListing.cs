@@ -157,11 +157,11 @@ namespace RogStock2025.Screens
                     //check if filtering item ID
                     if (this.CHKNoFilter.Checked)
                     {
-                        SQLCmd.CommandText = Modules.clsData.CNST_STR_SELECT_STOCK_ITEMS;
+                        SQLCmd.CommandText = Modules.clsTables.CNST_STR_SELECT_STOCK_ITEMS;
                     }
                     else
                     {
-                        SQLCmd.CommandText = "SELECT * FROM " + Modules.clsData.CNST_STR_STOCK_ITEMS + " WHERE STKI_ItemID = '" + this.CMBSTKI_ItemID.Text + "';";
+                        SQLCmd.CommandText = "SELECT * FROM " + Modules.clsTables.CNST_STR_STOCK_ITEMS + " WHERE STKI_ItemID = '" + this.CMBSTKI_ItemID.Text + "';";
                     }
 
                     //set report path
@@ -174,11 +174,11 @@ namespace RogStock2025.Screens
                     //check if filtering item ID
                     if (this.CHKUOM.Checked)
                     {
-                        SQLCmd.CommandText = Modules.clsData.CNST_STR_SELECT_STOCK_ITEMS;
+                        SQLCmd.CommandText = Modules.clsTables.CNST_STR_SELECT_STOCK_ITEMS;
                     }
                     else
                     {
-                        SQLCmd.CommandText = "SELECT * FROM " + Modules.clsData.CNST_STR_STOCK_ITEMS + " WHERE STKI_UOM = '" + this.CMBSTKU_Desc.Text + "';";
+                        SQLCmd.CommandText = "SELECT * FROM " + Modules.clsTables.CNST_STR_STOCK_ITEMS + " WHERE STKI_UOM = '" + this.CMBSTKU_Desc.Text + "';";
                     }
 
                     //set report path
@@ -191,11 +191,11 @@ namespace RogStock2025.Screens
                     //check if filtering item ID
                     if (this.CHKProdFam.Checked)
                     {
-                        SQLCmd.CommandText = Modules.clsData.CNST_STR_SELECT_STOCK_ITEMS;
+                        SQLCmd.CommandText = Modules.clsTables.CNST_STR_SELECT_STOCK_ITEMS;
                     }
                     else
                     {
-                        SQLCmd.CommandText = "SELECT * FROM " + Modules.clsData.CNST_STR_STOCK_ITEMS + " WHERE STKI_ProductFamily = '" + this.CMBSTKP_ProductFamily.Text + "';";
+                        SQLCmd.CommandText = "SELECT * FROM " + Modules.clsTables.CNST_STR_STOCK_ITEMS + " WHERE STKI_ProductFamily = '" + this.CMBSTKP_ProductFamily.Text + "';";
                     }
 
                     //set report path
@@ -218,11 +218,11 @@ namespace RogStock2025.Screens
                     //check if filtering item ID
                     if (this.CHKLocLotAllItemID.Checked)
                     {
-                        SQLCmd.CommandText = "SELECT * FROM " + Modules.clsData.CNST_STR_STOCK_ITEMS;
+                        SQLCmd.CommandText = "SELECT * FROM " + Modules.clsTables.CNST_STR_STOCK_ITEMS;
                     }
                     else
                     {
-                        SQLCmd.CommandText = "SELECT * FROM " + Modules.clsData.CNST_STR_STOCK_ITEMS + " WHERE STKI_ItemID = '" + this.CMBSTKI_ItemIDLocLot.Text + "'";
+                        SQLCmd.CommandText = "SELECT * FROM " + Modules.clsTables.CNST_STR_STOCK_ITEMS + " WHERE STKI_ItemID = '" + this.CMBSTKI_ItemIDLocLot.Text + "'";
                     }
 
                     if (this.CHKAllLocLot.Checked == false)
@@ -244,23 +244,23 @@ namespace RogStock2025.Screens
                 }
 
                 DADItems = new SqlDataAdapter(SQLCmd);
-                DADItems.Fill(DSTItems, Modules.clsData.CNST_STR_STOCK_ITEMS);
+                DADItems.Fill(DSTItems, Modules.clsTables.CNST_STR_STOCK_ITEMS);
 
                 if (this.RBTNNoFilter.Checked)
                 {
                     //sub report datasource
                     this.DSTMedia = new DataSet();
-                    SQLCmd.CommandText = "SELECT * FROM " + Modules.clsData.CNST_STR_STOCK_MEDIA + ";";
+                    SQLCmd.CommandText = "SELECT * FROM " + Modules.clsTables.CNST_STR_STOCK_MEDIA + ";";
                     this.DADMedia = new SqlDataAdapter(SQLCmd);
                     this.DADMedia.Fill(DSTMedia, "DataSet1");
                     this.RPTItems.LocalReport.SubreportProcessing += new SubreportProcessingEventHandler(SubReportEventHandler);
                 }
 
-                if (DSTItems.Tables[Modules.clsData.CNST_STR_STOCK_ITEMS].Rows.Count != 0)
+                if (DSTItems.Tables[Modules.clsTables.CNST_STR_STOCK_ITEMS].Rows.Count != 0)
                 {
                     //main report datasource
                     RDSReportDataSource.Name = "DataSet1";
-                    RDSReportDataSource.Value = DSTItems.Tables[Modules.clsData.CNST_STR_STOCK_ITEMS];
+                    RDSReportDataSource.Value = DSTItems.Tables[Modules.clsTables.CNST_STR_STOCK_ITEMS];
 
                     this.RPTItems.LocalReport.DataSources.Clear();
                     this.RPTItems.LocalReport.DataSources.Add(RDSReportDataSource);
@@ -311,10 +311,10 @@ namespace RogStock2025.Screens
                 {
                     SQLConn = new SqlConnection(Modules.clsData.CNST_STR_ODBC);
                     SQLConn.Open();
-                    Modules.clsData.PopulateComboBoxes(this.CMBSTKI_ItemID, Modules.clsData.CNST_STR_STOCK_ITEMS, "", "", "", "", "", false);
-                    Modules.clsData.PopulateComboBoxes(this.CMBSTKI_ItemIDLocLot, Modules.clsData.CNST_STR_STOCK_ITEMS, "", "", "", "", "", false);
-                    Modules.clsData.PopulateComboBoxes(this.CMBSTKU_Desc, Modules.clsData.CNST_STR_STOCK_UOM, "", "", "", "", "", false);
-                    Modules.clsData.PopulateComboBoxes(this.CMBSTKP_ProductFamily, Modules.clsData.CNST_STR_STOCK_PRODUCTFAMILY, "", "", "", "", "", false);
+                    Modules.clsData.PopulateComboBoxes(this.CMBSTKI_ItemID, Modules.clsTables.CNST_STR_STOCK_ITEMS, "", "", "", "", "", false);
+                    Modules.clsData.PopulateComboBoxes(this.CMBSTKI_ItemIDLocLot, Modules.clsTables.CNST_STR_STOCK_ITEMS, "", "", "", "", "", false);
+                    Modules.clsData.PopulateComboBoxes(this.CMBSTKU_Desc, Modules.clsTables.CNST_STR_STOCK_UOM, "", "", "", "", "", false);
+                    Modules.clsData.PopulateComboBoxes(this.CMBSTKP_ProductFamily, Modules.clsTables.CNST_STR_STOCK_PRODUCTFAMILY, "", "", "", "", "", false);
                     //set event handlers
                     this.CMBSTKI_ItemID.Leave += CustomLeave;
                     this.CMBSTKI_ItemID.SelectedValueChanged += CustomLeave;
@@ -325,6 +325,8 @@ namespace RogStock2025.Screens
                     this.CMBSTKU_Desc.Leave += CustomLeave;
                     this.CMBSTKU_Desc.SelectedValueChanged += CustomLeave;
                     this.LocationChanged += Modules.clsView.FormLocationChanged;
+                    //apply system theme
+                    Modules.clsView.SetTheme(this, null);
                 }
                 catch (Exception ex)
                 {

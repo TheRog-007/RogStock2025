@@ -97,14 +97,14 @@ namespace RogStock2025.Screens
                         //start transaction
                         SQLTransaction = SQLConn.BeginTransaction();
                         //delete from database
-                        SQLCmd = new SqlCommand("DELETE FROM " + Modules.clsData.CNST_STR_STOCK_UOM + " WHERE STKU_Desc = '" + this.CMBSTKU_Desc.Text + "';", SQLConn);
+                        SQLCmd = new SqlCommand("DELETE FROM " + Modules.clsTables.CNST_STR_STOCK_UOM + " WHERE STKU_Desc = '" + this.CMBSTKU_Desc.Text + "';", SQLConn);
                         SQLCmd.Transaction = SQLTransaction;
                         SQLCmd.ExecuteNonQuery();
                         SQLTransaction.Commit();
 
                         //reset form
                         ResetForm("", false);
-                        Modules.clsData.PopulateComboBoxes(this.CMBSTKU_Desc, Modules.clsData.CNST_STR_STOCK_UOM, "STKU_Desc", this.CMBSTKU_Desc.Text, "", "", "", false);
+                        Modules.clsData.PopulateComboBoxes(this.CMBSTKU_Desc, Modules.clsTables.CNST_STR_STOCK_UOM, "STKU_Desc", this.CMBSTKU_Desc.Text, "", "", "", false);
                         MessageBox.Show("Record Deleted!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     }
                 }
@@ -154,7 +154,7 @@ namespace RogStock2025.Screens
                             }
                             else
                             {
-                                SQLCmd = new SqlCommand("INSERT INTO " + Modules.clsData.CNST_STR_STOCK_UOM + " (STKU_Desc) " +
+                                SQLCmd = new SqlCommand("INSERT INTO " + Modules.clsTables.CNST_STR_STOCK_UOM + " (STKU_Desc) " +
                                              "VALUES ('" + this.CMBSTKU_Desc.Text + "');", SQLConn);
                                 SQLCmd.Transaction = SQLTransaction;
                                 SQLCmd.ExecuteNonQuery();
@@ -175,7 +175,7 @@ namespace RogStock2025.Screens
 
                                 if (MessageBox.Show("Change UOM:\n\nFrom: " + this.CMBSTKU_Desc.Text + "\nTo\n" + strUOM + "\n\nFor ALL Stock Items?", "Change UOM For Stock Items", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Yes)
                                 {
-                                    SQLCmd = new SqlCommand("UPDATE " + Modules.clsData.CNST_STR_STOCK_ITEMS + " SET STKI_UOM = '" + this.CMBSTKU_Desc.Text + "' " +
+                                    SQLCmd = new SqlCommand("UPDATE " + Modules.clsTables.CNST_STR_STOCK_ITEMS + " SET STKI_UOM = '" + this.CMBSTKU_Desc.Text + "' " +
                                                      " WHERE STKI_UOM = '" + strUOM + "';", SQLConn);
                                     SQLCmd.Transaction = SQLTransaction;
                                     SQLCmd.ExecuteNonQuery();
@@ -198,7 +198,7 @@ namespace RogStock2025.Screens
 
                     //reset form
                     ResetForm("", false);
-                    Modules.clsData.PopulateComboBoxes(this.CMBSTKU_Desc, Modules.clsData.CNST_STR_STOCK_UOM, "", "", "", "","", false);
+                    Modules.clsData.PopulateComboBoxes(this.CMBSTKU_Desc, Modules.clsTables.CNST_STR_STOCK_UOM, "", "", "", "","", false);
                     MessageBox.Show("Record Saved!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
         }
@@ -221,8 +221,9 @@ namespace RogStock2025.Screens
             penTemp.Color = Color.Black;
 
             ResetForm(CNST_STR_FIRSTCONTROL, false);
-            Modules.clsData.PopulateComboBoxes(this.CMBSTKU_Desc, Modules.clsData.CNST_STR_STOCK_UOM, "", "", "", "", "", false);
-
+            Modules.clsData.PopulateComboBoxes(this.CMBSTKU_Desc, Modules.clsTables.CNST_STR_STOCK_UOM, "", "", "", "", "", false);
+            //apply system theme
+            Modules.clsView.SetTheme(this, null);
         }
 
         private void frmUOMMaintenance_Paint(object sender, PaintEventArgs e)
@@ -290,7 +291,7 @@ namespace RogStock2025.Screens
                     blnNew = false;
                     this.CMBSTKU_Desc.Text = strUOM;
                     strUOM = string.Empty;;
-                    Modules.clsData.PopulateComboBoxes(this.CMBSTKU_Desc, Modules.clsData.CNST_STR_STOCK_ITEMS, "", "", "", "", "", false);
+                    Modules.clsData.PopulateComboBoxes(this.CMBSTKU_Desc, Modules.clsTables.CNST_STR_STOCK_ITEMS, "", "", "", "", "", false);
                 }
             }
         }

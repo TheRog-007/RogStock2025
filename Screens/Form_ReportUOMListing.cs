@@ -75,8 +75,10 @@ namespace RogStock2025.Screens
             {
                 penTemp = new Pen(Color.Black, 1);
                 penTemp.Color = Color.Black;
-                Modules.clsData.PopulateComboBoxes(this.CMBSTKU_Desc, Modules.clsData.CNST_STR_STOCK_UOM, "", "", "", "", "", false);
+                Modules.clsData.PopulateComboBoxes(this.CMBSTKU_Desc, Modules.clsTables.CNST_STR_STOCK_UOM, "", "", "", "", "", false);
                 this.LocationChanged += Modules.clsView.FormLocationChanged;
+                //apply system theme
+                Modules.clsView.SetTheme(this, null);
             }
             else
             {
@@ -170,22 +172,22 @@ namespace RogStock2025.Screens
 
                     if (this.CHKAll.Checked)
                     {
-                        SQLCmd = new SqlCommand(Modules.clsData.CNST_STR_SELECT_STOCK_UOM, SQLConn);
+                        SQLCmd = new SqlCommand(Modules.clsTables.CNST_STR_SELECT_STOCK_UOM, SQLConn);
                     }
                     else
                     {
-                        SQLCmd = new SqlCommand(" SELECT * FROM " + Modules.clsData.CNST_STR_STOCK_UOM + " WHERE STKU_Desc = '" + this.CMBSTKU_Desc.Text + "';", SQLConn);
+                        SQLCmd = new SqlCommand(" SELECT * FROM " + Modules.clsTables.CNST_STR_STOCK_UOM + " WHERE STKU_Desc = '" + this.CMBSTKU_Desc.Text + "';", SQLConn);
                     }
 
                     DADUOM = new SqlDataAdapter(SQLCmd);
-                    DADUOM.Fill(DSTUOM, Modules.clsData.CNST_STR_STOCK_UOM);
+                    DADUOM.Fill(DSTUOM, Modules.clsTables.CNST_STR_STOCK_UOM);
                     this.RPTUOM.LocalReport.ReportPath = Modules.clsData.CNST_STR_REPORT_UOM;
 
-                    if (DSTUOM.Tables[Modules.clsData.CNST_STR_STOCK_UOM].Rows.Count != 0)
+                    if (DSTUOM.Tables[Modules.clsTables.CNST_STR_STOCK_UOM].Rows.Count != 0)
                     {
                         // Must match the DataSource in the RDLC
                         RDSReportDataSource.Name = "DataSet1";
-                        RDSReportDataSource.Value = DSTUOM.Tables[Modules.clsData.CNST_STR_STOCK_UOM];
+                        RDSReportDataSource.Value = DSTUOM.Tables[Modules.clsTables.CNST_STR_STOCK_UOM];
 
                         this.RPTUOM.LocalReport.DataSources.Clear();
                         this.RPTUOM.LocalReport.DataSources.Add(RDSReportDataSource);
