@@ -461,7 +461,7 @@ namespace RogStock2025.Screens
 
             try
             {
-                //SQLConn and DSTLoc stay open for duration of appplication run 
+                //SQLConn and DSTLoc stay open for duration of application run 
                 SQLConn.Open();
                 //get location data
                 this.DSTLoc = new DataSet();

@@ -362,7 +362,6 @@ namespace RogStock2025.Screens
                     ResetForm("", false);
                     Modules.clsData.PopulateComboBoxes(this.CMBSTKI_ItemID, Modules.clsTables.CNST_STR_STOCK_ITEMS, "", "", "", "", "", false);
                     MessageBox.Show("Record Saved!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
-
                 }
                 catch (Exception ex)
                 {
@@ -407,8 +406,9 @@ namespace RogStock2025.Screens
                 this.DGVLocations.Columns[3].ReadOnly = true;
                 //set readonly columns colour
                 this.DGVLocations.Columns[0].DefaultCellStyle.BackColor = Modules.clsView.CNST_INT_READONLYCOLUMNSCOLOUR;
-                //set this columns header to white a NOT readonly
-                this.DGVLocations.Columns[1].HeaderCell.Style.BackColor = Color.White;
+                //set this columns header to NOT readonly colour
+                this.DGVLocations.Columns[1].HeaderCell.Style.BackColor = Modules.clsView.CNST_INT_NORMALCOLUMNSCOLOUR;
+
                 this.DGVLocations.Columns[2].DefaultCellStyle.BackColor = Modules.clsView.CNST_INT_READONLYCOLUMNSCOLOUR;
                 this.DGVLocations.Columns[3].DefaultCellStyle.BackColor = Modules.clsView.CNST_INT_READONLYCOLUMNSCOLOUR;
                 GetStockDescription();
@@ -435,8 +435,10 @@ namespace RogStock2025.Screens
             this.DSTLot = new DataSet();
             this.DADLoc.Fill(this.DSTLot, Modules.clsTables.CNST_STR_STOCK_LOT);
 
+            this.DGVLots.DataSource = "";
+
             //set datagrid data
-            if (this.DSTLot.Tables is null)
+            if (this.DSTLot.Tables[Modules.clsTables.CNST_STR_STOCK_LOT].Rows.Count == 0)
             {
                 MessageBox.Show("No Lot Records Found For The Location", "No Lot Records", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
@@ -451,8 +453,8 @@ namespace RogStock2025.Screens
                 this.DGVLots.Columns[1].ReadOnly = true;
                 //set readonly column colour
                 this.DGVLots.Columns[1].DefaultCellStyle.BackColor = Modules.clsView.CNST_INT_READONLYCOLUMNSCOLOUR;
-                //set this columns header to white a NOT readonly
-                this.DGVLots.Columns[2].HeaderCell.Style.BackColor = Color.White;
+                //set this columns header to NOT readonly colour
+                this.DGVLots.Columns[2].HeaderCell.Style.BackColor = Modules.clsView.CNST_INT_NORMALCOLUMNSCOLOUR;
             }
         }
 
@@ -619,6 +621,11 @@ namespace RogStock2025.Screens
                         }
                     }
                 }
+                else
+                {
+                    LoadLotsIntoDataGrid();
+                    intDVGLocIndex = this.DGVLocations.CurrentRow.Index;
+                }
             }
             else
             {
@@ -678,5 +685,36 @@ namespace RogStock2025.Screens
             }
         }
 
+        private void DGVLocations_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
+        {
+            /*
+               Created 20/08/2025 By Roger Williams
+
+               makes sure editable columns are a differemt colour
+
+
+            */
+
+            if (e.ColumnIndex == 1)
+            {
+                e.CellStyle.BackColor = Color.DarkBlue;
+            }
+        }
+
+        private void DGVLots_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
+        {
+            /*
+               Created 20/08/2025 By Roger Williams
+
+               makes sure editable columns are a differemt colour
+
+
+            */
+
+            if (e.ColumnIndex == 2)
+            {
+                e.CellStyle.BackColor = Color.DarkBlue;
+            }
+        }
     }
 }

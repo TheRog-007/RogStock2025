@@ -27,6 +27,7 @@ namespace RogStock2025.Modules
 
         //used for readonly datagrid columns
         public static Color CNST_INT_READONLYCOLUMNSCOLOUR = Color.LightGray; // .DarkGray;
+        public static Color CNST_INT_NORMALCOLUMNSCOLOUR = Color.SteelBlue;
         public static string CNST_STR_OPENFORMSCONTROL = "MNUOpenWindows"; // "CMBOpenScreens";
 
         //array - user menu items
@@ -170,7 +171,6 @@ namespace RogStock2025.Modules
 
         public class clsMenuColours : ProfessionalColorTable
         {
-
             //  Color menu
             /// <summary>
             /// Gets the starting color of the gradient used when 
@@ -189,25 +189,25 @@ namespace RogStock2025.Modules
             /// Gets the border color to use with a 
             /// System.Windows.Forms.ToolStripMenuItem.
             /// </summary>
-            public override Color MenuItemBorder => Color.DarkGreen;
+            public override Color MenuItemBorder => Color.SkyBlue;
 
             /// <summary>
             /// Gets the starting color of the gradient used when the 
             /// System.Windows.Forms.ToolStripMenuItem is selected.
             /// </summary>
-            public override Color MenuItemSelectedGradientBegin => Color.DarkGreen; // Silver;
+            public override Color MenuItemSelectedGradientBegin => Color.SkyBlue; // Silver;
 
             /// <summary>
             /// Gets the end color of the gradient used when the 
             /// System.Windows.Forms.ToolStripMenuItem is selected.
             /// </summary>
-            public override Color MenuItemSelectedGradientEnd => Color.DarkGreen;
+            public override Color MenuItemSelectedGradientEnd => Color.SkyBlue;
 
             /// <summary>
             /// Gets the solid background color of the 
             /// System.Windows.Forms.ToolStripDropDown.
             /// </summary>
-            public override Color ToolStripDropDownBackground => Color.Olive;
+            public override Color ToolStripDropDownBackground => Color.DarkCyan;
 
             /// <summary>
             /// Gets the starting color of the gradient used in the image 
@@ -648,7 +648,7 @@ namespace RogStock2025.Modules
 
                             foreach (var elTemp in dictPropertyColours)
                             {
-                                ApplyToControl(ctlTemp.GetType().Name, ctlTemp.Name, elTemp.Key, elTemp.Value, null, ctlMain);
+                               ApplyToControl(ctlTemp.GetType().Name, ctlTemp.Name, elTemp.Key, elTemp.Value, null, ctlMain);
                             }
                         }
                         break;
@@ -744,7 +744,10 @@ namespace RogStock2025.Modules
 
             Control[] aryTemp;
             ToolStripMenuItem MNUWindows = null;
+            MenuStrip MNUTemp = null;
+            Panel PANTemp = null;
             object objTemp = null;
+            int intNum = 0;
            
             aryTemp = frmMainForm.Controls.Find(CNST_STR_OPENFORMSCONTROL, true);
     
@@ -756,7 +759,16 @@ namespace RogStock2025.Modules
                     objTemp = ((MenuStrip)ctlTemp).Items[0]; 
                     MNUWindows = (ToolStripMenuItem)objTemp;
                     MNUWindows.DropDownItems.Remove(MNUWindows.DropDownItems[strText]);
+                    intNum = MNUWindows.DropDownItems.Count;
                 }
+            }
+
+            if (intNum == 0) 
+            {
+                //hide arrange menu
+                PANTemp = (Panel)frmMainForm.Controls["PANMenu"];
+                MNUTemp = (MenuStrip)PANTemp.Controls["MNUMainMenu"];
+                MNUTemp.Items["MNUArrangeWindows"].Visible = false;
             }
         }
         public static void AddToOpenForms(string strText)
@@ -792,7 +804,7 @@ namespace RogStock2025.Modules
                 if (ctlTemp != null)
                 {
                     //get MNUWindows
-                    objTemp = ((MenuStrip)ctlTemp).Items[0]; //.DropDownItems[0];
+                    objTemp = ((MenuStrip)ctlTemp).Items[0]; 
                     MNUWindows = (ToolStripMenuItem)objTemp;
 
                     //make sure not adding duplicate
@@ -891,16 +903,18 @@ namespace RogStock2025.Modules
 
             */
 
-            int intNum = 0;
+            int intNum = 1;
             bool blnOk = false;
 
-            for (intNum = 1; intNum != CNST_INT_USERMENUITEMSARRAYSIZE; intNum++)
+            while (aryUserMenuItems[intNum, 0, 0, 0] != null)
             {
                 if (aryUserMenuItems[0, intNum, 0, 0] == "Report" && aryUserMenuItems[intNum, 0, 0, 0] == strArea)
                 {
                     blnOk = true;
                     break;
                 }
+
+                intNum++;
             }
 
             return blnOk;
@@ -922,16 +936,18 @@ namespace RogStock2025.Modules
 
             */
 
-            int intNum = 0;
+            int intNum = 1;
             bool blnOk = false;
 
-            for (intNum = 1; intNum != CNST_INT_USERMENUITEMSARRAYSIZE; intNum++)
+            while (aryUserMenuItems[intNum, 0, 0, 0] != null)
             {
                 if (aryUserMenuItems[0, intNum, 0, 0] == "Operation" && aryUserMenuItems[intNum, 0, 0, 0] == strArea)
                 {
                     blnOk = true;
                     break;
                 }
+
+                intNum++;
             }
 
             return blnOk;
@@ -950,6 +966,9 @@ namespace RogStock2025.Modules
             Form frmTemp = null;
             Button BTNTemp = null;
             string strTemp = String.Empty;
+
+            Panel PANTemp = null;
+            MenuStrip MNUTemp = null;
 
             //first make sure form not already open
             foreach (Form frmFind in Application.OpenForms)
@@ -999,12 +1018,17 @@ namespace RogStock2025.Modules
                 frmTemp.MdiParent = frmMainForm;
                 //add to open form menu
                 AddToOpenForms(frmTemp.Text);
+                //hide menu
                 BTNTemp = (Button)frmMainForm.Controls["BTNShowHide"];
                 BTNTemp.PerformClick();
+                //show arrange menu
+                PANTemp = (Panel)frmMainForm.Controls["PANMenu"];
+                MNUTemp = (MenuStrip)PANTemp.Controls["MNUMainMenu"];
+                MNUTemp.Items["MNUArrangeWindows"].Visible = true;
                 //position form
                 frmTemp.StartPosition = FormStartPosition.Manual;
                 frmTemp.Left = 50;
-                frmTemp.Top = 5;
+                frmTemp.Top = 50;
                 frmTemp.Visible = true;
                 SetTheme(frmTemp, aryThemeColours);
             }
@@ -1699,14 +1723,17 @@ namespace RogStock2025.Modules
                             {
                                 try
                                 {
-                                    if (ctlTab.Tag.ToString() == "1")
+                                    if (ctlTab.Tag != null)
                                     {
-                                        strTemp = ctlTab.Name.Substring(3, ctlTab.Name.Length - 3);
-
-                                        if (ctlTab.Text.Length == 0)
+                                        if (ctlTab.Tag.ToString() == "1")
                                         {
-                                            strTemp = ((TabControl)ctlTemp).SelectedTab.Controls["LBL" + strTemp].Text;
-                                            lstErrors.Add(strTemp);
+                                            strTemp = ctlTab.Name.Substring(3, ctlTab.Name.Length - 3);
+
+                                            if (ctlTab.Text.Length == 0)
+                                            {
+                                                strTemp = ((TabControl)ctlTemp).SelectedTab.Controls["LBL" + strTemp].Text;
+                                                lstErrors.Add(strTemp);
+                                            }
                                         }
                                     }
                                 }
@@ -1729,14 +1756,17 @@ namespace RogStock2025.Modules
                         {
                             try
                             {
-                                if (ctlTab.Tag.ToString() == "1")
+                                if (ctlTab.Tag != null)
                                 {
-                                    strTemp = ctlTab.Name.Substring(3, ctlTab.Name.Length - 3);
-
-                                    if (ctlTab.Text.Length == 0)
+                                    if (ctlTab.Tag.ToString() == "1")
                                     {
-                                        strTemp = ((Panel)ctlTemp).Controls["LBL" + strTemp].Text;
-                                        lstErrors.Add(strTemp);
+                                        strTemp = ctlTab.Name.Substring(3, ctlTab.Name.Length - 3);
+
+                                        if (ctlTab.Text.Length == 0)
+                                        {
+                                            strTemp = ((Panel)ctlTemp).Controls["LBL" + strTemp].Text;
+                                            lstErrors.Add(strTemp);
+                                        }
                                     }
                                 }
                             }
@@ -1747,14 +1777,17 @@ namespace RogStock2025.Modules
                         }
                     }
 
-                    if (ctlTemp.Tag.ToString() == "1")
+                    if (ctlTemp.Tag != null)
                     {
-                        strTemp = ctlTemp.Name.Substring(3, ctlTemp.Name.Length - 3);
-
-                        if (ctlTemp.Text.Length == 0)
+                        if (ctlTemp.Tag.ToString() == "1")
                         {
-                            strTemp = frmTemp.Controls["LBL" + strTemp].Text;
-                            lstErrors.Add(strTemp);
+                            strTemp = ctlTemp.Name.Substring(3, ctlTemp.Name.Length - 3);
+
+                            if (ctlTemp.Text.Length == 0)
+                            {
+                                strTemp = frmTemp.Controls["LBL" + strTemp].Text;
+                                lstErrors.Add(strTemp);
+                            }
                         }
                     }
                 }

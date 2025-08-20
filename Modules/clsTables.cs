@@ -34,8 +34,8 @@ namespace RogStock2025.Modules
 
         //select queries
         public static readonly string CNST_STR_SELECT_STOCK_ITEMS = "SELECT * FROM " + CNST_STR_STOCK_ITEMS + " ORDER BY STKI_ItemID;";
-        public static readonly string CNST_STR_SELECT_STOCK_DESCRIPTION = "SELECT * FROM " + CNST_STR_STOCK_DESCRIPTION + ";";
-        public static readonly string CNST_STR_SELECT_STOCK_MEDIA = "SELECT * FROM " + CNST_STR_STOCK_MEDIA + ";";
+        public static readonly string CNST_STR_SELECT_STOCK_DESCRIPTION = "SELECT * FROM " + CNST_STR_STOCK_DESCRIPTION + " ORDER BY STKD_ItemID;";
+        public static readonly string CNST_STR_SELECT_STOCK_MEDIA = "SELECT * FROM " + CNST_STR_STOCK_MEDIA + " ORDER BY STKM_ItemID;";
         public static readonly string CNST_STR_SELECT_STOCK_LOC = "SELECT * FROM " + CNST_STR_STOCK_LOC + " ORDER BY LOC_ItemID;";
         public static readonly string CNST_STR_SELECT_STOCK_LOT = "SELECT * FROM " + CNST_STR_STOCK_LOT + " ORDER BY LOT_ItemID;";
         public static readonly string CNST_STR_SELECT_STOCK_UOM = "SELECT * FROM " + CNST_STR_STOCK_UOM + " ORDER BY STKU_Desc";

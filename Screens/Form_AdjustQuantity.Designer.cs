@@ -117,10 +117,10 @@
             TXTHidden.BackColor = SystemColors.Control;
             TXTHidden.BorderStyle = BorderStyle.None;
             TXTHidden.ForeColor = SystemColors.Control;
-            TXTHidden.Location = new Point(441, 285);
+            TXTHidden.Location = new Point(0, 0);
             TXTHidden.Margin = new Padding(4, 3, 4, 3);
             TXTHidden.Name = "TXTHidden";
-            TXTHidden.Size = new Size(12, 16);
+            TXTHidden.Size = new Size(0, 16);
             TXTHidden.TabIndex = 52;
             TXTHidden.TabStop = false;
             // 
@@ -136,6 +136,7 @@
             DGVLocations.Name = "DGVLocations";
             DGVLocations.Size = new Size(842, 173);
             DGVLocations.TabIndex = 1;
+            DGVLocations.CellFormatting += DGVLocations_CellFormatting;
             DGVLocations.Click += DGVLocations_Click;
             // 
             // DGVLots
@@ -150,6 +151,7 @@
             DGVLots.Name = "DGVLots";
             DGVLots.Size = new Size(842, 173);
             DGVLots.TabIndex = 2;
+            DGVLots.CellFormatting += DGVLots_CellFormatting;
             // 
             // label1
             // 
@@ -200,7 +202,7 @@
             Controls.Add(LBLSTKI_ItemID);
             Controls.Add(BTNClose);
             Controls.Add(BTNSave);
-            FormBorderStyle = FormBorderStyle.Fixed3D;
+            FormBorderStyle = FormBorderStyle.FixedSingle;
             Margin = new Padding(4, 3, 4, 3);
             MaximizeBox = false;
             Name = "frmAdjustQuantity";

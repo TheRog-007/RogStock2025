@@ -30,6 +30,8 @@ namespace RogStock2025.Screens
         SqlDataAdapter DADLotTRN;
         DataSet DSTLotTRN;
         Pen penTemp;
+        //Microsoft.Reporting.WinForms.ReportViewer
+     //   ReportViewer RPTItems;
 
         public frmReportLotTRN()
         {
@@ -305,7 +307,7 @@ namespace RogStock2025.Screens
                 DSTLotTRN = new DataSet();
 
                 //set report path
-                this.RPTItems.LocalReport.ReportPath = Modules.clsData.CNST_STR_REPORT_LOTTRN;
+                RPTItems.LocalReport.ReportPath = Modules.clsData.CNST_STR_REPORT_LOTTRN;
 
                 //check for filter options
 
@@ -412,10 +414,10 @@ namespace RogStock2025.Screens
                     RDSReportDataSource.Name = "DataSet1";
                     RDSReportDataSource.Value = DSTLotTRN.Tables[Modules.clsTables.CNST_STR_LOTTRN];
 
-                    this.RPTItems.LocalReport.DataSources.Clear();
-                    this.RPTItems.LocalReport.DataSources.Add(RDSReportDataSource);
-                    this.RPTItems.RefreshReport();
-                    this.RPTItems.Enabled = true;
+                    RPTItems.LocalReport.DataSources.Clear();
+                    RPTItems.LocalReport.DataSources.Add(RDSReportDataSource);
+                    RPTItems.RefreshReport();
+                    RPTItems.Enabled = true;
                 }
                 else
                 {

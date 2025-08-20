@@ -284,7 +284,7 @@
             Controls.Add(LBLLOT_ItemID);
             Controls.Add(BTNClose);
             Controls.Add(BTNSave);
-            FormBorderStyle = FormBorderStyle.Fixed3D;
+            FormBorderStyle = FormBorderStyle.FixedSingle;
             Margin = new Padding(4, 3, 4, 3);
             MaximizeBox = false;
             Name = "frmLotMaintenance";

@@ -12,7 +12,7 @@ using System.Windows.Forms;
 
 namespace RogStock2025.Screens
 {
-    public partial class frmProductFamilyMaintenance: Form
+    public partial class frmProductFamilyMaintenance : Form
     {
         /*
            
@@ -59,7 +59,7 @@ namespace RogStock2025.Screens
             Modules.clsView.ResetForm(this, strKeep);
             Modules.clsView.EnableDisableForm(this, CNST_STR_FIRSTCONTROL, blnEnable);
             blnNew = false;
-            strDesc = string.Empty;;
+            strDesc = string.Empty;
         }
 
         //data
@@ -179,11 +179,11 @@ namespace RogStock2025.Screens
                     MessageBox.Show("Error Saving Data\n\n" + ex.Message, "Save Failed!", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
 
-                    //reset form
-                    ResetForm("", false);
-                    Modules.clsData.PopulateComboBoxes(this.CMBSTKP_ProductFamily, Modules.clsTables.CNST_STR_STOCK_PRODUCTFAMILY, "", "", "", "", "", false);
-                    MessageBox.Show("Record Saved!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
+                //reset form
+                ResetForm("", false);
+                Modules.clsData.PopulateComboBoxes(this.CMBSTKP_ProductFamily, Modules.clsTables.CNST_STR_STOCK_PRODUCTFAMILY, "", "", "", "", "", false);
+                MessageBox.Show("Record Saved!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
         }
 
         private void GetProducFamilyDescription()
@@ -214,7 +214,7 @@ namespace RogStock2025.Screens
                     }
                     else
                     {
-                        this.TXTSTKP_Desc.Text = string.Empty;;
+                        this.TXTSTKP_Desc.Text = string.Empty; ;
                     }
 
                     SQLRead.Close();
@@ -229,7 +229,7 @@ namespace RogStock2025.Screens
 
         //form events
 
-                public frmProductFamilyMaintenance()
+        public frmProductFamilyMaintenance()
         {
             InitializeComponent();
         }
@@ -289,6 +289,12 @@ namespace RogStock2025.Screens
 
 
              */
+            
+            if (this.CMBSTKP_ProductFamily.Text == string.Empty)
+            {
+                return;
+            }
+
             SaveRecord();
         }
 
@@ -301,7 +307,7 @@ namespace RogStock2025.Screens
 
 
              */
-            this.CMBSTKP_ProductFamily.Text = string.Empty;;
+            this.CMBSTKP_ProductFamily.Text = string.Empty; ;
             ResetForm(CNST_STR_FIRSTCONTROL, true);
             blnNew = true;
         }
@@ -311,20 +317,31 @@ namespace RogStock2025.Screens
             /*
                Created 05/03/2025 By Roger Williams
 
-               
-
 
              */
-            //undo changes
-            if (blnNew)
+
+            if (this.CMBSTKP_ProductFamily.Text == string.Empty)
             {
-                if (MessageBox.Show("Changes Made Undo?", "Lose Changes", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation, MessageBoxDefaultButton.Button2) == DialogResult.Yes)
+                return;
+            }
+
+            if (MessageBox.Show("Changes Made Undo?", "Lose Changes", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation, MessageBoxDefaultButton.Button2) == DialogResult.Yes)
+            {
+                //undo changes
+                if (blnNew)
                 {
                     blnNew = false;
                     this.CMBSTKP_ProductFamily.Text = strProductFamily;
-                    strProductFamily = string.Empty;;
-                    strDesc = string.Empty;;
+                    strProductFamily = string.Empty;
+                    strDesc = string.Empty;
                     Modules.clsData.PopulateComboBoxes(this.CMBSTKP_ProductFamily, Modules.clsTables.CNST_STR_STOCK_PRODUCTFAMILY, "", "", "", "", "", false);
+                }
+                else
+                {
+                    this.CMBSTKP_ProductFamily.Text = strProductFamily;
+                    this.TXTSTKP_Desc.Text = strDesc;
+                    strProductFamily = string.Empty;
+                    strDesc = string.Empty;
                 }
             }
         }
@@ -338,6 +355,12 @@ namespace RogStock2025.Screens
 
 
              */
+
+            if (this.CMBSTKP_ProductFamily.Text == string.Empty)
+            {
+                return;
+            }
+
             if (blnNew)
             {
                 //if new record just undo
@@ -367,7 +390,7 @@ namespace RogStock2025.Screens
             GetProducFamilyDescription();
             strDesc = this.TXTSTKP_Desc.Text;
             Modules.clsView.EnableDisableForm(this, CNST_STR_FIRSTCONTROL, true);
-         }
+        }
 
         private void CMBSTKP_ProductFamily_Leave(object sender, EventArgs e)
         {
@@ -385,8 +408,8 @@ namespace RogStock2025.Screens
                 {
                     if (this.CMBSTKP_ProductFamily.Items.Contains(this.CMBSTKP_ProductFamily.Text))
                     {
-                        this.CMBSTKP_ProductFamily.Text = string.Empty;;
-                        this.TXTSTKP_Desc.Text = string.Empty;;
+                        this.CMBSTKP_ProductFamily.Text = string.Empty; ;
+                        this.TXTSTKP_Desc.Text = string.Empty; ;
                         this.CMBSTKP_ProductFamily.Focus();
                         MessageBox.Show("Product Family Already In List", "Invalid Data", MessageBoxButtons.OK, MessageBoxIcon.Stop);
                     }
@@ -401,5 +424,6 @@ namespace RogStock2025.Screens
 
             blnOk = false;
         }
+
     }
 }

@@ -852,7 +852,7 @@ namespace RogStock2025.Modules
                     if (DSTStock.Tables[Modules.clsTables.CNST_STR_STOCK_ITEMS].Rows.Count == 0)
                     {
                         {
-                            MessageBox.Show("Cannot Edit locations As No Stock Items Created!", "Missing Data", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                            MessageBox.Show("No Stock Items Found!", "Missing Data", MessageBoxButtons.OK, MessageBoxIcon.Error);
                             return false;
                         }
                     }

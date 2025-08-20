@@ -28,7 +28,7 @@ namespace RogStock2025.Screens
     public partial class frmFind : Form
     {
 
-        private string strSearchName = "";
+        private string strSearchName  = String.Empty;
 
         //for datagrid
         BindingSource BDSQuery = null;
@@ -67,9 +67,9 @@ namespace RogStock2025.Screens
 
             if (((CheckBox)sender).Checked)
             {
-                if (this.Controls["PANFields"].Controls["PANField" + strTemp].Controls["LBLField" + strTemp].Tag != null)
+                if (this.Controls["PANField" + strTemp].Controls["LBLField" + strTemp].Tag != null)
                 {
-                    this.Controls["PANFields"].Controls["PANField" + strTemp].Enabled = ((CheckBox)sender).Checked;
+                    this.Controls["PANField" + strTemp].Enabled = ((CheckBox)sender).Checked;
                 }
                 else
                 {
@@ -79,7 +79,7 @@ namespace RogStock2025.Screens
             else
             {
                 ((CheckBox)sender).Checked = false;
-                this.Controls["PANFields"].Controls["PANField" + strTemp].Enabled = false;
+                this.Controls["PANField" + strTemp].Enabled = false;
             }
         }
 
@@ -133,14 +133,14 @@ namespace RogStock2025.Screens
                     while (SQLRead.Read())
                     {
                         //label for telling user what column is available
-                        ((Label)this.Controls["PANFields"].Controls["PANField" + intControlNumber.ToString()].Controls["LBLField" + intControlNumber.ToString()]).Text
+                        ((Label)this.Controls["PANField" + intControlNumber.ToString()].Controls["LBLField" + intControlNumber.ToString()]).Text
                                 = SQLRead["FFI_LabelText"].ToString();
 
-                        ((Label)this.Controls["PANFields"].Controls["PANField" + intControlNumber.ToString()].Controls["LBLField" + intControlNumber.ToString()]).Left = 10;
-                        ((Label)this.Controls["PANFields"].Controls["PANField" + intControlNumber.ToString()].Controls["LBLField" + intControlNumber.ToString()]).Top = 10;
+                        ((Label)this.Controls["PANField" + intControlNumber.ToString()].Controls["LBLField" + intControlNumber.ToString()]).Left = 10;
+                        ((Label)this.Controls["PANField" + intControlNumber.ToString()].Controls["LBLField" + intControlNumber.ToString()]).Top = 10;
 
                         //set tag to field name
-                        ((Label)this.Controls["PANFields"].Controls["PANField" + intControlNumber.ToString()].Controls["LBLField" + intControlNumber.ToString()]).Tag
+                        ((Label)this.Controls["PANField" + intControlNumber.ToString()].Controls["LBLField" + intControlNumber.ToString()]).Tag
                             = SQLRead["FFI_TableName"].ToString() + "." + SQLRead["FFI_FieldName"].ToString();
 
                         //use datatype to create appropirate value control
@@ -150,51 +150,51 @@ namespace RogStock2025.Screens
                             case "string":
                                 {
                                     //set max text size to fields length
-                                    ((TextBox)this.Controls["PANFields"].Controls["PANField" + intControlNumber.ToString()].Controls["TXTField" + intControlNumber.ToString()])
+                                    ((TextBox)this.Controls["PANField" + intControlNumber.ToString()].Controls["TXTField" + intControlNumber.ToString()])
                                              .MaxLength = (int)SQLRead["FFI_FieldLength"];
                                     //set tag to data type (needed for creating SQl query to get data)
-                                    ((TextBox)this.Controls["PANFields"].Controls["PANField" + intControlNumber.ToString()].Controls["TXTField" + intControlNumber.ToString()])
+                                    ((TextBox)this.Controls["PANField" + intControlNumber.ToString()].Controls["TXTField" + intControlNumber.ToString()])
                                              .Tag = SQLRead["FFI_FieldDataType"].ToString();
                                     //set width if >= 50 /2 if <50 show as 25 / 10
 
-                                    if (((TextBox)this.Controls["PANFields"].Controls["PANField" + intControlNumber.ToString()].Controls["TXTField" + intControlNumber.ToString()])
+                                    if (((TextBox)this.Controls["PANField" + intControlNumber.ToString()].Controls["TXTField" + intControlNumber.ToString()])
                                           .MaxLength >= 50)
                                     {
-                                        if (((TextBox)this.Controls["PANFields"].Controls["PANField" + intControlNumber.ToString()].Controls["TXTField" + intControlNumber.ToString()])
+                                        if (((TextBox)this.Controls["PANField" + intControlNumber.ToString()].Controls["TXTField" + intControlNumber.ToString()])
                                               .MaxLength == 50)
                                         {
-                                            ((TextBox)this.Controls["PANFields"].Controls["PANField" + intControlNumber.ToString()].Controls["TXTField" + intControlNumber.ToString()])
+                                            ((TextBox)this.Controls["PANField" + intControlNumber.ToString()].Controls["TXTField" + intControlNumber.ToString()])
                                                 .Width =
-                                                (((TextBox)this.Controls["PANFields"].Controls["PANField" + intControlNumber.ToString()].Controls["TXTField" + intControlNumber.ToString()]).MaxLength / 2) * 10;
+                                                (((TextBox)this.Controls["PANField" + intControlNumber.ToString()].Controls["TXTField" + intControlNumber.ToString()]).MaxLength / 2) * 10;
                                         }
                                         else
                                         {
                                             //limit to 25 characters
-                                            ((TextBox)this.Controls["PANFields"].Controls["PANField" + intControlNumber.ToString()].Controls["TXTField" + intControlNumber.ToString()])
+                                            ((TextBox)this.Controls["PANField" + intControlNumber.ToString()].Controls["TXTField" + intControlNumber.ToString()])
                                                 .Width = 250;
                                         }
                                     }
                                     else
                                     {
-                                        ((TextBox)this.Controls["PANFields"].Controls["PANField" + intControlNumber.ToString()].Controls["TXTField" + intControlNumber.ToString()])
+                                        ((TextBox)this.Controls["PANField" + intControlNumber.ToString()].Controls["TXTField" + intControlNumber.ToString()])
                                             .Width =
-                                            ((TextBox)this.Controls["PANFields"].Controls["PANField" + intControlNumber.ToString()].Controls["TXTField" + intControlNumber.ToString()]).MaxLength * 10;
+                                            ((TextBox)this.Controls["PANField" + intControlNumber.ToString()].Controls["TXTField" + intControlNumber.ToString()]).MaxLength * 10;
 
                                     }
 
                                     //set position
-                                    ((TextBox)this.Controls["PANFields"].Controls["PANField" + intControlNumber.ToString()].Controls["TXTField" + intControlNumber.ToString()]).Top = 8;
+                                    ((TextBox)this.Controls["PANField" + intControlNumber.ToString()].Controls["TXTField" + intControlNumber.ToString()]).Top = 8;
                                     //position comparison combobox and value control
-                                    this.Controls["PANFields"].Controls["PANField" + intControlNumber.ToString()].Controls["CMBField" + intControlNumber.ToString() + "Comparison"].Left
-                                        = ((Label)this.Controls["PANFields"].Controls["PANField" + intControlNumber.ToString()].Controls["LBLField" + intControlNumber.ToString()]).Left
-                                        + ((Label)this.Controls["PANFields"].Controls["PANField" + intControlNumber.ToString()].Controls["LBLField" + intControlNumber.ToString()]).Width + 20;
+                                    this.Controls["PANField" + intControlNumber.ToString()].Controls["CMBField" + intControlNumber.ToString() + "Comparison"].Left
+                                        = ((Label)this.Controls["PANField" + intControlNumber.ToString()].Controls["LBLField" + intControlNumber.ToString()]).Left
+                                        + ((Label)this.Controls["PANField" + intControlNumber.ToString()].Controls["LBLField" + intControlNumber.ToString()]).Width + 20;
 
 
-                                    ((TextBox)this.Controls["PANFields"].Controls["PANField" + intControlNumber.ToString()].Controls["TXTField" + intControlNumber.ToString()]).Left =
-                                        this.Controls["PANFields"].Controls["PANField" + intControlNumber.ToString()].Controls["CMBField" + intControlNumber.ToString() + "Comparison"].Left
-                                                 + this.Controls["PANFields"].Controls["PANField" + intControlNumber.ToString()].Controls["CMBField" + intControlNumber.ToString() + "Comparison"].Width + 10;
-                                    //     this.Controls["PANFields"].Controls["PANField" + intControlNumber.ToString()].Controls.Add(TXTTemp);
-                                    ((TextBox)this.Controls["PANFields"].Controls["PANField" + intControlNumber.ToString()].Controls["TXTField" + intControlNumber.ToString()]).Visible = true;
+                                    ((TextBox)this.Controls["PANField" + intControlNumber.ToString()].Controls["TXTField" + intControlNumber.ToString()]).Left =
+                                        this.Controls["PANField" + intControlNumber.ToString()].Controls["CMBField" + intControlNumber.ToString() + "Comparison"].Left
+                                                 + this.Controls["PANField" + intControlNumber.ToString()].Controls["CMBField" + intControlNumber.ToString() + "Comparison"].Width + 10;
+                                    //     this.Controls["PANField" + intControlNumber.ToString()].Controls.Add(TXTTemp);
+                                    ((TextBox)this.Controls["PANField" + intControlNumber.ToString()].Controls["TXTField" + intControlNumber.ToString()]).Visible = true;
                                     break;
                                 }
                             case "datetime":
@@ -202,75 +202,75 @@ namespace RogStock2025.Screens
                                     //two datetimepickers are used from and to
 
                                     //set tag to data type (needed for creating SQl query to get data)
-                                    ((DateTimePicker)this.Controls["PANFields"].Controls["PANField" + intControlNumber.ToString()].Controls["DTPField" + intControlNumber.ToString()]).Tag = SQLRead["FFI_FieldDataType"].ToString();
+                                    ((DateTimePicker)this.Controls["PANField" + intControlNumber.ToString()].Controls["DTPField" + intControlNumber.ToString()]).Tag = SQLRead["FFI_FieldDataType"].ToString();
 
-                                    ((DateTimePicker)this.Controls["PANFields"].Controls["PANField" + intControlNumber.ToString()].Controls["DTPField" + intControlNumber.ToString()]).Top = 8;
+                                    ((DateTimePicker)this.Controls["PANField" + intControlNumber.ToString()].Controls["DTPField" + intControlNumber.ToString()]).Top = 8;
                                     //position comparison combobox and value control
-                                    //this.Controls["PANFields"].Controls["PANField" + intControlNumber.ToString()].Controls["CMBField" + intControlNumber.ToString() + "Comparison"].Left =
-                                    //    ((Label)this.Controls["PANFields"].Controls["PANField" + intControlNumber.ToString()].Controls["LBLField" + intControlNumber.ToString()]).Left
-                                    //    + ((Label)this.Controls["PANFields"].Controls["PANField" + intControlNumber.ToString()].Controls["LBLField" + intControlNumber.ToString()]).Width + 20;
+                                    //this.Controls["PANField" + intControlNumber.ToString()].Controls["CMBField" + intControlNumber.ToString() + "Comparison"].Left =
+                                    //    ((Label)this.Controls["PANField" + intControlNumber.ToString()].Controls["LBLField" + intControlNumber.ToString()]).Left
+                                    //    + ((Label)this.Controls["PANField" + intControlNumber.ToString()].Controls["LBLField" + intControlNumber.ToString()]).Width + 20;
 
-                                    ((DateTimePicker)this.Controls["PANFields"].Controls["PANField" + intControlNumber.ToString()].Controls["DTPField" + intControlNumber.ToString()]).Left
-                                        = this.Controls["PANFields"].Controls["PANField" + intControlNumber.ToString()].Controls["LBLField" + intControlNumber.ToString() + "Comparison"].Left
-                                        + this.Controls["PANFields"].Controls["PANField" + intControlNumber.ToString()].Controls["LBLField" + intControlNumber.ToString() + "Comparison"].Width + 10;
-                                    ((DateTimePicker)this.Controls["PANFields"].Controls["PANField" + intControlNumber.ToString()].Controls["DTPField" + intControlNumber.ToString()]).Width = 280;
+                                    ((DateTimePicker)this.Controls["PANField" + intControlNumber.ToString()].Controls["DTPField" + intControlNumber.ToString()]).Left
+                                        = this.Controls["PANField" + intControlNumber.ToString()].Controls["LBLField" + intControlNumber.ToString() + "Comparison"].Left
+                                        + this.Controls["PANField" + intControlNumber.ToString()].Controls["LBLField" + intControlNumber.ToString() + "Comparison"].Width + 10;
+                                    ((DateTimePicker)this.Controls["PANField" + intControlNumber.ToString()].Controls["DTPField" + intControlNumber.ToString()]).Width = 280;
 
-                                    ((DateTimePicker)this.Controls["PANFields"].Controls["PANField" + intControlNumber.ToString()].Controls["DTPField" + intControlNumber.ToString()]).Visible = true;
+                                    ((DateTimePicker)this.Controls["PANField" + intControlNumber.ToString()].Controls["DTPField" + intControlNumber.ToString()]).Visible = true;
 
 
                                     //set tag to data type (needed for creating SQl query to get data)
-                                    ((DateTimePicker)this.Controls["PANFields"].Controls["PANField" + intControlNumber.ToString()].Controls["DTPField" + intControlNumber.ToString() + "To"]).Tag = SQLRead["FFI_FieldDataType"].ToString();
+                                    ((DateTimePicker)this.Controls["PANField" + intControlNumber.ToString()].Controls["DTPField" + intControlNumber.ToString() + "To"]).Tag = SQLRead["FFI_FieldDataType"].ToString();
 
-                                    ((DateTimePicker)this.Controls["PANFields"].Controls["PANField" + intControlNumber.ToString()].Controls["DTPField" + intControlNumber.ToString() + "To"]).Top = 8;
+                                    ((DateTimePicker)this.Controls["PANField" + intControlNumber.ToString()].Controls["DTPField" + intControlNumber.ToString() + "To"]).Top = 8;
                                     //position comparison combobox
-                                    //this.Controls["PANFields"].Controls["PANField" + intControlNumber.ToString()].Controls["CMBField" + intControlNumber.ToString() + "Comparison"].Left =
-                                    //    ((DateTimePicker)this.Controls["PANFields"].Controls["PANField" + intControlNumber.ToString()].Controls["DTPField" + intControlNumber.ToString() + "From"]).Left
-                                    //    + ((DateTimePicker)this.Controls["PANFields"].Controls["PANField" + intControlNumber.ToString()].Controls["DTPField" + intControlNumber.ToString() + "From"]).Width + 20;
+                                    //this.Controls["PANField" + intControlNumber.ToString()].Controls["CMBField" + intControlNumber.ToString() + "Comparison"].Left =
+                                    //    ((DateTimePicker)this.Controls["PANField" + intControlNumber.ToString()].Controls["DTPField" + intControlNumber.ToString() + "From"]).Left
+                                    //    + ((DateTimePicker)this.Controls["PANField" + intControlNumber.ToString()].Controls["DTPField" + intControlNumber.ToString() + "From"]).Width + 20;
 
-                                    ((DateTimePicker)this.Controls["PANFields"].Controls["PANField" + intControlNumber.ToString()].Controls["DTPField" + intControlNumber.ToString() + "To"]).Left
-                                        = this.Controls["PANFields"].Controls["PANField" + intControlNumber.ToString()].Controls["DTPField" + intControlNumber.ToString() + "From"].Left
-                                        + this.Controls["PANFields"].Controls["PANField" + intControlNumber.ToString()].Controls["DTPField" + intControlNumber.ToString() + "From"].Width + 10;
-                                    ((DateTimePicker)this.Controls["PANFields"].Controls["PANField" + intControlNumber.ToString()].Controls["DTPField" + intControlNumber.ToString() + "To"]).Width = 280;
+                                    ((DateTimePicker)this.Controls["PANField" + intControlNumber.ToString()].Controls["DTPField" + intControlNumber.ToString() + "To"]).Left
+                                        = this.Controls["PANField" + intControlNumber.ToString()].Controls["DTPField" + intControlNumber.ToString() + "From"].Left
+                                        + this.Controls["PANField" + intControlNumber.ToString()].Controls["DTPField" + intControlNumber.ToString() + "From"].Width + 10;
+                                    ((DateTimePicker)this.Controls["PANField" + intControlNumber.ToString()].Controls["DTPField" + intControlNumber.ToString() + "To"]).Width = 280;
 
-                                    ((DateTimePicker)this.Controls["PANFields"].Controls["PANField" + intControlNumber.ToString()].Controls["DTPField" + intControlNumber.ToString() + "To"]).Visible = true;
+                                    ((DateTimePicker)this.Controls["PANField" + intControlNumber.ToString()].Controls["DTPField" + intControlNumber.ToString() + "To"]).Visible = true;
                                     break;
                                 }
                             case "numeric":
                                 {
                                     //set max text size to fields length
-                                    ((NumericUpDown)this.Controls["PANFields"].Controls["PANField" + intControlNumber.ToString()].Controls["NUDField" + intControlNumber.ToString()]).Maximum = (int)SQLRead["FFI_FieldLength"];
-                                    ((NumericUpDown)this.Controls["PANFields"].Controls["PANField" + intControlNumber.ToString()].Controls["NUDField" + intControlNumber.ToString()]).DecimalPlaces = (int)SQLRead["FFI_DecimalPlaces"];                                    //     NUDTemp.Name = "NUDField" + intControlNumber.ToString() + "Value";
+                                    ((NumericUpDown)this.Controls["PANField" + intControlNumber.ToString()].Controls["NUDField" + intControlNumber.ToString()]).Maximum = (int)SQLRead["FFI_FieldLength"];
+                                    ((NumericUpDown)this.Controls["PANField" + intControlNumber.ToString()].Controls["NUDField" + intControlNumber.ToString()]).DecimalPlaces = (int)SQLRead["FFI_DecimalPlaces"];                                    //     NUDTemp.Name = "NUDField" + intControlNumber.ToString() + "Value";
                                     //set tag to data type (needed for creating SQl query to get data)
-                                    ((NumericUpDown)this.Controls["PANFields"].Controls["PANField" + intControlNumber.ToString()].Controls["NUDField" + intControlNumber.ToString()]).Tag = SQLRead["FFI_FieldDataType"].ToString();
-                                    ((NumericUpDown)this.Controls["PANFields"].Controls["PANField" + intControlNumber.ToString()].Controls["NUDField" + intControlNumber.ToString()]).Top = 10;
-                                    ((NumericUpDown)this.Controls["PANFields"].Controls["PANField" + intControlNumber.ToString()].Controls["NUDField" + intControlNumber.ToString()]).Width = 100;
+                                    ((NumericUpDown)this.Controls["PANField" + intControlNumber.ToString()].Controls["NUDField" + intControlNumber.ToString()]).Tag = SQLRead["FFI_FieldDataType"].ToString();
+                                    ((NumericUpDown)this.Controls["PANField" + intControlNumber.ToString()].Controls["NUDField" + intControlNumber.ToString()]).Top = 10;
+                                    ((NumericUpDown)this.Controls["PANField" + intControlNumber.ToString()].Controls["NUDField" + intControlNumber.ToString()]).Width = 100;
                                     //position comparison combobox and value control
-                                    this.Controls["PANFields"].Controls["PANField" + intControlNumber.ToString()].Controls["CMBField" + intControlNumber.ToString() + "Comparison"].Left =
-                                        ((Label)this.Controls["PANFields"].Controls["PANField" + intControlNumber.ToString()].Controls["LBLField" + intControlNumber.ToString()]).Left
-                                        + ((Label)this.Controls["PANFields"].Controls["PANField" + intControlNumber.ToString()].Controls["LBLField" + intControlNumber.ToString()]).Width + 20;
+                                    this.Controls["PANField" + intControlNumber.ToString()].Controls["CMBField" + intControlNumber.ToString() + "Comparison"].Left =
+                                        ((Label)this.Controls["PANField" + intControlNumber.ToString()].Controls["LBLField" + intControlNumber.ToString()]).Left
+                                        + ((Label)this.Controls["PANField" + intControlNumber.ToString()].Controls["LBLField" + intControlNumber.ToString()]).Width + 20;
 
-                                    ((NumericUpDown)this.Controls["PANFields"].Controls["PANField" + intControlNumber.ToString()].Controls["NUDField" + intControlNumber.ToString()]).Left = this.Controls["PANFields"].Controls["PANField" + intControlNumber.ToString()].Controls["CMBField" + intControlNumber.ToString() + "Comparison"].Left
-                                                 + this.Controls["PANFields"].Controls["PANField" + intControlNumber.ToString()].Controls["CMBField" + intControlNumber.ToString() + "Comparison"].Width + 10;
-                                    ((NumericUpDown)this.Controls["PANFields"].Controls["PANField" + intControlNumber.ToString()].Controls["NUDField" + intControlNumber.ToString()]).Visible = true;
+                                    ((NumericUpDown)this.Controls["PANField" + intControlNumber.ToString()].Controls["NUDField" + intControlNumber.ToString()]).Left = this.Controls["PANField" + intControlNumber.ToString()].Controls["CMBField" + intControlNumber.ToString() + "Comparison"].Left
+                                                 + this.Controls["PANField" + intControlNumber.ToString()].Controls["CMBField" + intControlNumber.ToString() + "Comparison"].Width + 10;
+                                    ((NumericUpDown)this.Controls["PANField" + intControlNumber.ToString()].Controls["NUDField" + intControlNumber.ToString()]).Visible = true;
                                     break;
                                 }
                             case "bool":
                                 {
                                     //set tag to data type (needed for creating SQl query to get data)
-                                    ((CheckBox)this.Controls["PANFields"].Controls["PANField" + intControlNumber.ToString()].Controls["CHKField" + intControlNumber.ToString()]).Tag = SQLRead["FFI_FieldDataType"].ToString();
-                                    ((CheckBox)this.Controls["PANFields"].Controls["PANField" + intControlNumber.ToString()].Controls["CHKField" + intControlNumber.ToString()]).Top = 10;
-                                    ((CheckBox)this.Controls["PANFields"].Controls["PANField" + intControlNumber.ToString()].Controls["CHKField" + intControlNumber.ToString()]).Width = 15;
+                                    ((CheckBox)this.Controls["PANField" + intControlNumber.ToString()].Controls["CHKField" + intControlNumber.ToString()]).Tag = SQLRead["FFI_FieldDataType"].ToString();
+                                    ((CheckBox)this.Controls["PANField" + intControlNumber.ToString()].Controls["CHKField" + intControlNumber.ToString()]).Top = 10;
+                                    ((CheckBox)this.Controls["PANField" + intControlNumber.ToString()].Controls["CHKField" + intControlNumber.ToString()]).Width = 15;
                                     //position comparison combobox and value control
-                                    this.Controls["PANFields"].Controls["PANField" + intControlNumber.ToString()].Controls["CMBField" + intControlNumber.ToString() + "Comparison"].Left =
-                                        ((Label)this.Controls["PANFields"].Controls["PANField" + intControlNumber.ToString()].Controls["LBLField" + intControlNumber.ToString()]).Left
-                                        + ((Label)this.Controls["PANFields"].Controls["PANField" + intControlNumber.ToString()].Controls["LBLField" + intControlNumber.ToString()]).Width + 20;
+                                    this.Controls["PANField" + intControlNumber.ToString()].Controls["CMBField" + intControlNumber.ToString() + "Comparison"].Left =
+                                        ((Label)this.Controls["PANField" + intControlNumber.ToString()].Controls["LBLField" + intControlNumber.ToString()]).Left
+                                        + ((Label)this.Controls["PANField" + intControlNumber.ToString()].Controls["LBLField" + intControlNumber.ToString()]).Width + 20;
 
-                                    ((CheckBox)this.Controls["PANFields"].Controls["PANField" + intControlNumber.ToString()].Controls["CHKField" + intControlNumber.ToString()]).Left = this.Controls["PANFields"].Controls["PANField" + intControlNumber.ToString()].Controls["CMBField" + intControlNumber.ToString() + "Comparison"].Left
-                                                 + this.Controls["PANFields"].Controls["PANField" + intControlNumber.ToString()].Controls["CMBField" + intControlNumber.ToString() + "Comparison"].Width + 10;
-                                    ((CheckBox)this.Controls["PANFields"].Controls["PANField" + intControlNumber.ToString()].Controls["CHKField" + intControlNumber.ToString()]).Visible = true;
+                                    ((CheckBox)this.Controls["PANField" + intControlNumber.ToString()].Controls["CHKField" + intControlNumber.ToString()]).Left = this.Controls["PANField" + intControlNumber.ToString()].Controls["CMBField" + intControlNumber.ToString() + "Comparison"].Left
+                                                 + this.Controls["PANField" + intControlNumber.ToString()].Controls["CMBField" + intControlNumber.ToString() + "Comparison"].Width + 10;
+                                    ((CheckBox)this.Controls["PANField" + intControlNumber.ToString()].Controls["CHKField" + intControlNumber.ToString()]).Visible = true;
 
                                     //hide comparison combobox if checkbow shown
-                                    this.Controls["PANFields"].Controls["PANField" + intControlNumber.ToString()].Controls["CMBField" + intControlNumber.ToString() + "Comparison"].Visible = false;
+                                    this.Controls["PANField" + intControlNumber.ToString()].Controls["CMBField" + intControlNumber.ToString() + "Comparison"].Visible = false;
                                     break;
                                 }
                         }
@@ -349,43 +349,43 @@ namespace RogStock2025.Screens
 
                 for (intNum = 1; intNum != 6; intNum++)
                 {
-                    if (this.Controls["PANFields"].Controls["PANField" + intNum.ToString()].Enabled)
+                    if (this.Controls["PANField" + intNum.ToString()].Enabled)
                     {
                         //add field name
-                        strTemp1 = ((Label)this.Controls["PANFields"].Controls["PANField" + intNum.ToString()].Controls["LBLField" + intNum.ToString()]).Tag + " ";
+                        strTemp1 = ((Label)this.Controls["PANField" + intNum.ToString()].Controls["LBLField" + intNum.ToString()]).Tag + " ";
 
                         //get operator
-                        if (((ComboBox)this.Controls["PANFields"].Controls["PANField" + intNum.ToString()].Controls["CMBField" + intNum.ToString() + "Comparison"]).Visible)
+                        if (((ComboBox)this.Controls["PANField" + intNum.ToString()].Controls["CMBField" + intNum.ToString() + "Comparison"]).Visible)
                         {
                             //add operator first check if * (like)
-                            if (((ComboBox)this.Controls["PANFields"].Controls["PANField" + intNum.ToString()].Controls["CMBField" + intNum.ToString() + "Comparison"]).Text == "LIKE")
+                            if (((ComboBox)this.Controls["PANField" + intNum.ToString()].Controls["CMBField" + intNum.ToString() + "Comparison"]).Text == "LIKE")
                             {
                                 strTemp2 += strLike;
                             }
                             else
                             {
-                                strTemp2 += " " + ((ComboBox)this.Controls["PANFields"].Controls["PANField" + intNum.ToString()].Controls["CMBField" + intNum.ToString() + "Comparison"]).Text + " ";
+                                strTemp2 += " " + ((ComboBox)this.Controls["PANField" + intNum.ToString()].Controls["CMBField" + intNum.ToString() + "Comparison"]).Text + " ";
                             }
                         }
 
                         //get value 
-                        if (((TextBox)this.Controls["PANFields"].Controls["PANField" + intNum.ToString()].Controls["TXTField" + intNum.ToString()]).Visible)
+                        if (((TextBox)this.Controls["PANField" + intNum.ToString()].Controls["TXTField" + intNum.ToString()]).Visible)
                         {
 
                             if (strTemp2 == strLike)
                             {
-                                strTemp1 += strLike + "'%" + ((TextBox)this.Controls["PANFields"].Controls["PANField" + intNum.ToString()].Controls["TXTField" + intNum.ToString()]).Text
+                                strTemp1 += strLike + "'%" + ((TextBox)this.Controls["PANField" + intNum.ToString()].Controls["TXTField" + intNum.ToString()]).Text
                                              + "%' AND ";
                             }
                             else
                             {
-                                strTemp1 += strTemp2 + "'" + ((TextBox)this.Controls["PANFields"].Controls["PANField" + intNum.ToString()].Controls["TXTField" + intNum.ToString()]).Text
+                                strTemp1 += strTemp2 + "'" + ((TextBox)this.Controls["PANField" + intNum.ToString()].Controls["TXTField" + intNum.ToString()]).Text
                                              + "' AND ";
                             }
                         }
-                        if (((CheckBox)this.Controls["PANFields"].Controls["PANField" + intNum.ToString()].Controls["CHKField" + intNum.ToString()]).Visible)
+                        if (((CheckBox)this.Controls["PANField" + intNum.ToString()].Controls["CHKField" + intNum.ToString()]).Visible)
                         {
-                            if ((((CheckBox)this.Controls["PANFields"].Controls["PANField" + intNum.ToString()].Controls["CHKField" + intNum.ToString()]).Checked))
+                            if ((((CheckBox)this.Controls["PANField" + intNum.ToString()].Controls["CHKField" + intNum.ToString()]).Checked))
                             {
                                 strTemp1 += " = 1 AND ";
                             }
@@ -394,25 +394,25 @@ namespace RogStock2025.Screens
                                 strTemp1 += " = 0 AND ";
                             }
                         }
-                        if (((NumericUpDown)this.Controls["PANFields"].Controls["PANField" + intNum.ToString()].Controls["NUDField" + intNum.ToString()]).Visible)
+                        if (((NumericUpDown)this.Controls["PANField" + intNum.ToString()].Controls["NUDField" + intNum.ToString()]).Visible)
                         {
                             if (strTemp2 == strLike)
                             {
-                                strTemp1 += strLike + "%" + ((NumericUpDown)this.Controls["PANFields"].Controls["PANField" + intNum.ToString()].Controls["NUDField" + intNum.ToString()]).Value.ToString()
+                                strTemp1 += strLike + "%" + ((NumericUpDown)this.Controls["PANField" + intNum.ToString()].Controls["NUDField" + intNum.ToString()]).Value.ToString()
                                              + "% AND ";
                             }
                             else
                             {
-                                strTemp1 += strTemp2 + ((NumericUpDown)this.Controls["PANFields"].Controls["PANField" + intNum.ToString()].Controls["NUDField" + intNum.ToString()]).Value.ToString()
+                                strTemp1 += strTemp2 + ((NumericUpDown)this.Controls["PANField" + intNum.ToString()].Controls["NUDField" + intNum.ToString()]).Value.ToString()
                                              + " AND ";
                             }
                         }
-                        if (((DateTimePicker)this.Controls["PANFields"].Controls["PANField" + intNum.ToString()].Controls["DTPField" + intNum.ToString() + "From"]).Visible)
+                        if (((DateTimePicker)this.Controls["PANField" + intNum.ToString()].Controls["DTPField" + intNum.ToString() + "From"]).Visible)
                         {
                             //Note: TWO datetimepickers are used: from and to
 
-                            strTemp2 = " BETWEEN '" + ((DateTimePicker)this.Controls["PANFields"].Controls["PANField" + intNum.ToString()].Controls["DTPField" + intNum.ToString() + "From"]).Text +
-                                       "' AND '" + ((DateTimePicker)this.Controls["PANFields"].Controls["PANField" + intNum.ToString()].Controls["DTPField" + intNum.ToString() + "To"]).Text + "' ";
+                            strTemp2 = " BETWEEN '" + ((DateTimePicker)this.Controls["PANField" + intNum.ToString()].Controls["DTPField" + intNum.ToString() + "From"]).Text +
+                                       "' AND '" + ((DateTimePicker)this.Controls["PANField" + intNum.ToString()].Controls["DTPField" + intNum.ToString() + "To"]).Text + "' ";
 
                             strTemp1 += strTemp2;
                         }
@@ -442,13 +442,13 @@ namespace RogStock2025.Screens
 
                 for (intNum = 1; intNum != 6; intNum++)
                 {
-                    if (this.Controls["PANFields"].Controls["PANField" + intNum.ToString()].Enabled)
+                    if (this.Controls["PANField" + intNum.ToString()].Enabled)
                     {
                         //set ok
                         blnOk= true;
                         //add field name
-                        strFields += ((Label)this.Controls["PANFields"].Controls["PANField" + intNum.ToString()].Controls["LBLField" + intNum.ToString()]).Tag + " AS [" +
-                                     ((Label)this.Controls["PANFields"].Controls["PANField" + intNum.ToString()].Controls["LBLField" + intNum.ToString()]).Text + "], ";
+                        strFields += ((Label)this.Controls["PANField" + intNum.ToString()].Controls["LBLField" + intNum.ToString()]).Tag + " AS [" +
+                                     ((Label)this.Controls["PANField" + intNum.ToString()].Controls["LBLField" + intNum.ToString()]).Text + "], ";
                     }
                 }
 
@@ -459,7 +459,7 @@ namespace RogStock2025.Screens
                 {
                     //add it!
                     strFields = strTemp + " AS [" +
-                                ((Label)this.Controls["PANFields"].Controls["PANField1"].Controls["LBLField1"]).Text + "], " +  strFields;
+                                ((Label)this.Controls["PANField1"].Controls["LBLField1"]).Text + "], " +  strFields;
                 }
 
                 return blnOk;
@@ -573,7 +573,7 @@ namespace RogStock2025.Screens
             //blnGroupBy = True
             //strGroupbyFields = rstTemp.Fields("searchfields").Value
             //End If
-            //If Nz(rstTemp.Fields("qualifiedjoin").Value, "") = "" Then
+            //If Nz(rstTemp.Fields("qualifiedjoin").Value, "")  = String.Empty; Then
             //strTemp = strTemp & " " & rstTemp.Fields("tablename").Value
             //Else
             //strTemp = strTemp & " " & rstTemp.Fields("qualifiedjoin").Value
@@ -719,7 +719,12 @@ namespace RogStock2025.Screens
 
         private void frmFind_Paint(object sender, PaintEventArgs e)
         {
+            Rectangle RCTTemp = e.ClipRectangle;
+
+            //draw line
             e.Graphics.DrawLine(PENTemp, 1, 290, this.Width, 290);
+            //draw box around panels
+            e.Graphics.DrawRectangle(PENTemp, 12, 12, 505, 262);
         }
 
         private void BTNFind_Click(object sender, EventArgs e)
@@ -739,34 +744,34 @@ namespace RogStock2025.Screens
             //make sure if datetimepickers visible that dates valid
             for (intNum = 1; intNum != 6; intNum++)
             {
-                if (this.Controls["PANFields"].Controls["PANField" + intNum.ToString()].Enabled)
+                if (this.Controls["PANField" + intNum.ToString()].Enabled)
                 {
                     //set ok flag (something selected)
                     blnOk = true;
 
-                    if (((DateTimePicker)this.Controls["PANFields"].Controls["PANField" + intNum.ToString()].Controls["DTPField" + intNum.ToString() + "From"]).Visible)
+                    if (((DateTimePicker)this.Controls["PANField" + intNum.ToString()].Controls["DTPField" + intNum.ToString() + "From"]).Visible)
                     {
-                        //    ((DateTimePicker)this.Controls["PANFields"].Controls["PANField" + intNum.ToString()].Controls["DTPField" + intNum.ToString() + "From"]).
-                        if (((DateTimePicker)this.Controls["PANFields"].Controls["PANField" + intNum.ToString()].Controls["DTPField" + intNum.ToString() + "From"]).Value >
-                             ((DateTimePicker)this.Controls["PANFields"].Controls["PANField" + intNum.ToString()].Controls["DTPField" + intNum.ToString() + "To"]).Value)
+                        //    ((DateTimePicker)this.Controls["PANField" + intNum.ToString()].Controls["DTPField" + intNum.ToString() + "From"]).
+                        if (((DateTimePicker)this.Controls["PANField" + intNum.ToString()].Controls["DTPField" + intNum.ToString() + "From"]).Value >
+                             ((DateTimePicker)this.Controls["PANField" + intNum.ToString()].Controls["DTPField" + intNum.ToString() + "To"]).Value)
                         {
                             MessageBox.Show("From Date Greater Than To Date!", "Invalid Date Range", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
                         }
                     }
 
-                    if (((ComboBox)this.Controls["PANFields"].Controls["PANField" + intNum.ToString()].Controls["CMBField" + intNum.ToString() + "Comparison"]).Visible)
+                    if (((ComboBox)this.Controls["PANField" + intNum.ToString()].Controls["CMBField" + intNum.ToString() + "Comparison"]).Visible)
                     { 
                         //check cmbField<number>Comparison is NOT null
-                        if (((ComboBox)this.Controls["PANFields"].Controls["PANField" + intNum.ToString()].Controls["CMBField" + intNum.ToString() + "Comparison"]).Text == String.Empty)
+                        if (((ComboBox)this.Controls["PANField" + intNum.ToString()].Controls["CMBField" + intNum.ToString() + "Comparison"]).Text == String.Empty)
                         {
                             blnOk = false;
                             break;
                         }
                     }
                     //check if textbox visible and NOT null
-                    if (((TextBox)this.Controls["PANFields"].Controls["PANField" + intNum.ToString()].Controls["TXTField" + intNum.ToString()]).Visible)
+                    if (((TextBox)this.Controls["PANField" + intNum.ToString()].Controls["TXTField" + intNum.ToString()]).Visible)
                     {
-                        if (((TextBox)this.Controls["PANFields"].Controls["PANField" + intNum.ToString()].Controls["TXTField" + intNum.ToString()]).Text == String.Empty)
+                        if (((TextBox)this.Controls["PANField" + intNum.ToString()].Controls["TXTField" + intNum.ToString()]).Text == String.Empty)
                         {
                             blnOk = false;
                             break;
@@ -792,6 +797,12 @@ namespace RogStock2025.Screens
         private void DGVResults_DoubleClick(object sender, EventArgs e)
         {
             //returns first field back to calling form and hides this form
+
+            if (this.DGVResults.SelectedRows.Count == 0)
+            {
+                return;
+            }
+
             Modules.clsData.objFindSelected = this.DGVResults.SelectedRows[0].Cells[0].Value;
             this.Hide();
         }
@@ -873,7 +884,7 @@ rstTemp2.Open "SELECT * FROM UsysFindSearchField WHERE searchtype='" & M
 e.Tag & "' ORDER BY searchorder", adoConn, adOpenDynamic
 End If
 End If
-strTemp = ""
+strTemp  = String.Empty;
 Me.SUBCriteria.Form!CMBField.ColumnCount = 4
 Me.SUBCriteria.Form!CMBField.BoundColumn = 2
 Me.SUBCriteria.Form!CMBField.ColumnWidths = "0 cm;0 cm;4 cm;0 cm"
@@ -1052,7 +1063,7 @@ strWhere = " "
 End If
 bytWhereLen = 9
 End If
-If InStr(1, strTemp, "WHERE") <> 0 Then strWhere = ""
+If InStr(1, strTemp, "WHERE") <> 0 Then strWhere  = String.Empty;
 On Error Resume Next
 'hide everything
 For bytNum2 = 0 To Me.SUBResults.Form.Controls.Count - 1
@@ -1325,7 +1336,7 @@ If rstTemp!groupby Then
 blnGroupBy = True
 strGroupbyFields = rstTemp.Fields("searchfields").Value
 End If
-If Nz(rstTemp.Fields("qualifiedjoin").Value, "") = "" Then
+If Nz(rstTemp.Fields("qualifiedjoin").Value, "")  = String.Empty; Then
 strTemp = strTemp & " " & rstTemp.Fields("tablename").Value
 Else
 strTemp = strTemp & " " & rstTemp.Fields("qualifiedjoin").Value
@@ -1371,7 +1382,7 @@ If InStr(1, strValue, "*") = 0 Then 'if no * set for right side
 strValue = strValue & "%"
 End If
 Else
-strValue = ""
+strValue  = String.Empty;
 End If
 End If
 If strOperation <> "Like" Then
@@ -1392,7 +1403,7 @@ strWhere = strWhere & strValue
 End Select
 Else
 If strValue = "*" Then
-strWhere = "" ' Chr(34) & "%" & Chr(34)
+strWhere  = String.Empty; ' Chr(34) & "%" & Chr(34)
 Else
 'if not a date
 If Len(strValue) > 1 Then
@@ -1488,7 +1499,7 @@ strSQL = strSQL & " GROUP BY " & strGroupbyFields
 End If
 'added 23/11/2017 By Roger Williams
 'add order by
-If strOrderBy = "" Then
+If strOrderBy  = String.Empty; Then
 strSQL = strSQL & " ORDER BY " & Me.CMBField.Column(1)
 Else
 strSQL = strSQL & " " & strOrderBy
@@ -1733,7 +1744,7 @@ Private Sub CMDClear_Click()
 '
 Set qryFind = CodeDb.QueryDefs("qryORBIKFindQuery")
 qryFind.SQL = "SELECT ThisIsADummyQuery FROM PleaseEnterYourSQLInHere"
-Me.TXTSql = ""
+Me.TXTSql  = String.Empty;
 qryFind.Close
 Set qryFind = Nothing
 MsgBox "Temp Query Used For SQL Creation Reset", vbInformation, "Success!"
@@ -1750,7 +1761,7 @@ Private Sub CMDQuery_Click()
 '
 Dim qryFind As DAO.QueryDef
 'make sure user has given find a name
-If Me.txtFindName = "" Or IsNull(Me.txtFindName) Then
+If Me.txtFindName  = String.Empty; Or IsNull(Me.txtFindName) Then
 MsgBox "Cannot Create A 'Find' That Has No NAME", vbCritical, "No Find Name
 "
 Exit Sub
@@ -1776,7 +1787,7 @@ DoEvents
 Loop
 'process query
 Set qryFind = CodeDb.QueryDefs("qryORBIKFindQuery")
-If qryFind.SQL = "" Or IsNull(qryFind.SQL) Or qryFind.SQL = "SELECT;" & vbCrLf
+If qryFind.SQL  = String.Empty; Or IsNull(qryFind.SQL) Or qryFind.SQL = "SELECT;" & vbCrLf
 Then
 MsgBox "Cannot Create A 'Find' That Has NO SQL Statement", vbCritical, "No
 SQL"
@@ -1833,7 +1844,7 @@ Dim rstTemp As DAO.Recordset
 Dim dbTemp As DAO.Database
 Dim strFieldList As String
 'make sure user has given find a name
-If Me.txtFindName = "" Or IsNull(Me.txtFindName) Then
+If Me.txtFindName  = String.Empty; Or IsNull(Me.txtFindName) Then
 MsgBox "Cannot Create A 'Find' That Has No NAME", vbCritical, "No Find Name
 "
 Exit Sub
@@ -1846,7 +1857,7 @@ Type"
 Exit Sub
 End If
 'make sure find has SQL
-If Me.TXTSql = "" Or IsNull(Me.TXTSql) Or Me.TXTSql = "SELECT;" & vbCrLf Then
+If Me.TXTSql  = String.Empty; Or IsNull(Me.TXTSql) Or Me.TXTSql = "SELECT;" & vbCrLf Then
 MsgBox "Cannot Create A 'Find' That Has NO SQL Statement", vbCritical, "No
 SQL"
 Exit Sub
@@ -2002,12 +2013,12 @@ strTemp = Mid$(strTemp, InStr(1, strTemp, " ") + 1, Len(strTemp))
 Wend
 End If
 'write data to tables
-strTemp = ""
+strTemp  = String.Empty;
 For intNum = 1 To aryPosFieldName - 1
 'save explicit field info
 strTemp = GetHumanName(Mid$(aryFieldNames(intNum), InStr(aryFieldNames(int
 Num), ".") + 1, Len(aryFieldNames(intNum))))
-If strTemp = "" Then
+If strTemp  = String.Empty; Then
 MsgBox "You Must Specify A Display Name For Each Field!" & vbCrLf & _
 "WARNING: Partial Data May Be Saved In: UsysFindFieldInfo" & vbC
 rLf & _
@@ -2037,13 +2048,13 @@ Mid$(aryFieldNames(intNum), 1, InStr(aryFieldNames(intNum),
 ".") - 1) & "'," & intNum - 1 & ")"
 Next intNum
 'make tables list from array
-strTemp = ""
+strTemp  = String.Empty;
 For intNum2 = 1 To aryPosTables - 1
 strTemp = strTemp & aryTables(intNum2) & ","
 Next intNum2
 If Right$(strTemp, 1) = "," Then strTemp = Mid$(strTemp, 1, Len(strTemp) - 1)
 'create field list for field: Searchfields
-strFieldList = ""
+strFieldList  = String.Empty;
 For intNum = 1 To UBound(aryFieldNames)
 If Not NothingIn(aryFieldNames(intNum)) Then
 If InStr(1, aryFieldNames(intNum), ".") <> 0 Then
@@ -2052,7 +2063,7 @@ strFieldList = strFieldList & Mid$(aryFieldNames(intNum), InStr(aryF
 ieldNames(intNum), ".") + 1, Len(aryFieldNames(intNum))) & ", "
 Else
 'strip []
-strTemp2 = ""
+strTemp2  = String.Empty;
 strTemp2 = Mid$(aryFieldNames(intNum), InStr(aryFieldNames(intNum),
 ".") + 2, Len(aryFieldNames(intNum)) - 1)
 strFieldList = strFieldList & Mid$(strTemp2, 1, Len(strTemp2) - 1) &
@@ -2084,7 +2095,7 @@ qryFind.SQL = "SELECT ThisIsADummyQuery FROM PleaseEnterYourSQLInHere"
 qryFind.Close
 Set qryFind = Nothing
 'clear sql text box
-Me.TXTSql = ""
+Me.TXTSql  = String.Empty;
 'clear find name
 Me.txtFindName = vbNullString
 'ha ha success!
@@ -2110,7 +2121,7 @@ Private Sub txtFindName_BeforeUpdate(Cancel As Integer)
 'checks find name does not already exist
 '
 Dim rstRelations As DAO.Recordset
-If Me.txtFindName = "" Or IsNull(Me.txtFindName) Then Exit Sub
+If Me.txtFindName  = String.Empty; Or IsNull(Me.txtFindName) Then Exit Sub
 'Set qryDummy = CodeDb.CreateQueryDef("", "SELECT * FROM UsysFindRelations WHE
 RE searchtype='" & Me.txtFindName & "'")
 Set rstRelations = CodeDb.OpenRecordset("SELECT * FROM FIND_Relations WHERE FN

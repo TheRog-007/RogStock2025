@@ -31,6 +31,7 @@ namespace RogStock2025.Screens
         DataSet DSTLocTRN;
         Pen penTemp;
 
+
         public frmReportLocTRN()
         {
             InitializeComponent();
@@ -163,7 +164,8 @@ namespace RogStock2025.Screens
                 DSTLocTRN = new DataSet();
 
                 //set report path
-                this.RPTItems.LocalReport.ReportPath = Modules.clsData.CNST_STR_REPORT_LOCTRN;
+                RPTItems = new ReportViewer();
+                RPTItems.LocalReport.ReportPath = Modules.clsData.CNST_STR_REPORT_LOCTRN;
 
                 //check for filter options
 
@@ -250,10 +252,10 @@ namespace RogStock2025.Screens
                     RDSReportDataSource.Name = "DataSet1";
                     RDSReportDataSource.Value = DSTLocTRN.Tables[Modules.clsTables.CNST_STR_LOCTRN];
 
-                    this.RPTItems.LocalReport.DataSources.Clear();
-                    this.RPTItems.LocalReport.DataSources.Add(RDSReportDataSource);
-                    this.RPTItems.RefreshReport();
-                    this.RPTItems.Enabled = true;
+                    RPTItems.LocalReport.DataSources.Clear();
+                    RPTItems.LocalReport.DataSources.Add(RDSReportDataSource);
+                    RPTItems.RefreshReport();
+                    RPTItems.Enabled = true;
                 }
                 else
                 {

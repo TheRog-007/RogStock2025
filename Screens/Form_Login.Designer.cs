@@ -124,7 +124,7 @@
             Controls.Add(panel1);
             Controls.Add(BTNLogin);
             Controls.Add(BTNCancel);
-            FormBorderStyle = FormBorderStyle.Fixed3D;
+            FormBorderStyle = FormBorderStyle.FixedSingle;
             Margin = new Padding(4, 3, 4, 3);
             MaximizeBox = false;
             MinimizeBox = false;

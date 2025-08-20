@@ -30,7 +30,7 @@
         {
             BTNClose = new Button();
             BTNFind = new Button();
-            PANFields = new Panel();
+            DGVResults = new DataGridView();
             PANField6 = new Panel();
             DTPField6To = new DateTimePicker();
             DTPField6From = new DateTimePicker();
@@ -85,8 +85,7 @@
             CHKPanel3 = new CheckBox();
             CHKPanel2 = new CheckBox();
             CHKPanel1 = new CheckBox();
-            DGVResults = new DataGridView();
-            PANFields.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)DGVResults).BeginInit();
             PANField6.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)NUDField6).BeginInit();
             PANField5.SuspendLayout();
@@ -99,7 +98,6 @@
             ((System.ComponentModel.ISupportInitialize)NUDField3).BeginInit();
             PANField1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)NUDField1).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)DGVResults).BeginInit();
             SuspendLayout();
             // 
             // BTNClose
@@ -125,25 +123,22 @@
             BTNFind.UseVisualStyleBackColor = true;
             BTNFind.Click += BTNFind_Click;
             // 
-            // PANFields
+            // DGVResults
             // 
-            PANFields.BorderStyle = BorderStyle.FixedSingle;
-            PANFields.Controls.Add(PANField6);
-            PANFields.Controls.Add(PANField5);
-            PANFields.Controls.Add(PANField4);
-            PANFields.Controls.Add(PANField2);
-            PANFields.Controls.Add(PANField3);
-            PANFields.Controls.Add(PANField1);
-            PANFields.Controls.Add(CHKPanel6);
-            PANFields.Controls.Add(CHKPanel5);
-            PANFields.Controls.Add(CHKPanel4);
-            PANFields.Controls.Add(CHKPanel3);
-            PANFields.Controls.Add(CHKPanel2);
-            PANFields.Controls.Add(CHKPanel1);
-            PANFields.Location = new Point(12, 12);
-            PANFields.Name = "PANFields";
-            PANFields.Size = new Size(505, 262);
-            PANFields.TabIndex = 13;
+            DGVResults.AllowUserToAddRows = false;
+            DGVResults.AllowUserToDeleteRows = false;
+            DGVResults.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.ColumnHeader;
+            DGVResults.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            DGVResults.EditMode = DataGridViewEditMode.EditProgrammatically;
+            DGVResults.Enabled = false;
+            DGVResults.Location = new Point(6, 332);
+            DGVResults.Name = "DGVResults";
+            DGVResults.ReadOnly = true;
+            DGVResults.ShowEditingIcon = false;
+            DGVResults.ShowRowErrors = false;
+            DGVResults.Size = new Size(750, 294);
+            DGVResults.TabIndex = 14;
+            DGVResults.DoubleClick += DGVResults_DoubleClick;
             // 
             // PANField6
             // 
@@ -156,10 +151,10 @@
             PANField6.Controls.Add(CHKField6);
             PANField6.Controls.Add(CMBField6Comparison);
             PANField6.Enabled = false;
-            PANField6.Location = new Point(45, 215);
+            PANField6.Location = new Point(53, 227);
             PANField6.Name = "PANField6";
             PANField6.Size = new Size(450, 35);
-            PANField6.TabIndex = 11;
+            PANField6.TabIndex = 26;
             // 
             // DTPField6To
             // 
@@ -231,10 +226,10 @@
             PANField5.Controls.Add(CHKField5);
             PANField5.Controls.Add(CMBField5Comparison);
             PANField5.Enabled = false;
-            PANField5.Location = new Point(45, 174);
+            PANField5.Location = new Point(53, 186);
             PANField5.Name = "PANField5";
             PANField5.Size = new Size(450, 35);
-            PANField5.TabIndex = 10;
+            PANField5.TabIndex = 25;
             // 
             // DTPField5To
             // 
@@ -306,10 +301,10 @@
             PANField4.Controls.Add(CHKField4);
             PANField4.Controls.Add(CMBField4Comparison);
             PANField4.Enabled = false;
-            PANField4.Location = new Point(45, 133);
+            PANField4.Location = new Point(53, 145);
             PANField4.Name = "PANField4";
             PANField4.Size = new Size(450, 35);
-            PANField4.TabIndex = 9;
+            PANField4.TabIndex = 24;
             // 
             // DTPField4To
             // 
@@ -381,10 +376,10 @@
             PANField2.Controls.Add(CHKField2);
             PANField2.Controls.Add(CMBField2Comparison);
             PANField2.Enabled = false;
-            PANField2.Location = new Point(45, 51);
+            PANField2.Location = new Point(53, 63);
             PANField2.Name = "PANField2";
             PANField2.Size = new Size(450, 35);
-            PANField2.TabIndex = 7;
+            PANField2.TabIndex = 22;
             // 
             // DTPField2To
             // 
@@ -456,10 +451,10 @@
             PANField3.Controls.Add(CHKField3);
             PANField3.Controls.Add(CMBField3Comparison);
             PANField3.Enabled = false;
-            PANField3.Location = new Point(45, 92);
+            PANField3.Location = new Point(53, 104);
             PANField3.Name = "PANField3";
             PANField3.Size = new Size(450, 35);
-            PANField3.TabIndex = 8;
+            PANField3.TabIndex = 23;
             // 
             // DTPField3o
             // 
@@ -531,10 +526,10 @@
             PANField1.Controls.Add(CHKField1);
             PANField1.Controls.Add(CMBField1Comparison);
             PANField1.Enabled = false;
-            PANField1.Location = new Point(45, 10);
+            PANField1.Location = new Point(53, 22);
             PANField1.Name = "PANField1";
             PANField1.Size = new Size(450, 35);
-            PANField1.TabIndex = 6;
+            PANField1.TabIndex = 21;
             // 
             // DTPField1To
             // 
@@ -598,73 +593,56 @@
             // CHKPanel6
             // 
             CHKPanel6.AutoSize = true;
-            CHKPanel6.Location = new Point(17, 225);
+            CHKPanel6.Location = new Point(25, 237);
             CHKPanel6.Name = "CHKPanel6";
             CHKPanel6.Size = new Size(15, 14);
-            CHKPanel6.TabIndex = 5;
+            CHKPanel6.TabIndex = 20;
             CHKPanel6.UseVisualStyleBackColor = true;
             // 
             // CHKPanel5
             // 
             CHKPanel5.AutoSize = true;
-            CHKPanel5.Location = new Point(17, 183);
+            CHKPanel5.Location = new Point(25, 195);
             CHKPanel5.Name = "CHKPanel5";
             CHKPanel5.Size = new Size(15, 14);
-            CHKPanel5.TabIndex = 4;
+            CHKPanel5.TabIndex = 19;
             CHKPanel5.UseVisualStyleBackColor = true;
             // 
             // CHKPanel4
             // 
             CHKPanel4.AutoSize = true;
-            CHKPanel4.Location = new Point(17, 144);
+            CHKPanel4.Location = new Point(25, 156);
             CHKPanel4.Name = "CHKPanel4";
             CHKPanel4.Size = new Size(15, 14);
-            CHKPanel4.TabIndex = 3;
+            CHKPanel4.TabIndex = 18;
             CHKPanel4.UseVisualStyleBackColor = true;
             // 
             // CHKPanel3
             // 
             CHKPanel3.AutoSize = true;
-            CHKPanel3.Location = new Point(17, 99);
+            CHKPanel3.Location = new Point(25, 111);
             CHKPanel3.Name = "CHKPanel3";
             CHKPanel3.Size = new Size(15, 14);
-            CHKPanel3.TabIndex = 2;
+            CHKPanel3.TabIndex = 17;
             CHKPanel3.UseVisualStyleBackColor = true;
             // 
             // CHKPanel2
             // 
             CHKPanel2.AutoSize = true;
-            CHKPanel2.Location = new Point(17, 61);
+            CHKPanel2.Location = new Point(25, 73);
             CHKPanel2.Name = "CHKPanel2";
             CHKPanel2.Size = new Size(15, 14);
-            CHKPanel2.TabIndex = 1;
+            CHKPanel2.TabIndex = 16;
             CHKPanel2.UseVisualStyleBackColor = true;
             // 
             // CHKPanel1
             // 
             CHKPanel1.AutoSize = true;
-            CHKPanel1.Location = new Point(17, 20);
+            CHKPanel1.Location = new Point(25, 32);
             CHKPanel1.Name = "CHKPanel1";
             CHKPanel1.Size = new Size(15, 14);
-            CHKPanel1.TabIndex = 0;
+            CHKPanel1.TabIndex = 15;
             CHKPanel1.UseVisualStyleBackColor = true;
-            // 
-            // DGVResults
-            // 
-            DGVResults.AllowUserToAddRows = false;
-            DGVResults.AllowUserToDeleteRows = false;
-            DGVResults.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.ColumnHeader;
-            DGVResults.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            DGVResults.EditMode = DataGridViewEditMode.EditProgrammatically;
-            DGVResults.Enabled = false;
-            DGVResults.Location = new Point(6, 332);
-            DGVResults.Name = "DGVResults";
-            DGVResults.ReadOnly = true;
-            DGVResults.ShowEditingIcon = false;
-            DGVResults.ShowRowErrors = false;
-            DGVResults.Size = new Size(750, 294);
-            DGVResults.TabIndex = 14;
-            DGVResults.DoubleClick += DGVResults_DoubleClick;
             // 
             // frmFind
             // 
@@ -672,8 +650,19 @@
             AutoScaleMode = AutoScaleMode.Font;
             CancelButton = BTNClose;
             ClientSize = new Size(766, 634);
+            Controls.Add(PANField6);
+            Controls.Add(PANField5);
+            Controls.Add(PANField4);
+            Controls.Add(PANField2);
+            Controls.Add(PANField3);
+            Controls.Add(PANField1);
+            Controls.Add(CHKPanel6);
+            Controls.Add(CHKPanel5);
+            Controls.Add(CHKPanel4);
+            Controls.Add(CHKPanel3);
+            Controls.Add(CHKPanel2);
+            Controls.Add(CHKPanel1);
             Controls.Add(DGVResults);
-            Controls.Add(PANFields);
             Controls.Add(BTNFind);
             Controls.Add(BTNClose);
             FormBorderStyle = FormBorderStyle.FixedSingle;
@@ -685,8 +674,7 @@
             TopMost = true;
             Load += Form_Find_Load;
             Paint += frmFind_Paint;
-            PANFields.ResumeLayout(false);
-            PANFields.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)DGVResults).EndInit();
             PANField6.ResumeLayout(false);
             PANField6.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)NUDField6).EndInit();
@@ -705,69 +693,68 @@
             PANField1.ResumeLayout(false);
             PANField1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)NUDField1).EndInit();
-            ((System.ComponentModel.ISupportInitialize)DGVResults).EndInit();
             ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
 
         private Button BTNClose;
         private Button BTNFind;
-        private Panel PANFields;
+        private DataGridView DGVResults;
+        private Panel PANField6;
+        private DateTimePicker DTPField6To;
+        private DateTimePicker DTPField6From;
+        private NumericUpDown NUDField6;
+        private TextBox TXTField6;
+        private Label LBLField6;
+        private CheckBox CHKField6;
+        private ComboBox CMBField6Comparison;
+        private Panel PANField5;
+        private DateTimePicker DTPField5To;
+        private DateTimePicker DTPField5From;
+        private NumericUpDown NUDField5;
+        private TextBox TXTField5;
+        private Label LBLField5;
+        private CheckBox CHKField5;
+        private ComboBox CMBField5Comparison;
+        private Panel PANField4;
+        private DateTimePicker DTPField4To;
+        private DateTimePicker DTPField4From;
+        private NumericUpDown NUDField4;
+        private TextBox TXTField4;
+        private Label LBLField4;
+        private CheckBox CHKField4;
+        private ComboBox CMBField4Comparison;
+        private Panel PANField2;
+        private DateTimePicker DTPField2To;
+        private DateTimePicker DTPField2From;
+        private NumericUpDown NUDField2;
+        private TextBox TXTField2;
+        private Label LBLField2;
+        private CheckBox CHKField2;
+        private ComboBox CMBField2Comparison;
+        private Panel PANField3;
+        private DateTimePicker DTPField3o;
+        private DateTimePicker DTPField3From;
+        private NumericUpDown NUDField3;
+        private TextBox TXTField3;
+        private Label LBLField3;
+        private CheckBox CHKField3;
+        private ComboBox CMBField3Comparison;
+        private Panel PANField1;
+        private DateTimePicker DTPField1To;
+        private DateTimePicker DTPField1From;
+        private NumericUpDown NUDField1;
+        private TextBox TXTField1;
+        private Label LBLField1;
+        private CheckBox CHKField1;
+        private ComboBox CMBField1Comparison;
         private CheckBox CHKPanel6;
         private CheckBox CHKPanel5;
         private CheckBox CHKPanel4;
         private CheckBox CHKPanel3;
         private CheckBox CHKPanel2;
         private CheckBox CHKPanel1;
-        private Panel PANField1;
-        private Panel PANField2;
-        private Panel PANField6;
-        private ComboBox CMBField6Comparison;
-        private Panel PANField5;
-        private ComboBox CMBField5Comparison;
-        private Panel PANField4;
-        private ComboBox CMBField4Comparison;
-        private Panel PANField3;
-        private ComboBox CMBField3Comparison;
-        private ComboBox CMBField2Comparison;
-        private ComboBox CMBField1Comparison;
-        private DataGridView DGVResults;
-        private CheckBox CHKField1;
-        private Label LBLField6;
-        private CheckBox CHKField6;
-        private Label LBLField5;
-        private CheckBox CHKField5;
-        private Label LBLField4;
-        private CheckBox CHKField4;
-        private DateTimePicker DTPField2From;
-        private NumericUpDown NUDField2;
-        private TextBox TXTField2;
-        private Label LBLField2;
-        private CheckBox CHKField2;
-        private DateTimePicker DTPField3From;
-        private NumericUpDown NUDField3;
-        private TextBox TXTField3;
-        private Label LBLField3;
-        private CheckBox CHKField3;
-        private DateTimePicker DTPField1From;
-        private NumericUpDown NUDField1;
-        private TextBox TXTField1;
-        private Label LBLField1;
-        private DateTimePicker DTPField6From;
-        private NumericUpDown NUDField6;
-        private TextBox TXTField6;
-        private DateTimePicker DTPField5From;
-        private NumericUpDown NUDField5;
-        private TextBox TXTField5;
-        private DateTimePicker DTPField4From;
-        private NumericUpDown NUDField4;
-        private TextBox TXTField4;
-        private DateTimePicker DTPField6To;
-        private DateTimePicker DTPField5To;
-        private DateTimePicker DTPField4To;
-        private DateTimePicker DTPField2To;
-        private DateTimePicker DTPField3o;
-        private DateTimePicker DTPField1To;
     }
 }

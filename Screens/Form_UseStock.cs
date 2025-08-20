@@ -92,6 +92,7 @@ namespace RogStock2025.Screens
             Modules.clsView.EnableDisableForm(this, CNST_STR_FIRSTCONTROL, blnEnable);
             blnNew = false;
             strItemID = string.Empty; ;
+            this.BTNFind.Enabled = true;
         }
 
         //data
@@ -131,25 +132,31 @@ namespace RogStock2025.Screens
 
             */
 
+            if (this.CMBLOC_Location.Text.Length == 0)
+            {
+                return;
+            }
+
             this.SQLCmd = new SqlCommand("SELECT LOT_ID AS [Lot Nbr], LOT_Qty AS Qty FROM " + Modules.clsTables.CNST_STR_STOCK_LOT + " WHERE LOT_ItemID = '" + this.CMBSTKI_ItemID.Text + "' AND LOT_Location = '" + this.CMBLOC_Location.Text + "' ORDER BY LOT_ID;", SQLConn);
             this.DADTemp = new SqlDataAdapter(SQLCmd);
             this.DSTTemp = new DataSet();
             this.DADTemp.Fill(this.DSTTemp, Modules.clsTables.CNST_STR_STOCK_LOT);
 
             //set datagrid data
-            if (this.DSTTemp.Tables is null)
+            if (this.DSTTemp.Tables[Modules.clsTables.CNST_STR_STOCK_LOT].Rows.Count == 0)
             {
                 MessageBox.Show("No Lot Records Found For The Location", "No Lot Records", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
             else
             {
+                this.DGVLots.DataSource = "";
                 this.DGVLots.DataSource = this.DSTTemp.Tables[Modules.clsTables.CNST_STR_STOCK_LOT];
                 //make column 1 (lot nbr) readonly
                 this.DGVLots.Columns[0].ReadOnly = true;
                 //set readonly column colour
                 this.DGVLots.Columns[0].DefaultCellStyle.BackColor = Modules.clsView.CNST_INT_READONLYCOLUMNSCOLOUR;
                 //set this columns header to white a NOT readonly
-                this.DGVLots.Columns[1].HeaderCell.Style.BackColor = Color.White;
+                this.DGVLots.Columns[1].HeaderCell.Style.BackColor = Modules.clsView.CNST_INT_NORMALCOLUMNSCOLOUR;
             }
         }
 
@@ -264,12 +271,13 @@ namespace RogStock2025.Screens
             */
 
             blnLoading = true;
+            this.NUDLOC_Qty.Value = 0;
 
             try
             {
                 if (this.TXTHidden.Text.Length == 0)
                 {
-                    Modules.clsData.PopulateComboBoxes(this.CMBLOC_Location, Modules.clsTables.CNST_STR_STOCK_LOC, "", "", "", "", "", false);
+                    Modules.clsData.PopulateComboBoxes(this.CMBLOC_Location, Modules.clsTables.CNST_STR_STOCK_LOC, "LOC_ItemID", this.CMBSTKI_ItemID.Text, "", "", "", false);
                 }
                 else
                 {
@@ -399,7 +407,7 @@ namespace RogStock2025.Screens
 
             //draw lines
             e.Graphics.DrawLine(penTemp, 0, 70, this.Width, 70);
-            e.Graphics.DrawLine(penTemp, 0, 310, this.Width, 310);
+            e.Graphics.DrawLine(penTemp, 0, 360, this.Width, 360);
         }
 
         private void BTNClose_Click(object sender, EventArgs e)
@@ -596,6 +604,22 @@ namespace RogStock2025.Screens
             if (Modules.clsData.objFindSelected != null)
             {
                 this.CMBSTKI_ItemID.Text = Modules.clsData.objFindSelected.ToString();
+            }
+        }
+
+        private void DGVLots_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
+        {
+            /*
+               Created 20/08/2025 By Roger Williams
+
+               makes sure editable columns are a differemt colour
+
+
+            */
+
+            if (e.ColumnIndex == 1)
+            {
+                e.CellStyle.BackColor = Color.DarkBlue;
             }
         }
     }

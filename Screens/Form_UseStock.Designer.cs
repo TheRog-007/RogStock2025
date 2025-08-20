@@ -58,6 +58,7 @@
             DGVLots.Name = "DGVLots";
             DGVLots.Size = new Size(842, 173);
             DGVLots.TabIndex = 3;
+            DGVLots.CellFormatting += DGVLots_CellFormatting;
             // 
             // label1
             // 
@@ -156,7 +157,7 @@
             // 
             LBLLOC_Location.AutoSize = true;
             LBLLOC_Location.ForeColor = Color.Red;
-            LBLLOC_Location.Location = new Point(10, 96);
+            LBLLOC_Location.Location = new Point(10, 95);
             LBLLOC_Location.Margin = new Padding(4, 0, 4, 0);
             LBLLOC_Location.Name = "LBLLOC_Location";
             LBLLOC_Location.Size = new Size(91, 15);
@@ -165,7 +166,7 @@
             // 
             // NUDLOC_Qty
             // 
-            NUDLOC_Qty.Location = new Point(489, 92);
+            NUDLOC_Qty.Location = new Point(493, 92);
             NUDLOC_Qty.Margin = new Padding(4, 3, 4, 3);
             NUDLOC_Qty.Maximum = new decimal(new int[] { 9999, 0, 0, 0 });
             NUDLOC_Qty.Name = "NUDLOC_Qty";
@@ -177,7 +178,7 @@
             // 
             LBLLOC_Qty.AutoSize = true;
             LBLLOC_Qty.ForeColor = Color.Red;
-            LBLLOC_Qty.Location = new Point(370, 97);
+            LBLLOC_Qty.Location = new Point(370, 94);
             LBLLOC_Qty.Margin = new Padding(4, 0, 4, 0);
             LBLLOC_Qty.Name = "LBLLOC_Qty";
             LBLLOC_Qty.Size = new Size(105, 15);
@@ -224,7 +225,7 @@
             Controls.Add(LBLSTKI_ItemID);
             Controls.Add(BTNClose);
             Controls.Add(BTNSave);
-            FormBorderStyle = FormBorderStyle.Fixed3D;
+            FormBorderStyle = FormBorderStyle.FixedSingle;
             Margin = new Padding(4, 3, 4, 3);
             MaximizeBox = false;
             Name = "frmUseStock";

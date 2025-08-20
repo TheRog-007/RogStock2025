@@ -110,7 +110,7 @@
             CMBSTKI_ItemID.Name = "CMBSTKI_ItemID";
             CMBSTKI_ItemID.Size = new Size(354, 23);
             CMBSTKI_ItemID.TabIndex = 0;
-            CMBSTKI_ItemID.Tag = "1|string";
+            CMBSTKI_ItemID.Tag = "1";
             CMBSTKI_ItemID.TextUpdate += CMBSTKI_ItemID_TextUpdate;
             CMBSTKI_ItemID.SelectedValueChanged += CMBSTKI_ItemID_SelectedValueChanged;
             CMBSTKI_ItemID.TextChanged += CMBSTKI_ItemID_TextChanged;
@@ -163,7 +163,6 @@
             TXTSTKD_LongDesc.Name = "TXTSTKD_LongDesc";
             TXTSTKD_LongDesc.Size = new Size(790, 199);
             TXTSTKD_LongDesc.TabIndex = 3;
-            TXTSTKD_LongDesc.Tag = "string";
             // 
             // LBLSTKD_LongDesc
             // 
@@ -184,7 +183,7 @@
             TXTSTKD_Desc.Name = "TXTSTKD_Desc";
             TXTSTKD_Desc.Size = new Size(790, 96);
             TXTSTKD_Desc.TabIndex = 1;
-            TXTSTKD_Desc.Tag = "1|string";
+            TXTSTKD_Desc.Tag = "1";
             // 
             // LBLSTKD_Desc
             // 
@@ -298,7 +297,7 @@
             CMBSTKI_UOM.Name = "CMBSTKI_UOM";
             CMBSTKI_UOM.Size = new Size(115, 23);
             CMBSTKI_UOM.TabIndex = 2;
-            CMBSTKI_UOM.Tag = "1|string";
+            CMBSTKI_UOM.Tag = "1";
             CMBSTKI_UOM.Leave += CMBSTKI_UOM_Leave;
             // 
             // LBLSTKU_Desc
@@ -335,7 +334,6 @@
             NUDSTKI_Price.Name = "NUDSTKI_Price";
             NUDSTKI_Price.Size = new Size(93, 23);
             NUDSTKI_Price.TabIndex = 4;
-            NUDSTKI_Price.Tag = "number";
             NUDSTKI_Price.Value = new decimal(new int[] { 1, 0, 0, 131072 });
             // 
             // LBLSTKI_Price
@@ -357,7 +355,7 @@
             CMBSTKI_ProductFamily.Name = "CMBSTKI_ProductFamily";
             CMBSTKI_ProductFamily.Size = new Size(140, 23);
             CMBSTKI_ProductFamily.TabIndex = 3;
-            CMBSTKI_ProductFamily.Tag = "1|string";
+            CMBSTKI_ProductFamily.Tag = "1";
             CMBSTKI_ProductFamily.Leave += CMBSTKI_ProductFamily_Leave;
             // 
             // LBLSTKI_ProductFamily
@@ -456,7 +454,7 @@
             Controls.Add(LBLSTKI_ItemID);
             Controls.Add(BTNClose);
             Controls.Add(BTNSave);
-            FormBorderStyle = FormBorderStyle.Fixed3D;
+            FormBorderStyle = FormBorderStyle.FixedSingle;
             Margin = new Padding(4, 3, 4, 3);
             MaximizeBox = false;
             Name = "frmStockItems";

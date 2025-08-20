@@ -1,21 +1,27 @@
-﻿using System;
+﻿using Microsoft.Data.SqlClient;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using Microsoft.Data.SqlTypes;
 using System.Drawing;
 using System.Linq;
+using System.Linq.Expressions;
+using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using Microsoft.Data.SqlClient;
-using System.Linq.Expressions;
-using System.Reflection;
 using System.Xml.Serialization;
 
 
 namespace RogStock2025.Screens
 {
     /*
+       Modifed 18/02/2025 By Roger Williams
+
+       Now uses data binding except form media as 1-many
+
+ 
        Created 18/02/2025 By Roger Williams
 
        CRUD form for stock items
@@ -38,6 +44,9 @@ namespace RogStock2025.Screens
         DataSet DSTDataItems = new DataSet();
         DataSet DSTDataDescription = new DataSet();
         DataSet DSTDataMedia = new DataSet();
+        //used globally as bound controls need active datasets
+        SqlConnection SQLConn = null;
+
         bool blnNew = false;
         bool blnOk = false;
         bool blnLoading = false;
@@ -62,6 +71,56 @@ namespace RogStock2025.Screens
 
         //****************custom funcs/subs************
 
+
+        private bool InitData()
+        {
+            /*
+              Created 18/08/2025 By Roger Williams
+                
+              Fills:
+
+              DSTDataItems;
+              DSTDataDescription
+              DSTDataMedia
+
+              needed for data bound controls to work!
+
+            */
+
+            SqlCommand SQLCmd;
+            SqlDataAdapter DADTemp;
+
+            try
+            {
+                //use open SQL connection
+                this.SQLConn = new SqlConnection(Modules.clsData.CNST_STR_ODBC);
+                //stay open for duration of appplication run 
+                SQLConn.Open();
+                //get location data
+                DSTDataItems = new DataSet();
+                SQLCmd = new SqlCommand(Modules.clsTables.CNST_STR_SELECT_STOCK_ITEMS, SQLConn);
+                DADTemp = new SqlDataAdapter(SQLCmd);
+                DADTemp.Fill(this.DSTDataItems, Modules.clsTables.CNST_STR_STOCK_ITEMS);
+
+                DSTDataDescription = new DataSet();
+                SQLCmd = new SqlCommand(Modules.clsTables.CNST_STR_SELECT_STOCK_DESCRIPTION, SQLConn);
+                DADTemp = new SqlDataAdapter(SQLCmd);
+                DADTemp.Fill(this.DSTDataDescription, Modules.clsTables.CNST_STR_STOCK_DESCRIPTION);
+
+                DSTDataMedia = new DataSet();
+                SQLCmd = new SqlCommand(Modules.clsTables.CNST_STR_SELECT_STOCK_MEDIA, SQLConn);
+                DADTemp = new SqlDataAdapter(SQLCmd);
+                DADTemp.Fill(this.DSTDataMedia, Modules.clsTables.CNST_STR_STOCK_MEDIA);
+                return true;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error Loading Data:\n\n" + ex.Message, "Database Error!", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                blnShow = false;
+                return false;
+            }
+        }
+
         private void BindForm()
         {
             /*
@@ -72,18 +131,19 @@ namespace RogStock2025.Screens
               Stock_Items
               Stock_Description
 
-              Note: cant add media as listviews do not support binding!
+              Note: cant add media as listviews do not support binding, plus 1-to-many relationship!
 
             */
 
             if (this.BNSStock_Item.Count > 0)
             {
-                this.BNSStock_Item = new BindingSource();
-                this.BNSStock_Description = new BindingSource();
+                BNSStock_Item = new BindingSource();
+                BNSStock_Description = new BindingSource();
             }
 
-            this.BNSStock_Item.DataSource = this.DSTDataItems.Tables[Modules.clsTables.CNST_STR_STOCK_ITEMS];
-            this.BNSStock_Description.DataSource = this.DSTDataDescription.Tables[Modules.clsTables.CNST_STR_STOCK_DESCRIPTION];
+            BNSStock_Item.DataSource = DSTDataItems.Tables[Modules.clsTables.CNST_STR_STOCK_ITEMS];
+            BNSStock_Description.DataSource = DSTDataDescription.Tables[Modules.clsTables.CNST_STR_STOCK_DESCRIPTION];
+
 
             //clear bindings
             this.TXTHidden.DataBindings.Clear();
@@ -95,13 +155,14 @@ namespace RogStock2025.Screens
             this.TXTSTKD_LongDesc.DataBindings.Clear();
 
             //bind form controls to stock_LOT
-            this.TXTHidden.DataBindings.Add("text", this.BNSStock_Item, "STKI_ItemID", true, DataSourceUpdateMode.OnPropertyChanged);
-            this.CMBSTKI_ProductFamily.DataBindings.Add("text", this.BNSStock_Item, "STKI_ProductFamily");
-            this.CMBSTKI_UOM.DataBindings.Add("text", this.BNSStock_Item, "STKI_UOM");
-            this.NUDSTKI_Price.DataBindings.Add("value", this.BNSStock_Item, "STKI_Price");
-            this.CHKSTKI_LocLot.DataBindings.Add("checked", this.BNSStock_Item, "STKI_LocLot");
-            this.TXTSTKD_Desc.DataBindings.Add("text", this.BNSStock_Description, "STKD_Desc");
-            this.TXTSTKD_LongDesc.DataBindings.Add("text", this.BNSStock_Description, "STKD_LongDesc");
+            this.TXTHidden.DataBindings.Add("text", BNSStock_Item, "STKI_ItemID", true, DataSourceUpdateMode.OnPropertyChanged);
+            this.CMBSTKI_ProductFamily.DataBindings.Add("text", BNSStock_Item, "STKI_ProductFamily", true, DataSourceUpdateMode.OnPropertyChanged);
+            this.CMBSTKI_UOM.DataBindings.Add("text", BNSStock_Item, "STKI_UOM", true, DataSourceUpdateMode.OnPropertyChanged);
+            this.NUDSTKI_Price.DataBindings.Add("value", BNSStock_Item, "STKI_Price", true, DataSourceUpdateMode.OnPropertyChanged);
+            this.CHKSTKI_LocLot.DataBindings.Add("checked", BNSStock_Item, "STKI_LocLot", true, DataSourceUpdateMode.OnPropertyChanged);
+
+            this.TXTSTKD_Desc.DataBindings.Add("text", BNSStock_Description, "STKD_Desc",true, DataSourceUpdateMode.OnPropertyChanged);
+            this.TXTSTKD_LongDesc.DataBindings.Add("text", BNSStock_Description, "STKD_LongDesc", true, DataSourceUpdateMode.OnPropertyChanged);
         }
         private void ResetForm(string strKeep, bool blnEnable)
         {
@@ -122,8 +183,10 @@ namespace RogStock2025.Screens
             Modules.clsView.ResetForm(this, strKeep);
             Modules.clsView.EnableDisableForm(this, this.CNST_STR_FIRSTCONTROL, blnEnable);
             blnNew = false;
+            //clear media listviews
             lstMediaCur.Clear();
             lstMediaOld.Clear();
+            //mnake sure find button visible!
             this.BTNFind.Enabled = true;
         }
 
@@ -173,7 +236,6 @@ namespace RogStock2025.Screens
                   - Stock_Vendors <- implement in version 2
 
             */
-            SqlConnection SQLConn;
             SqlCommand SQLCmd;
             SqlDataReader SQLRead;
             DataRowCollection DRCRows;
@@ -190,17 +252,17 @@ namespace RogStock2025.Screens
             ResetForm("CMBSTKI_ItemID", false);
 
 
-            try
-            {
-                using (SQLConn = new SqlConnection(Modules.clsData.CNST_STR_ODBC))
-                {
-                    SQLConn.Open();
+ //           try
+ //           {
+//                using (SQLConn = new SqlConnection(Modules.clsData.CNST_STR_ODBC))
+//                {
+//                    SQLConn.Open();
                     SQLCmd = SQLConn.CreateCommand();
                     SQLCmd.CommandText = strSQL1;
                     SQLCmd.CommandType = CommandType.Text;
                     SQLRead = SQLCmd.ExecuteReader();
 
-                    if (SQLRead.Read())
+                    if (SQLRead != null)
                     {
                         SQLRead.Close();
                         //clear existing records
@@ -218,18 +280,22 @@ namespace RogStock2025.Screens
                         DADTemp.Fill(DSTDataDescription, Modules.clsTables.CNST_STR_STOCK_DESCRIPTION);
                         DADTemp.SelectCommand.CommandText = strSQL3;
                         DADTemp.Fill(DSTDataMedia, Modules.clsTables.CNST_STR_STOCK_MEDIA);
-                        //populate form 
-                        DARRow = DSTDataItems.Tables[Modules.clsTables.CNST_STR_STOCK_ITEMS].Rows[0];
-                        this.CMBSTKI_ProductFamily.Text = DARRow["STKI_ProductFamily"].ToString();
-                        this.CMBSTKI_UOM.Text = DARRow["STKI_UOM"].ToString();
-                        this.CHKSTKI_LocLot.Checked = (bool)DARRow["STKI_LocLot"];
-                        this.NUDSTKI_Price.Value = (decimal)DARRow["STKI_Price"];
-                        //get description data from datasetcur
-                        //Note: only need to read first record as 1 - 1 relationship
-                        DARRow = DSTDataDescription.Tables[Modules.clsTables.CNST_STR_STOCK_DESCRIPTION].Rows[0];
 
-                        this.TXTSTKD_Desc.Text = DARRow["STKD_Desc"].ToString();
-                        this.TXTSTKD_LongDesc.Text = DARRow["STKD_LongDesc"].ToString();
+                //bindform
+                BindForm();
+
+                        //populate form 
+                        //DARRow = DSTDataItems.Tables[Modules.clsTables.CNST_STR_STOCK_ITEMS].Rows[0];
+                        //this.CMBSTKI_ProductFamily.Text = DARRow["STKI_ProductFamily"].ToString();
+                        //this.CMBSTKI_UOM.Text = DARRow["STKI_UOM"].ToString();
+                        //this.CHKSTKI_LocLot.Checked = (bool)DARRow["STKI_LocLot"];
+                        //this.NUDSTKI_Price.Value = (decimal)DARRow["STKI_Price"];
+                        ////get description data from datasetcur
+                        ////Note: only need to read first record as 1 - 1 relationship
+                        //DARRow = DSTDataDescription.Tables[Modules.clsTables.CNST_STR_STOCK_DESCRIPTION].Rows[0];
+
+                        //this.TXTSTKD_Desc.Text = DARRow["STKD_Desc"].ToString();
+                        //this.TXTSTKD_LongDesc.Text = DARRow["STKD_LongDesc"].ToString();
 
                         ////read media into listview
                         DRCRows = DSTDataMedia.Tables[Modules.clsTables.CNST_STR_STOCK_MEDIA].Rows;
@@ -247,26 +313,26 @@ namespace RogStock2025.Screens
                             lstMediaCur.Add(DARTemp["STKM_Path"].ToString());
                         }
 
-                        SQLConn.Close();
+                    //    SQLConn.Close();
                         //enable form
+
+                        ////bindform
+                        //BindForm();
                         Modules.clsView.EnableDisableForm(this, CNST_STR_FIRSTCONTROL, true);
                         //update hidden text control with item id
                         this.TXTHidden.Text = this.CMBSTKI_ItemID.Text;
-
-                        //bindform
-                        BindForm();
                     }
                     else
                     {
                         MessageBox.Show("No Records Found", "No Data", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
                     }
-                }
-            }
-            catch (Exception ex)
-            {
-                //Whoops!
-                MessageBox.Show("Error Opening Database - Check SQL Server", "Database Open Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
+  //              }
+  //          }
+  //          catch (Exception ex)
+  //          {
+  //              //Whoops!
+  //              MessageBox.Show("Error Opening Database - Check SQL Server", "Database Open Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+  //          }
             blnLoading = false;
         }
         private void DeleteRecord()
@@ -280,7 +346,7 @@ namespace RogStock2025.Screens
 
             */
 
-            SqlConnection SQLConn;
+       //     SqlConnection SQLConn;
             SqlConnection SQLConnLot;
             SqlDataAdapter DADLot;
             DataSet DSTLot;
@@ -289,13 +355,13 @@ namespace RogStock2025.Screens
             SqlCommand SQLCmdDesc;
             SqlCommand SQLCmdMedia;
             SqlTransaction SQLTransaction;
-            int intWritten = 0;
+      //      int intWritten = 0;
 
             try
             {
-                using (SQLConn = new SqlConnection(Modules.clsData.CNST_STR_ODBC))
-                {
-                    SQLConn.Open();
+                //using (SQLConn = new SqlConnection(Modules.clsData.CNST_STR_ODBC))
+                //{
+                //    SQLConn.Open();
 
                     //create command objects for each table
                     SQLCmdItems = new SqlCommand("DELETE FROM " + Modules.clsTables.CNST_STR_STOCK_ITEMS + " WHERE " + Modules.clsTables.GetPrimaryField(Modules.clsTables.CNST_STR_STOCK_ITEMS) + " = '" + this.CMBSTKI_ItemID.Text + "';", SQLConn);
@@ -353,6 +419,10 @@ namespace RogStock2025.Screens
 
                         //write changes
                         SQLTransaction.Commit();
+                        //remove from binding source
+                        BNSStock_Description.RemoveCurrent();
+                        BNSStock_Item.RemoveCurrent();
+
                         Modules.clsData.PopulateComboBoxes(this.CMBSTKI_ItemID, Modules.clsTables.CNST_STR_STOCK_ITEMS, "", "", "", "", "", false);
                         ResetForm("", false);
                         MessageBox.Show("Record Deleted!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -363,8 +433,8 @@ namespace RogStock2025.Screens
                         MessageBox.Show("Error Deleting Data:\n" + ex.Message, "Delete Failed!", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     }
 
-                    SQLConn.Close();
-                }
+                //    SQLConn.Close();
+                //}
             }
             catch (Exception ex)
             {
@@ -389,7 +459,7 @@ namespace RogStock2025.Screens
 
             */
 
-            SqlConnection SQLConn;
+        //    SqlConnection SQLConn;
             SqlCommand SQLCmdItems;
             SqlCommand SQLCmdDesc;
             SqlCommand SQLCmdMedia;
@@ -420,46 +490,18 @@ namespace RogStock2025.Screens
                 if (!blnNew)
                 {
                     //if existing record check something to save!
-                    if (this.DSTDataItems.Tables[Modules.clsTables.CNST_STR_STOCK_ITEMS].GetChanges() == null)
+                    if (CheckForChanges() == false)
                     {
-                        if (this.DSTDataDescription.Tables[Modules.clsTables.CNST_STR_STOCK_DESCRIPTION].GetChanges() == null)
-                        {
-                            //MANUALLY check if media changed
-                            if (!blnNew)
-                            {
-                                //check 1: is anything in lstmediacur not in lstmediaold?
-                                foreach (string strTemp in lstMediaCur)
-                                {
-                                    if (!lstMediaOld.Contains(strTemp))
-                                    {
-                                        blnOk = true;
-                                    }
-                                }
-
-                                //check 2: is anything in the lstmedia and not in listview?
-                                foreach (string strTemp in lstMediaOld)
-                                {
-                                    if (!lstMediaCur.Contains(strTemp))
-                                    {
-                                        blnOk = true;
-                                    }
-                                }
-
-                                if (!blnOk)
-                                {
-                                    MessageBox.Show("Error Nothing Changed", "Nothing To Save!", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                                    return;
-                                }
-                            }
-                        }
+                        MessageBox.Show("Error Nothing Changed", "Nothing To Save!", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        return;
                     }
                 }
 
                 try
                 {
-                    using (SQLConn = new SqlConnection(Modules.clsData.CNST_STR_ODBC))
-                    {
-                        SQLConn.Open();
+                    //using (SQLConn = new SqlConnection(Modules.clsData.CNST_STR_ODBC))
+                    //{
+                    //    SQLConn.Open();
                         //create command objects for each table
                         SQLCmdItems = new SqlCommand("SELECT;", SQLConn);
                         SQLCmdDesc = new SqlCommand("SELECT;", SQLConn);
@@ -479,13 +521,13 @@ namespace RogStock2025.Screens
                                 if (DSTDataItems.Tables[Modules.clsTables.CNST_STR_STOCK_ITEMS].Rows[0].RowState == DataRowState.Modified)
                                 {
                                     //Update records!
-                                    //intBoolean = this.CHKSTKI_LocLot.Checked == true ? -1 : 0;
-                                    //SQLCmdItems.CommandText = "UPDATE " + Modules.clsTables.CNST_STR_STOCK_ITEMS + " " +
-                                    //                          "SET STKI_UOM = '" + this.CMBSTKI_UOM.Text + "', STKI_ProductFamily ='" + this.CMBSTKI_ProductFamily.Text + "', STKI_Price =" + this.NUDSTKI_Price.Value +
-                                    //                          ", STKI_LocLot =" + intBoolean + " WHERE STKI_ItemID ='" + this.CMBSTKI_ItemID.Text + "';";
-                                    //SQLCmdItems.ExecuteNonQuery();
+                                    intBoolean = this.CHKSTKI_LocLot.Checked == true ? -1 : 0;
+                                    SQLCmdItems.CommandText = "UPDATE " + Modules.clsTables.CNST_STR_STOCK_ITEMS + " " +
+                                                              "SET STKI_UOM = '" + this.CMBSTKI_UOM.Text + "', STKI_ProductFamily ='" + this.CMBSTKI_ProductFamily.Text + "', STKI_Price =" + this.NUDSTKI_Price.Value +
+                                                              ", STKI_LocLot =" + intBoolean + " WHERE STKI_ItemID ='" + this.CMBSTKI_ItemID.Text + "';";
+                                    SQLCmdItems.ExecuteNonQuery();
 
-                                    strSQLError = Modules.clsData.SaveRecord(SQLConn, Modules.clsTables.CNST_STR_STOCK_ITEMS, this, true, SQLTrans);
+                                    //    strSQLError = Modules.clsData.SaveRecord(SQLConn, Modules.clsTables.CNST_STR_STOCK_ITEMS, this, true, SQLTrans);
 
                                     if (strSQLError != String.Empty)
                                     {
@@ -549,7 +591,7 @@ namespace RogStock2025.Screens
                                     }
                                 }
 
-                                //check 2: is anything in the lstmedia and not in listview?
+                                //check 2: is anything in the lstmediaold and not in listview?
                                 foreach (string strTemp in lstMediaOld)
                                 {
                                     if (!lstMediaCur.Contains(strTemp))
@@ -561,7 +603,7 @@ namespace RogStock2025.Screens
                                 }
                             }
 
-                            //check lots for item ID and loc/lot tracking switched OFF
+                            //check lots for item ID and loc/lot if tracking switched OFF
                             if (this.CHKSTKI_LocLot.Checked == false)
                             {
                                 if (Modules.clsData.CheckForLotsForItemID(this.CMBSTKI_ItemID.Text))
@@ -592,8 +634,8 @@ namespace RogStock2025.Screens
                             MessageBox.Show("Error Saving Data:\n" + ex.Message, "Save Failed!", MessageBoxButtons.OK, MessageBoxIcon.Error);
                         }
 
-                        SQLConn.Close();
-                    }
+                    //    SQLConn.Close();
+                    //}
                 }
                 catch (Exception ex)
                 {
@@ -610,6 +652,7 @@ namespace RogStock2025.Screens
             
               Now uses lstmediacur/old to check for media changes
 
+
               Created 19/02/2025 By Roger Williams
 
               Checks datasets and compares values to controls to see if any changes
@@ -618,42 +661,21 @@ namespace RogStock2025.Screens
             */
 
             int intChangesMade = 0;
-            int intNum = 0;
-            DataRow DARRow;
+ 
+            //update binding sources
+            BNSStock_Description.EndEdit();
+            BNSStock_Item.EndEdit();
 
-            //first check if dataset is initialied (data loaded from table)
-            if (DSTDataItems is null)
+            if (DSTDataDescription.Tables[Modules.clsTables.CNST_STR_STOCK_DESCRIPTION].GetChanges() != null)
             {
-                return false;
+                intChangesMade  ++;
             }
-            //check stock items
-            DARRow = DSTDataItems.Tables[Modules.clsTables.CNST_STR_STOCK_ITEMS].Rows[0];
-            if (DARRow["STKI_ProductFamily"].ToString() != this.CMBSTKI_ProductFamily.Text)
+
+            if (DSTDataItems.Tables[Modules.clsTables.CNST_STR_STOCK_ITEMS].GetChanges() != null)
             {
                 intChangesMade++;
             }
-            if (DARRow["STKI_UOM"].ToString() != this.CMBSTKI_UOM.Text)
-            {
-                intChangesMade++;
-            }
-            if ((decimal)DARRow["STKI_Price"] != this.NUDSTKI_Price.Value)
-            {
-                intChangesMade++;
-            }
-            if ((bool)DARRow["STKI_LocLot"] != this.CHKSTKI_LocLot.Checked)
-            {
-                intChangesMade++;
-            }
-            //check description
-            DARRow = DSTDataDescription.Tables[Modules.clsTables.CNST_STR_STOCK_DESCRIPTION].Rows[0];
-            if (DARRow["STKD_Desc"].ToString() != this.TXTSTKD_Desc.Text)
-            {
-                intChangesMade++;
-            }
-            if (DARRow["STKD_LongDesc"].ToString() != this.TXTSTKD_LongDesc.Text)
-            {
-                intChangesMade++;
-            }
+
             //check media
 
             //check 1: is anything in lstmediacur not in lstmediaold?
@@ -682,6 +704,9 @@ namespace RogStock2025.Screens
             {
                 return false;
             }
+
+
+
         }
 
         private void AddFile()
@@ -782,17 +807,21 @@ namespace RogStock2025.Screens
                 blnShow = false;
             }
 
-            Modules.clsData.PopulateComboBoxes(this.CMBSTKI_ItemID, Modules.clsTables.CNST_STR_STOCK_ITEMS, "", "", "", "", "", false);
-            Modules.clsData.PopulateComboBoxes(this.CMBSTKI_ProductFamily, Modules.clsTables.CNST_STR_STOCK_PRODUCTFAMILY, "", "", "", "", "", false);
-            Modules.clsData.PopulateComboBoxes(this.CMBSTKI_UOM, Modules.clsTables.CNST_STR_STOCK_UOM, "", "", "", "", "", false);
-            Modules.clsView.EnableDisableForm(this, CNST_STR_FIRSTCONTROL, false);
-            //create pen for line drawing
-            penTemp = new Pen(Color.Black, 1);
-            penTemp.Color = Color.Black;
-            this.LocationChanged += Modules.clsView.FormLocationChanged;
-            this.BTNFind.Enabled = true;
-            //apply system theme
-            Modules.clsView.SetTheme(this, null);
+            if (InitData())
+            { 
+                Modules.clsData.PopulateComboBoxes(this.CMBSTKI_ItemID, Modules.clsTables.CNST_STR_STOCK_ITEMS, "", "", "", "", "", false);
+                Modules.clsData.PopulateComboBoxes(this.CMBSTKI_ProductFamily, Modules.clsTables.CNST_STR_STOCK_PRODUCTFAMILY, "", "", "", "", "", false);
+                Modules.clsData.PopulateComboBoxes(this.CMBSTKI_UOM, Modules.clsTables.CNST_STR_STOCK_UOM, "", "", "", "", "", false);
+                Modules.clsView.EnableDisableForm(this, CNST_STR_FIRSTCONTROL, false);
+                //create pen for line drawing
+                penTemp = new Pen(Color.Black, 1);
+                penTemp.Color = Color.Black;
+                //stop form being moved over menu button 
+                this.LocationChanged += Modules.clsView.FormLocationChanged;
+                this.BTNFind.Enabled = true;
+                //apply system theme
+                Modules.clsView.SetTheme(this, null);
+            }
         }
 
         private void frmStockItems_Paint(object sender, PaintEventArgs e)
@@ -922,7 +951,7 @@ namespace RogStock2025.Screens
 
             if (blnNew || CheckForChanges())
             {
-                if (MessageBox.Show("Lose Changes?", "Changes Made", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.No)
+                if (MessageBox.Show("Lose Changes?", "Changes Made", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation, MessageBoxDefaultButton.Button2) == DialogResult.No)
                 {
                     SaveRecord();
                 }
@@ -930,6 +959,8 @@ namespace RogStock2025.Screens
                 {
                     if (!blnNew)
                     {
+                        BNSStock_Description.CancelEdit();
+                        BNSStock_Item.CancelEdit();
                         LoadRecord();
                     }
                     else
