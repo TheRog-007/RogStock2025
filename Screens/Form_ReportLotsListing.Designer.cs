@@ -1,6 +1,18 @@
-﻿namespace RogStock2025.Screens
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+using Microsoft.Data.SqlClient;
+
+namespace RogStock2025.Screens
 {
-    partial class frmReportLots
+    partial class frmReportLotsListing
     {
         /// <summary>
         /// Required designer variable.
@@ -28,151 +40,156 @@
         /// </summary>
         private void InitializeComponent()
         {
-            BTNShow = new Button();
-            BTNClose = new Button();
-            PANNoFilter = new Panel();
-            label1 = new Label();
-            CHKAllLots = new CheckBox();
-            CMBLOT_ID = new ComboBox();
-            CHKALLItems = new CheckBox();
-            CMBSTKI_ItemID = new ComboBox();
-            LBLSTKI_ItemID = new Label();
-            PANNoFilter.SuspendLayout();
-            SuspendLayout();
+            this.BTNShow = new System.Windows.Forms.Button();
+            this.BTNClose = new System.Windows.Forms.Button();
+            this.PANNoFilter = new System.Windows.Forms.Panel();
+            this.label1 = new System.Windows.Forms.Label();
+            this.CHKAllLots = new System.Windows.Forms.CheckBox();
+            this.CMBLOT_ID = new System.Windows.Forms.ComboBox();
+            this.CHKALLItems = new System.Windows.Forms.CheckBox();
+            this.CMBSTKI_ItemID = new System.Windows.Forms.ComboBox();
+            this.LBLSTKI_ItemID = new System.Windows.Forms.Label();
+            this.RPTLots = new Microsoft.Reporting.WinForms.ReportViewer();
+            this.PANNoFilter.SuspendLayout();
+            this.SuspendLayout();
             // 
             // BTNShow
             // 
-            BTNShow.Location = new Point(1071, 23);
-            BTNShow.Margin = new Padding(4, 3, 4, 3);
-            BTNShow.Name = "BTNShow";
-            BTNShow.Size = new Size(112, 27);
-            BTNShow.TabIndex = 4;
-            BTNShow.Text = "Show Report";
-            BTNShow.UseVisualStyleBackColor = true;
-            BTNShow.Click += BTNShow_Click;
+            this.BTNShow.Location = new System.Drawing.Point(918, 20);
+            this.BTNShow.Name = "BTNShow";
+            this.BTNShow.Size = new System.Drawing.Size(96, 23);
+            this.BTNShow.TabIndex = 0;
+            this.BTNShow.Text = "Show Report";
+            this.BTNShow.UseVisualStyleBackColor = true;
+            this.BTNShow.Click += new System.EventHandler(this.BTNShow_Click);
             // 
             // BTNClose
             // 
-            BTNClose.DialogResult = DialogResult.Cancel;
-            BTNClose.Location = new Point(1071, 82);
-            BTNClose.Margin = new Padding(4, 3, 4, 3);
-            BTNClose.Name = "BTNClose";
-            BTNClose.Size = new Size(112, 27);
-            BTNClose.TabIndex = 5;
-            BTNClose.Text = "Close";
-            BTNClose.UseVisualStyleBackColor = true;
-            BTNClose.Click += BTNClose_Click;
+            this.BTNClose.DialogResult = System.Windows.Forms.DialogResult.Cancel;
+            this.BTNClose.Location = new System.Drawing.Point(918, 71);
+            this.BTNClose.Name = "BTNClose";
+            this.BTNClose.Size = new System.Drawing.Size(96, 23);
+            this.BTNClose.TabIndex = 1;
+            this.BTNClose.Text = "Close";
+            this.BTNClose.UseVisualStyleBackColor = true;
+            this.BTNClose.Click += new System.EventHandler(this.BTNClose_Click);
             // 
             // PANNoFilter
             // 
-            PANNoFilter.BorderStyle = BorderStyle.FixedSingle;
-            PANNoFilter.Controls.Add(label1);
-            PANNoFilter.Controls.Add(CHKAllLots);
-            PANNoFilter.Controls.Add(CMBLOT_ID);
-            PANNoFilter.Controls.Add(CHKALLItems);
-            PANNoFilter.Controls.Add(CMBSTKI_ItemID);
-            PANNoFilter.Controls.Add(LBLSTKI_ItemID);
-            PANNoFilter.Location = new Point(14, 14);
-            PANNoFilter.Margin = new Padding(4, 3, 4, 3);
-            PANNoFilter.Name = "PANNoFilter";
-            PANNoFilter.Size = new Size(427, 78);
-            PANNoFilter.TabIndex = 61;
+            this.PANNoFilter.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.PANNoFilter.Controls.Add(this.label1);
+            this.PANNoFilter.Controls.Add(this.CHKAllLots);
+            this.PANNoFilter.Controls.Add(this.CMBLOT_ID);
+            this.PANNoFilter.Controls.Add(this.CHKALLItems);
+            this.PANNoFilter.Controls.Add(this.CMBSTKI_ItemID);
+            this.PANNoFilter.Controls.Add(this.LBLSTKI_ItemID);
+            this.PANNoFilter.Location = new System.Drawing.Point(12, 12);
+            this.PANNoFilter.Name = "PANNoFilter";
+            this.PANNoFilter.Size = new System.Drawing.Size(366, 68);
+            this.PANNoFilter.TabIndex = 61;
             // 
             // label1
             // 
-            label1.AutoSize = true;
-            label1.ForeColor = Color.Black;
-            label1.Location = new Point(30, 44);
-            label1.Margin = new Padding(4, 0, 4, 0);
-            label1.Name = "label1";
-            label1.Size = new Size(74, 15);
-            label1.TabIndex = 61;
-            label1.Text = "Lot Number:";
+            this.label1.AutoSize = true;
+            this.label1.ForeColor = System.Drawing.Color.Black;
+            this.label1.Location = new System.Drawing.Point(26, 38);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(65, 13);
+            this.label1.TabIndex = 61;
+            this.label1.Text = "Lot Number:";
             // 
             // CHKAllLots
             // 
-            CHKAllLots.AutoSize = true;
-            CHKAllLots.Checked = true;
-            CHKAllLots.CheckState = CheckState.Checked;
-            CHKAllLots.Location = new Point(376, 43);
-            CHKAllLots.Margin = new Padding(4, 3, 4, 3);
-            CHKAllLots.Name = "CHKAllLots";
-            CHKAllLots.Size = new Size(40, 19);
-            CHKAllLots.TabIndex = 3;
-            CHKAllLots.Text = "All";
-            CHKAllLots.UseVisualStyleBackColor = true;
-            CHKAllLots.CheckedChanged += CHKAllLots_CheckedChanged;
+            this.CHKAllLots.AutoSize = true;
+            this.CHKAllLots.Checked = true;
+            this.CHKAllLots.CheckState = System.Windows.Forms.CheckState.Checked;
+            this.CHKAllLots.Location = new System.Drawing.Point(322, 37);
+            this.CHKAllLots.Name = "CHKAllLots";
+            this.CHKAllLots.Size = new System.Drawing.Size(37, 17);
+            this.CHKAllLots.TabIndex = 3;
+            this.CHKAllLots.Text = "All";
+            this.CHKAllLots.UseVisualStyleBackColor = true;
+            this.CHKAllLots.CheckedChanged += new System.EventHandler(this.CHKAllLots_CheckedChanged);
             // 
             // CMBLOT_ID
             // 
-            CMBLOT_ID.FormattingEnabled = true;
-            CMBLOT_ID.Location = new Point(128, 38);
-            CMBLOT_ID.Margin = new Padding(4, 3, 4, 3);
-            CMBLOT_ID.MaxLength = 30;
-            CMBLOT_ID.Name = "CMBLOT_ID";
-            CMBLOT_ID.Size = new Size(233, 23);
-            CMBLOT_ID.TabIndex = 2;
-            CMBLOT_ID.Tag = "1";
-            CMBLOT_ID.SelectedValueChanged += CMBLOT_ID_SelectedValueChanged;
-            CMBLOT_ID.Leave += CMBLOT_ID_Leave;
+            this.CMBLOT_ID.FormattingEnabled = true;
+            this.CMBLOT_ID.Location = new System.Drawing.Point(110, 33);
+            this.CMBLOT_ID.MaxLength = 30;
+            this.CMBLOT_ID.Name = "CMBLOT_ID";
+            this.CMBLOT_ID.Size = new System.Drawing.Size(200, 21);
+            this.CMBLOT_ID.TabIndex = 2;
+            this.CMBLOT_ID.Tag = "1";
+            this.CMBLOT_ID.SelectedValueChanged += new System.EventHandler(this.CMBLOT_ID_SelectedValueChanged);
+            this.CMBLOT_ID.Leave += new System.EventHandler(this.CMBLOT_ID_Leave);
             // 
             // CHKALLItems
             // 
-            CHKALLItems.AutoSize = true;
-            CHKALLItems.Checked = true;
-            CHKALLItems.CheckState = CheckState.Checked;
-            CHKALLItems.Location = new Point(376, 9);
-            CHKALLItems.Margin = new Padding(4, 3, 4, 3);
-            CHKALLItems.Name = "CHKALLItems";
-            CHKALLItems.Size = new Size(40, 19);
-            CHKALLItems.TabIndex = 1;
-            CHKALLItems.Text = "All";
-            CHKALLItems.UseVisualStyleBackColor = true;
-            CHKALLItems.CheckedChanged += CHKALLItems_CheckedChanged;
+            this.CHKALLItems.AutoSize = true;
+            this.CHKALLItems.Checked = true;
+            this.CHKALLItems.CheckState = System.Windows.Forms.CheckState.Checked;
+            this.CHKALLItems.Location = new System.Drawing.Point(322, 8);
+            this.CHKALLItems.Name = "CHKALLItems";
+            this.CHKALLItems.Size = new System.Drawing.Size(37, 17);
+            this.CHKALLItems.TabIndex = 1;
+            this.CHKALLItems.Text = "All";
+            this.CHKALLItems.UseVisualStyleBackColor = true;
+            this.CHKALLItems.CheckedChanged += new System.EventHandler(this.CHKALLItems_CheckedChanged);
             // 
             // CMBSTKI_ItemID
             // 
-            CMBSTKI_ItemID.FormattingEnabled = true;
-            CMBSTKI_ItemID.Location = new Point(128, 7);
-            CMBSTKI_ItemID.Margin = new Padding(4, 3, 4, 3);
-            CMBSTKI_ItemID.MaxLength = 20;
-            CMBSTKI_ItemID.Name = "CMBSTKI_ItemID";
-            CMBSTKI_ItemID.Size = new Size(233, 23);
-            CMBSTKI_ItemID.TabIndex = 0;
-            CMBSTKI_ItemID.Tag = "1";
-            CMBSTKI_ItemID.SelectedValueChanged += CMBSTKI_ItemID_SelectedValueChanged;
-            CMBSTKI_ItemID.Leave += CMBSTKI_ItemID_Leave;
+            this.CMBSTKI_ItemID.FormattingEnabled = true;
+            this.CMBSTKI_ItemID.Location = new System.Drawing.Point(110, 6);
+            this.CMBSTKI_ItemID.MaxLength = 20;
+            this.CMBSTKI_ItemID.Name = "CMBSTKI_ItemID";
+            this.CMBSTKI_ItemID.Size = new System.Drawing.Size(200, 21);
+            this.CMBSTKI_ItemID.TabIndex = 0;
+            this.CMBSTKI_ItemID.Tag = "1";
+            this.CMBSTKI_ItemID.SelectedValueChanged += new System.EventHandler(this.CMBSTKI_ItemID_SelectedValueChanged);
+            this.CMBSTKI_ItemID.Leave += new System.EventHandler(this.CMBSTKI_ItemID_Leave);
             // 
             // LBLSTKI_ItemID
             // 
-            LBLSTKI_ItemID.AutoSize = true;
-            LBLSTKI_ItemID.ForeColor = Color.Black;
-            LBLSTKI_ItemID.Location = new Point(30, 8);
-            LBLSTKI_ItemID.Margin = new Padding(4, 0, 4, 0);
-            LBLSTKI_ItemID.Name = "LBLSTKI_ItemID";
-            LBLSTKI_ItemID.Size = new Size(48, 15);
-            LBLSTKI_ItemID.TabIndex = 53;
-            LBLSTKI_ItemID.Text = "Item ID:";
+            this.LBLSTKI_ItemID.AutoSize = true;
+            this.LBLSTKI_ItemID.ForeColor = System.Drawing.Color.Black;
+            this.LBLSTKI_ItemID.Location = new System.Drawing.Point(26, 7);
+            this.LBLSTKI_ItemID.Name = "LBLSTKI_ItemID";
+            this.LBLSTKI_ItemID.Size = new System.Drawing.Size(44, 13);
+            this.LBLSTKI_ItemID.TabIndex = 53;
+            this.LBLSTKI_ItemID.Text = "Item ID:";
             // 
-            // frmReportLots
+            // RPTLots
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
-            AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1197, 627);
-            Controls.Add(BTNShow);
-            Controls.Add(BTNClose);
-            Controls.Add(PANNoFilter);
-            FormBorderStyle = FormBorderStyle.FixedSingle;
-            Margin = new Padding(4, 3, 4, 3);
-            MaximizeBox = false;
-            Name = "frmReportLots";
-            StartPosition = FormStartPosition.CenterParent;
-            Text = "Report Lots";
-            Load += frmReportLots_Load;
-            Paint += frmReportLots_Paint;
-            PANNoFilter.ResumeLayout(false);
-            PANNoFilter.PerformLayout();
-            ResumeLayout(false);
+            this.RPTLots.Enabled = false;
+            this.RPTLots.Location = new System.Drawing.Point(11, 116);
+            this.RPTLots.Name = "RPTLots";
+            this.RPTLots.ServerReport.BearerToken = null;
+            this.RPTLots.ServerReport.DisplayName = "Lots Listing";
+            this.RPTLots.ServerReport.ReportPath = "/projects/VisualStudio/Csharp/RogStock2025_Reports/RogStock_Reports/Reports\\rptLo" +
+    "ts";
+            this.RPTLots.ServerReport.ReportServerUrl = new System.Uri("http://DESKTOP-694Q8HR:80/ReportServer", System.UriKind.Absolute);
+            this.RPTLots.Size = new System.Drawing.Size(1008, 419);
+            this.RPTLots.TabIndex = 62;
+            // 
+            // frmReportLotsListing
+            // 
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.ClientSize = new System.Drawing.Size(1026, 543);
+            this.Controls.Add(this.RPTLots);
+            this.Controls.Add(this.BTNShow);
+            this.Controls.Add(this.BTNClose);
+            this.Controls.Add(this.PANNoFilter);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
+            this.MaximizeBox = false;
+            this.Name = "frmReportLotsListing";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
+            this.Text = "Report Lots";
+            this.Load += new System.EventHandler(this.frmReportLotsListing_Load);
+            this.Paint += new System.Windows.Forms.PaintEventHandler(this.frmReportLotsListing_Paint);
+            this.PANNoFilter.ResumeLayout(false);
+            this.PANNoFilter.PerformLayout();
+            this.ResumeLayout(false);
 
         }
 

@@ -1,4 +1,11 @@
-﻿namespace RogStock2025.Screens
+﻿using System;
+using System.Collections.Generic;
+using System.Drawing;
+using System.Linq;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace RogStock2025.Screens
 {
     partial class frmProductFamilyMaintenance
     {
@@ -28,143 +35,133 @@
         /// </summary>
         private void InitializeComponent()
         {
-            BTNDelete = new Button();
-            BTNUndo = new Button();
-            BTNClose = new Button();
-            BTNSave = new Button();
-            CMBSTKP_ProductFamily = new ComboBox();
-            LBLSTKP_ProductFamily = new Label();
-            BTNNew = new Button();
-            TXTSTKP_Desc = new TextBox();
-            LBLLOC_Desc = new Label();
-            SuspendLayout();
+            this.BTNDelete = new System.Windows.Forms.Button();
+            this.BTNUndo = new System.Windows.Forms.Button();
+            this.BTNClose = new System.Windows.Forms.Button();
+            this.BTNSave = new System.Windows.Forms.Button();
+            this.CMBSTKP_ProductFamily = new System.Windows.Forms.ComboBox();
+            this.LBLSTKP_ProductFamily = new System.Windows.Forms.Label();
+            this.BTNNew = new System.Windows.Forms.Button();
+            this.TXTSTKP_Desc = new System.Windows.Forms.TextBox();
+            this.LBLLOC_Desc = new System.Windows.Forms.Label();
+            this.SuspendLayout();
             // 
             // BTNDelete
             // 
-            BTNDelete.Location = new Point(298, 110);
-            BTNDelete.Margin = new Padding(4, 3, 4, 3);
-            BTNDelete.Name = "BTNDelete";
-            BTNDelete.Size = new Size(88, 27);
-            BTNDelete.TabIndex = 5;
-            BTNDelete.Text = "Delete";
-            BTNDelete.UseVisualStyleBackColor = true;
-            BTNDelete.Click += BTNDelete_Click;
+            this.BTNDelete.Location = new System.Drawing.Point(255, 95);
+            this.BTNDelete.Name = "BTNDelete";
+            this.BTNDelete.Size = new System.Drawing.Size(75, 23);
+            this.BTNDelete.TabIndex = 5;
+            this.BTNDelete.Text = "Delete";
+            this.BTNDelete.UseVisualStyleBackColor = true;
+            this.BTNDelete.Click += new System.EventHandler(this.BTNDelete_Click);
             // 
             // BTNUndo
             // 
-            BTNUndo.Location = new Point(176, 110);
-            BTNUndo.Margin = new Padding(4, 3, 4, 3);
-            BTNUndo.Name = "BTNUndo";
-            BTNUndo.Size = new Size(88, 27);
-            BTNUndo.TabIndex = 4;
-            BTNUndo.Text = "Undo";
-            BTNUndo.UseVisualStyleBackColor = true;
-            BTNUndo.Click += BTNUndo_Click;
+            this.BTNUndo.Location = new System.Drawing.Point(151, 95);
+            this.BTNUndo.Name = "BTNUndo";
+            this.BTNUndo.Size = new System.Drawing.Size(75, 23);
+            this.BTNUndo.TabIndex = 4;
+            this.BTNUndo.Text = "Undo";
+            this.BTNUndo.UseVisualStyleBackColor = true;
+            this.BTNUndo.Click += new System.EventHandler(this.BTNUndo_Click);
             // 
             // BTNClose
             // 
-            BTNClose.DialogResult = DialogResult.Cancel;
-            BTNClose.Location = new Point(485, 110);
-            BTNClose.Margin = new Padding(4, 3, 4, 3);
-            BTNClose.Name = "BTNClose";
-            BTNClose.Size = new Size(88, 27);
-            BTNClose.TabIndex = 6;
-            BTNClose.Text = "Close";
-            BTNClose.UseVisualStyleBackColor = true;
-            BTNClose.Click += BTNClose_Click;
+            this.BTNClose.DialogResult = System.Windows.Forms.DialogResult.Cancel;
+            this.BTNClose.Location = new System.Drawing.Point(416, 95);
+            this.BTNClose.Name = "BTNClose";
+            this.BTNClose.Size = new System.Drawing.Size(75, 23);
+            this.BTNClose.TabIndex = 6;
+            this.BTNClose.Text = "Close";
+            this.BTNClose.UseVisualStyleBackColor = true;
+            this.BTNClose.Click += new System.EventHandler(this.BTNClose_Click);
             // 
             // BTNSave
             // 
-            BTNSave.Location = new Point(14, 110);
-            BTNSave.Margin = new Padding(4, 3, 4, 3);
-            BTNSave.Name = "BTNSave";
-            BTNSave.Size = new Size(88, 27);
-            BTNSave.TabIndex = 3;
-            BTNSave.Text = "Save";
-            BTNSave.UseVisualStyleBackColor = true;
-            BTNSave.Click += BTNSave_Click;
+            this.BTNSave.Location = new System.Drawing.Point(12, 95);
+            this.BTNSave.Name = "BTNSave";
+            this.BTNSave.Size = new System.Drawing.Size(75, 23);
+            this.BTNSave.TabIndex = 3;
+            this.BTNSave.Text = "Save";
+            this.BTNSave.UseVisualStyleBackColor = true;
+            this.BTNSave.Click += new System.EventHandler(this.BTNSave_Click);
             // 
             // CMBSTKP_ProductFamily
             // 
-            CMBSTKP_ProductFamily.FormattingEnabled = true;
-            CMBSTKP_ProductFamily.Location = new Point(120, 14);
-            CMBSTKP_ProductFamily.Margin = new Padding(4, 3, 4, 3);
-            CMBSTKP_ProductFamily.MaxLength = 30;
-            CMBSTKP_ProductFamily.Name = "CMBSTKP_ProductFamily";
-            CMBSTKP_ProductFamily.Size = new Size(233, 23);
-            CMBSTKP_ProductFamily.TabIndex = 0;
-            CMBSTKP_ProductFamily.Tag = "1";
-            CMBSTKP_ProductFamily.SelectedValueChanged += CMBSTKP_ProductFamily_SelectedValueChanged;
-            CMBSTKP_ProductFamily.Leave += CMBSTKP_ProductFamily_Leave;
+            this.CMBSTKP_ProductFamily.FormattingEnabled = true;
+            this.CMBSTKP_ProductFamily.Location = new System.Drawing.Point(103, 12);
+            this.CMBSTKP_ProductFamily.MaxLength = 30;
+            this.CMBSTKP_ProductFamily.Name = "CMBSTKP_ProductFamily";
+            this.CMBSTKP_ProductFamily.Size = new System.Drawing.Size(200, 21);
+            this.CMBSTKP_ProductFamily.TabIndex = 0;
+            this.CMBSTKP_ProductFamily.Tag = "1";
+            this.CMBSTKP_ProductFamily.SelectedValueChanged += new System.EventHandler(this.CMBSTKP_ProductFamily_SelectedValueChanged);
+            this.CMBSTKP_ProductFamily.Leave += new System.EventHandler(this.CMBSTKP_ProductFamily_Leave);
             // 
             // LBLSTKP_ProductFamily
             // 
-            LBLSTKP_ProductFamily.AutoSize = true;
-            LBLSTKP_ProductFamily.ForeColor = Color.Red;
-            LBLSTKP_ProductFamily.Location = new Point(14, 17);
-            LBLSTKP_ProductFamily.Margin = new Padding(4, 0, 4, 0);
-            LBLSTKP_ProductFamily.Name = "LBLSTKP_ProductFamily";
-            LBLSTKP_ProductFamily.Size = new Size(90, 15);
-            LBLSTKP_ProductFamily.TabIndex = 40;
-            LBLSTKP_ProductFamily.Text = "Product Family:";
+            this.LBLSTKP_ProductFamily.AutoSize = true;
+            this.LBLSTKP_ProductFamily.ForeColor = System.Drawing.Color.Red;
+            this.LBLSTKP_ProductFamily.Location = new System.Drawing.Point(12, 15);
+            this.LBLSTKP_ProductFamily.Name = "LBLSTKP_ProductFamily";
+            this.LBLSTKP_ProductFamily.Size = new System.Drawing.Size(79, 13);
+            this.LBLSTKP_ProductFamily.TabIndex = 40;
+            this.LBLSTKP_ProductFamily.Text = "Product Family:";
             // 
             // BTNNew
             // 
-            BTNNew.Location = new Point(365, 15);
-            BTNNew.Margin = new Padding(4, 3, 4, 3);
-            BTNNew.Name = "BTNNew";
-            BTNNew.Size = new Size(46, 23);
-            BTNNew.TabIndex = 1;
-            BTNNew.Text = "New";
-            BTNNew.UseVisualStyleBackColor = true;
-            BTNNew.Click += BTNNew_Click;
+            this.BTNNew.Location = new System.Drawing.Point(313, 13);
+            this.BTNNew.Name = "BTNNew";
+            this.BTNNew.Size = new System.Drawing.Size(39, 20);
+            this.BTNNew.TabIndex = 1;
+            this.BTNNew.Text = "New";
+            this.BTNNew.UseVisualStyleBackColor = true;
+            this.BTNNew.Click += new System.EventHandler(this.BTNNew_Click);
             // 
             // TXTSTKP_Desc
             // 
-            TXTSTKP_Desc.Location = new Point(120, 45);
-            TXTSTKP_Desc.Margin = new Padding(4, 3, 4, 3);
-            TXTSTKP_Desc.MaxLength = 30;
-            TXTSTKP_Desc.Multiline = true;
-            TXTSTKP_Desc.Name = "TXTSTKP_Desc";
-            TXTSTKP_Desc.Size = new Size(430, 25);
-            TXTSTKP_Desc.TabIndex = 2;
-            TXTSTKP_Desc.Tag = "0";
+            this.TXTSTKP_Desc.Location = new System.Drawing.Point(103, 39);
+            this.TXTSTKP_Desc.MaxLength = 30;
+            this.TXTSTKP_Desc.Multiline = true;
+            this.TXTSTKP_Desc.Name = "TXTSTKP_Desc";
+            this.TXTSTKP_Desc.Size = new System.Drawing.Size(369, 22);
+            this.TXTSTKP_Desc.TabIndex = 2;
+            this.TXTSTKP_Desc.Tag = "0";
             // 
             // LBLLOC_Desc
             // 
-            LBLLOC_Desc.AutoSize = true;
-            LBLLOC_Desc.ForeColor = Color.Black;
-            LBLLOC_Desc.Location = new Point(15, 50);
-            LBLLOC_Desc.Margin = new Padding(4, 0, 4, 0);
-            LBLLOC_Desc.Name = "LBLLOC_Desc";
-            LBLLOC_Desc.Size = new Size(67, 15);
-            LBLLOC_Desc.TabIndex = 46;
-            LBLLOC_Desc.Text = "Description";
+            this.LBLLOC_Desc.AutoSize = true;
+            this.LBLLOC_Desc.ForeColor = System.Drawing.Color.Black;
+            this.LBLLOC_Desc.Location = new System.Drawing.Point(13, 43);
+            this.LBLLOC_Desc.Name = "LBLLOC_Desc";
+            this.LBLLOC_Desc.Size = new System.Drawing.Size(60, 13);
+            this.LBLLOC_Desc.TabIndex = 46;
+            this.LBLLOC_Desc.Text = "Description";
             // 
             // frmProductFamilyMaintenance
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
-            AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(589, 148);
-            Controls.Add(TXTSTKP_Desc);
-            Controls.Add(LBLLOC_Desc);
-            Controls.Add(BTNDelete);
-            Controls.Add(BTNUndo);
-            Controls.Add(BTNClose);
-            Controls.Add(BTNSave);
-            Controls.Add(CMBSTKP_ProductFamily);
-            Controls.Add(LBLSTKP_ProductFamily);
-            Controls.Add(BTNNew);
-            FormBorderStyle = FormBorderStyle.FixedSingle;
-            Margin = new Padding(4, 3, 4, 3);
-            MaximizeBox = false;
-            Name = "frmProductFamilyMaintenance";
-            StartPosition = FormStartPosition.CenterParent;
-            Text = "Stock Product Family Maintenance";
-            Load += frmProductFamilyMaintenance_Load;
-            Paint += frmProductFamilyMaintenance_Paint;
-            ResumeLayout(false);
-            PerformLayout();
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.ClientSize = new System.Drawing.Size(505, 128);
+            this.Controls.Add(this.TXTSTKP_Desc);
+            this.Controls.Add(this.LBLLOC_Desc);
+            this.Controls.Add(this.BTNDelete);
+            this.Controls.Add(this.BTNUndo);
+            this.Controls.Add(this.BTNClose);
+            this.Controls.Add(this.BTNSave);
+            this.Controls.Add(this.CMBSTKP_ProductFamily);
+            this.Controls.Add(this.LBLSTKP_ProductFamily);
+            this.Controls.Add(this.BTNNew);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
+            this.MaximizeBox = false;
+            this.Name = "frmProductFamilyMaintenance";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
+            this.Text = "Stock Product Family Maintenance";
+            this.Load += new System.EventHandler(this.frmProductFamilyMaintenance_Load);
+            this.Paint += new System.Windows.Forms.PaintEventHandler(this.frmProductFamilyMaintenance_Paint);
+            this.ResumeLayout(false);
+            this.PerformLayout();
 
         }
 

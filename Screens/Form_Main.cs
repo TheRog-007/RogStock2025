@@ -662,12 +662,6 @@ namespace RogStock2025.Screens
             */
             e.SuppressKeyPress = true;
         }
-
-        private void BTNBuy_Click(object sender, EventArgs e)
-        {
-            MessageBox.Show("click");
-        }
-
         private void TMRMenu_Tick(object sender, EventArgs e)
         {
             //swap menu show button text colour
@@ -675,15 +669,6 @@ namespace RogStock2025.Screens
             this.BTNShowHide.Refresh();
         }
 
-        private void MNUOpenWindows_ItemClicked(object sender, ToolStripItemClickedEventArgs e)
-        {
-
-        }
-
-        private void MNUOpenWindows_ItemClicked_1(object sender, ToolStripItemClickedEventArgs e)
-        {
-
-        }
 
         private void MNUCascade_Click(object sender, EventArgs e)
         {

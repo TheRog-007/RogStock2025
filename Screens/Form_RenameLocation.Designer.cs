@@ -1,4 +1,11 @@
-﻿namespace RogStock2025.Screens
+﻿using System;
+using System.Collections.Generic;
+using System.Drawing;
+using System.Linq;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace RogStock2025.Screens
 {
     partial class frmRenameLocation
     {
@@ -28,105 +35,97 @@
         /// </summary>
         private void InitializeComponent()
         {
-            CMBLOC_Location = new ComboBox();
-            LBLLOC_Location = new Label();
-            BTNClose = new Button();
-            BTNSave = new Button();
-            label1 = new Label();
-            TXTLocTo = new TextBox();
-            SuspendLayout();
+            this.CMBLOC_Location = new System.Windows.Forms.ComboBox();
+            this.LBLLOC_Location = new System.Windows.Forms.Label();
+            this.BTNClose = new System.Windows.Forms.Button();
+            this.BTNSave = new System.Windows.Forms.Button();
+            this.label1 = new System.Windows.Forms.Label();
+            this.TXTLocTo = new System.Windows.Forms.TextBox();
+            this.SuspendLayout();
             // 
             // CMBLOC_Location
             // 
-            CMBLOC_Location.FormattingEnabled = true;
-            CMBLOC_Location.Location = new Point(119, 14);
-            CMBLOC_Location.Margin = new Padding(4, 3, 4, 3);
-            CMBLOC_Location.MaxLength = 30;
-            CMBLOC_Location.Name = "CMBLOC_Location";
-            CMBLOC_Location.Size = new Size(233, 23);
-            CMBLOC_Location.TabIndex = 0;
-            CMBLOC_Location.Tag = "1";
-            CMBLOC_Location.SelectedValueChanged += CMBLOC_Location_SelectedValueChanged;
-            CMBLOC_Location.Leave += CMBLOC_Location_Leave;
+            this.CMBLOC_Location.FormattingEnabled = true;
+            this.CMBLOC_Location.Location = new System.Drawing.Point(102, 12);
+            this.CMBLOC_Location.MaxLength = 30;
+            this.CMBLOC_Location.Name = "CMBLOC_Location";
+            this.CMBLOC_Location.Size = new System.Drawing.Size(200, 21);
+            this.CMBLOC_Location.TabIndex = 0;
+            this.CMBLOC_Location.Tag = "1";
+            this.CMBLOC_Location.SelectedValueChanged += new System.EventHandler(this.CMBLOC_Location_SelectedValueChanged);
+            this.CMBLOC_Location.Leave += new System.EventHandler(this.CMBLOC_Location_Leave);
             // 
             // LBLLOC_Location
             // 
-            LBLLOC_Location.AutoSize = true;
-            LBLLOC_Location.ForeColor = Color.Red;
-            LBLLOC_Location.Location = new Point(20, 18);
-            LBLLOC_Location.Margin = new Padding(4, 0, 4, 0);
-            LBLLOC_Location.Name = "LBLLOC_Location";
-            LBLLOC_Location.Size = new Size(87, 15);
-            LBLLOC_Location.TabIndex = 46;
-            LBLLOC_Location.Text = "Location From:";
+            this.LBLLOC_Location.AutoSize = true;
+            this.LBLLOC_Location.ForeColor = System.Drawing.Color.Red;
+            this.LBLLOC_Location.Location = new System.Drawing.Point(17, 16);
+            this.LBLLOC_Location.Name = "LBLLOC_Location";
+            this.LBLLOC_Location.Size = new System.Drawing.Size(77, 13);
+            this.LBLLOC_Location.TabIndex = 46;
+            this.LBLLOC_Location.Text = "Location From:";
             // 
             // BTNClose
             // 
-            BTNClose.DialogResult = DialogResult.Cancel;
-            BTNClose.Location = new Point(349, 105);
-            BTNClose.Margin = new Padding(4, 3, 4, 3);
-            BTNClose.Name = "BTNClose";
-            BTNClose.Size = new Size(88, 27);
-            BTNClose.TabIndex = 3;
-            BTNClose.Text = "Close";
-            BTNClose.UseVisualStyleBackColor = true;
-            BTNClose.Click += BTNClose_Click;
+            this.BTNClose.DialogResult = System.Windows.Forms.DialogResult.Cancel;
+            this.BTNClose.Location = new System.Drawing.Point(299, 91);
+            this.BTNClose.Name = "BTNClose";
+            this.BTNClose.Size = new System.Drawing.Size(75, 23);
+            this.BTNClose.TabIndex = 3;
+            this.BTNClose.Text = "Close";
+            this.BTNClose.UseVisualStyleBackColor = true;
+            this.BTNClose.Click += new System.EventHandler(this.BTNClose_Click);
             // 
             // BTNSave
             // 
-            BTNSave.Location = new Point(18, 106);
-            BTNSave.Margin = new Padding(4, 3, 4, 3);
-            BTNSave.Name = "BTNSave";
-            BTNSave.Size = new Size(88, 27);
-            BTNSave.TabIndex = 2;
-            BTNSave.Text = "Save";
-            BTNSave.UseVisualStyleBackColor = true;
-            BTNSave.Click += BTNSave_Click;
+            this.BTNSave.Location = new System.Drawing.Point(15, 92);
+            this.BTNSave.Name = "BTNSave";
+            this.BTNSave.Size = new System.Drawing.Size(75, 23);
+            this.BTNSave.TabIndex = 2;
+            this.BTNSave.Text = "Save";
+            this.BTNSave.UseVisualStyleBackColor = true;
+            this.BTNSave.Click += new System.EventHandler(this.BTNSave_Click);
             // 
             // label1
             // 
-            label1.AutoSize = true;
-            label1.ForeColor = Color.Red;
-            label1.Location = new Point(20, 52);
-            label1.Margin = new Padding(4, 0, 4, 0);
-            label1.Name = "label1";
-            label1.Size = new Size(71, 15);
-            label1.TabIndex = 47;
-            label1.Text = "Location To:";
+            this.label1.AutoSize = true;
+            this.label1.ForeColor = System.Drawing.Color.Red;
+            this.label1.Location = new System.Drawing.Point(17, 45);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(67, 13);
+            this.label1.TabIndex = 47;
+            this.label1.Text = "Location To:";
             // 
             // TXTLocTo
             // 
-            TXTLocTo.Location = new Point(120, 52);
-            TXTLocTo.Margin = new Padding(4, 3, 4, 3);
-            TXTLocTo.MaxLength = 30;
-            TXTLocTo.Name = "TXTLocTo";
-            TXTLocTo.Size = new Size(231, 23);
-            TXTLocTo.TabIndex = 1;
-            TXTLocTo.Tag = "1";
-            TXTLocTo.Leave += TXTLocTo_Leave;
+            this.TXTLocTo.Location = new System.Drawing.Point(103, 45);
+            this.TXTLocTo.MaxLength = 30;
+            this.TXTLocTo.Name = "TXTLocTo";
+            this.TXTLocTo.Size = new System.Drawing.Size(199, 20);
+            this.TXTLocTo.TabIndex = 1;
+            this.TXTLocTo.Tag = "1";
             // 
             // frmRenameLocation
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
-            AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(453, 145);
-            Controls.Add(TXTLocTo);
-            Controls.Add(label1);
-            Controls.Add(CMBLOC_Location);
-            Controls.Add(LBLLOC_Location);
-            Controls.Add(BTNClose);
-            Controls.Add(BTNSave);
-            FormBorderStyle = FormBorderStyle.FixedSingle;
-            Margin = new Padding(4, 3, 4, 3);
-            MaximizeBox = false;
-            Name = "frmRenameLocation";
-            StartPosition = FormStartPosition.CenterScreen;
-            Text = "Rename Location";
-            Load += frmRenameLocation_Load;
-            Shown += frmRenameLocation_Shown;
-            Paint += frmRenameLocation_Paint;
-            ResumeLayout(false);
-            PerformLayout();
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.ClientSize = new System.Drawing.Size(388, 126);
+            this.Controls.Add(this.TXTLocTo);
+            this.Controls.Add(this.label1);
+            this.Controls.Add(this.CMBLOC_Location);
+            this.Controls.Add(this.LBLLOC_Location);
+            this.Controls.Add(this.BTNClose);
+            this.Controls.Add(this.BTNSave);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
+            this.MaximizeBox = false;
+            this.Name = "frmRenameLocation";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            this.Text = "Rename Location";
+            this.Load += new System.EventHandler(this.frmRenameLocation_Load);
+            this.Shown += new System.EventHandler(this.frmRenameLocation_Shown);
+            this.Paint += new System.Windows.Forms.PaintEventHandler(this.frmRenameLocation_Paint);
+            this.ResumeLayout(false);
+            this.PerformLayout();
 
         }
 

@@ -98,8 +98,9 @@ namespace RogStock2025.Screens
                 SQLConn.Open();
                 //get location data
                 DSTDataItems = new DataSet();
-                SQLCmd = new SqlCommand(Modules.clsTables.CNST_STR_SELECT_STOCK_ITEMS, SQLConn);
+                SQLCmd = new SqlCommand(Modules.clsTables.CNST_STR_SELECT_STOCK_ITEMS_BASIC, SQLConn);
                 DADTemp = new SqlDataAdapter(SQLCmd);
+                DADTemp.Fill(this.DSTDataItems, Modules.clsTables.CNST_STR_STOCK_ITEMS);
                 DADTemp.Fill(this.DSTDataItems, Modules.clsTables.CNST_STR_STOCK_ITEMS);
 
                 DSTDataDescription = new DataSet();

@@ -1,13 +1,12 @@
-﻿using RogStock2025.Screens;
-using System;
+﻿using System;
 using System.Collections.Generic;
-using System.Diagnostics;
-using System.Diagnostics.Eventing.Reader;
 using System.Drawing;
-using System.Net.NetworkInformation;
 using System.Reflection;
 using System.Windows.Forms;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement.Tab;
+using RogStock2025.Screens;
+using System.IO;
+using System.Linq;
+
 /*
    Created 17/02/2025 By Roger Williams
 
@@ -266,11 +265,11 @@ namespace RogStock2025.Modules
             */
 
             string[] aryTemp = null;
-            string strTemp = string.Empty;;
+            string strTemp = string.Empty; ;
             StreamReader stmRead = null;
             int intNum = 1;
 
-            strTemp = Path.GetDirectoryName(Application.ExecutablePath)+ @"\Resources\rogstock2025theme.thm";
+            strTemp = Path.GetDirectoryName(Application.ExecutablePath) + @"\Resources\rogstock2025theme.thm";
 
             //if theme file not found just tell user as does not affect application operation
             if (!File.Exists(strTemp))
@@ -284,7 +283,7 @@ namespace RogStock2025.Modules
                 intAryPos = 1;
                 //fill array with null as this procedure is called when application loads
                 //AND when theme maintenance is loaded
-                for(intNum =1; intNum != 51;intNum++)
+                for (intNum = 1; intNum != 51; intNum++)
                 {
                     aryThemeColours[intNum, 0, 0] = null;
                     aryThemeColours[0, intNum, 0] = null;
@@ -298,7 +297,7 @@ namespace RogStock2025.Modules
                 {
                     strTemp = stmRead.ReadLine();
                     //split by: ,
-                    aryTemp = strTemp.Split(",");
+                    aryTemp = strTemp.Split(',');
 
                     aryThemeColours[intAryPos, 0, 0] = aryTemp[0];
                     aryThemeColours[0, intAryPos, 0] = aryTemp[1];
@@ -319,7 +318,7 @@ namespace RogStock2025.Modules
         }
 
 
-        public static void SetTheme(Form frmWhere, string [,,] aryWithThemeColours)
+        public static void SetTheme(Form frmWhere, string[,,] aryWithThemeColours)
         {
             /*
              Modified 22/07/2025 By Roger Williams
@@ -344,12 +343,12 @@ namespace RogStock2025.Modules
                    "test" array to preview changes 
 
             */
-            
+
             List<Control> lstMainControls = frmWhere.Controls.Cast<Control>().ToList(); //gets all controls in frmWhere into a list  
             List<Control> lstTemp = new List<Control>(); //used to search list for control types this handles search results
             Dictionary<string, string> dictPropertyColours = new Dictionary<string, string>(); //used to hold control colour properties for processing
 
-           void ApplyToControl(string strWhat, string strName, string strProperty, string strColour, Form frmFrom, Control ctlFrom)
+            void ApplyToControl(string strWhat, string strName, string strProperty, string strColour, Form frmFrom, Control ctlFrom)
             {
                 /*
                   Modified 21/07/2025 By Roger Williams
@@ -401,7 +400,7 @@ namespace RogStock2025.Modules
                         {
                             ((DataGridView)frmFrom.Controls[strName]).BackgroundColor = clrSelectedColour;
                         }
-                        
+
                         if (strProperty == "GridColor")
                         {
                             ((DataGridView)frmFrom.Controls[strName]).GridColor = clrSelectedColour;
@@ -418,7 +417,7 @@ namespace RogStock2025.Modules
                         }
 
                         break;
-                     case "Form":
+                    case "Form":
                         if (strProperty == "BackColor")
                         {
                             frmFrom.BackColor = clrSelectedColour;
@@ -543,7 +542,7 @@ namespace RogStock2025.Modules
 
                 while (aryWithThemeColours[intNum, 0, 0] != null)
                 {
-                    while (aryWithThemeColours[intNum, 0, 0] == strControlType) 
+                    while (aryWithThemeColours[intNum, 0, 0] == strControlType)
                     {
                         //add property and colour 
                         dictPropertyColours.Add(aryWithThemeColours[0, intNum, 0], aryWithThemeColours[0, 0, intNum]);
@@ -551,10 +550,10 @@ namespace RogStock2025.Modules
                     }
 
                     intNum++;
-                 }
+                }
             }
             //************end of sub funcs************
-   
+
             //if not theme for strange reason just exit
             if (aryThemeColours.Length == 0)
             {
@@ -571,7 +570,7 @@ namespace RogStock2025.Modules
             foreach (Control ctlMain in lstMainControls)
             {
                 //see if child control i.e. a container e.g. panel
-                switch (ctlMain.GetType().Name) 
+                switch (ctlMain.GetType().Name)
                 {
                     case "DataGridView":
                         GetFromArray(ctlMain.GetType().Name);
@@ -648,7 +647,7 @@ namespace RogStock2025.Modules
 
                             foreach (var elTemp in dictPropertyColours)
                             {
-                               ApplyToControl(ctlTemp.GetType().Name, ctlTemp.Name, elTemp.Key, elTemp.Value, null, ctlMain);
+                                ApplyToControl(ctlTemp.GetType().Name, ctlTemp.Name, elTemp.Key, elTemp.Value, null, ctlMain);
                             }
                         }
                         break;
@@ -686,7 +685,7 @@ namespace RogStock2025.Modules
 
                             //check if has child controls i.e. tabpage
                             if (ctlTemp.HasChildren)
-                            { 
+                            {
                                 foreach (Control ctlChild in ctlTemp.Controls)
                                 {
                                     GetFromArray(ctlChild.GetType().Name);
@@ -748,22 +747,22 @@ namespace RogStock2025.Modules
             Panel PANTemp = null;
             object objTemp = null;
             int intNum = 0;
-           
+
             aryTemp = frmMainForm.Controls.Find(CNST_STR_OPENFORMSCONTROL, true);
-    
+
             foreach (Control ctlTemp in aryTemp)
             {
                 if (ctlTemp != null)
                 {
                     //get MNUWindows
-                    objTemp = ((MenuStrip)ctlTemp).Items[0]; 
+                    objTemp = ((MenuStrip)ctlTemp).Items[0];
                     MNUWindows = (ToolStripMenuItem)objTemp;
                     MNUWindows.DropDownItems.Remove(MNUWindows.DropDownItems[strText]);
                     intNum = MNUWindows.DropDownItems.Count;
                 }
             }
 
-            if (intNum == 0) 
+            if (intNum == 0)
             {
                 //hide arrange menu
                 PANTemp = (Panel)frmMainForm.Controls["PANMenu"];
@@ -798,13 +797,13 @@ namespace RogStock2025.Modules
             object objTemp = null;
 
             aryTemp = frmMainForm.Controls.Find(CNST_STR_OPENFORMSCONTROL, true);
-         
+
             foreach (Control ctlTemp in aryTemp)
             {
                 if (ctlTemp != null)
                 {
                     //get MNUWindows
-                    objTemp = ((MenuStrip)ctlTemp).Items[0]; 
+                    objTemp = ((MenuStrip)ctlTemp).Items[0];
                     MNUWindows = (ToolStripMenuItem)objTemp;
 
                     //make sure not adding duplicate
@@ -875,7 +874,7 @@ namespace RogStock2025.Modules
 
             while (aryUserMenuItems[intNum, 0, 0, 0] != null)
             {
-                if (aryUserMenuItems[0,intNum,0,0] == "Form" && aryUserMenuItems[intNum, 0, 0, 0] == strArea)
+                if (aryUserMenuItems[0, intNum, 0, 0] == "Form" && aryUserMenuItems[intNum, 0, 0, 0] == strArea)
                 {
                     blnOk = true;
                     break;
@@ -962,7 +961,7 @@ namespace RogStock2025.Modules
                opens form adds to open forms combobox sets as MDI child
 
             */
-       
+
             Form frmTemp = null;
             Button BTNTemp = null;
             string strTemp = String.Empty;
@@ -1002,9 +1001,9 @@ namespace RogStock2025.Modules
                     {
                         //get JUST the form name
                         strTemp = formType.Name.ToString();
-                    
+
                         if (strTemp == strWhat)
-                        { 
+                        {
                             //create form object from formType 
                             frmTemp = (Form)Activator.CreateInstance(formType);
                             break;
@@ -1066,9 +1065,9 @@ namespace RogStock2025.Modules
 
             List<string> lstNodes = new List<string>();
 
-            void CheckAllChildren(TreeNode ndeNewParent)
+            void CheckAllChildren(TreeNode ndeNewParentCur)
             {
-                foreach (TreeNode ndeTemp in ndeNewParent.Nodes)
+                foreach (TreeNode ndeTemp in ndeNewParentCur.Nodes)
                 {
 
                     if (ndeTemp.Tag != null)
@@ -1101,11 +1100,11 @@ namespace RogStock2025.Modules
 
             */
 
-            List<string> lstTemp= new List<string>();
+            List<string> lstTemp = new List<string>();
 
-            void CheckAllChildren(TreeNode ndeParent)
+            void CheckAllChildren(TreeNode ndeParentCur)
             {
-                foreach (TreeNode ndeTemp in ndeParent.Nodes)
+                foreach (TreeNode ndeTemp in ndeParentCur.Nodes)
                 {
 
                     if (ndeTemp.Tag != null)
@@ -1156,26 +1155,26 @@ namespace RogStock2025.Modules
                     }
                     else
                     {
-                            //now check if all child nodes checked if so checks parent
-                            ndeGroup = ndeType;
-                            intNum = 0;
+                        //now check if all child nodes checked if so checks parent
+                        ndeGroup = ndeType;
+                        intNum = 0;
 
-                            foreach (TreeNode ndeChild in ndeType.Nodes)
+                        foreach (TreeNode ndeChild in ndeType.Nodes)
+                        {
+                            if (ndeChild.Tag != null)
                             {
-                                if (ndeChild.Tag != null)
+                                if (ndeChild.Checked)
                                 {
-                                    if (ndeChild.Checked)
-                                    {
-                                        intNum++;
-                                    }
+                                    intNum++;
                                 }
                             }
+                        }
 
-                            if (intNum == ndeGroup.Nodes.Count)
-                            {
-                                //check parent i.e. type e.g. Form
-                                ndeGroup.Checked = true;
-                            }
+                        if (intNum == ndeGroup.Nodes.Count)
+                        {
+                            //check parent i.e. type e.g. Form
+                            ndeGroup.Checked = true;
+                        }
                     }
                 }
             }
@@ -1251,7 +1250,7 @@ namespace RogStock2025.Modules
                 {
                     //first check if top level (type) is checked if so check all children
                     ndeType.Checked = false;
-                    
+
                     //now uncheck if all child nodes
                     foreach (TreeNode ndeChild in ndeType.Nodes)
                     {
@@ -1302,26 +1301,26 @@ namespace RogStock2025.Modules
             int intNum = 0;
             TreeNode ndeGroup = null;
 
-                //now check if all child nodes checked if so checks parent
-                ndeGroup = ndeParent.Parent;
-                intNum = 0;
+            //now check if all child nodes checked if so checks parent
+            ndeGroup = ndeParent.Parent;
+            intNum = 0;
 
-                foreach (TreeNode ndeChild in ndeParent.Parent.Nodes)
+            foreach (TreeNode ndeChild in ndeParent.Parent.Nodes)
+            {
+                if (ndeChild.Tag != null)
                 {
-                    if (ndeChild.Tag != null)
+                    if (ndeChild.Checked)
                     {
-                        if (ndeChild.Checked)
-                        {
-                            intNum++;
-                        }
+                        intNum++;
                     }
                 }
+            }
 
-                if (intNum == ndeGroup.Nodes.Count)
-                {
-                    //check parent i.e. type e.g. Form
-                    ndeGroup.Checked = true;
-                }
+            if (intNum == ndeGroup.Nodes.Count)
+            {
+                //check parent i.e. type e.g. Form
+                ndeGroup.Checked = true;
+            }
         }
 
         public static void UnCheckGroup(TreeNode ndeParent)
@@ -1361,14 +1360,14 @@ namespace RogStock2025.Modules
 
             */
 
-            void CheckAllChildren(TreeNode ndeParent)
+            void CheckAllChildren(TreeNode ndeParentCur)
             {
                 TreeNode ndeCurChild = null;
 
-                foreach (TreeNode ndeArea in ndeParent.Nodes)
+                foreach (TreeNode ndeArea in ndeParentCur.Nodes)
                 {
                     if (ndeArea.Nodes.Count != 0)
-                    { 
+                    {
                         foreach (TreeNode ndeType in ndeArea.Nodes)
                         {
                             foreach (TreeNode ndeChild in ndeType.Nodes)
@@ -1385,7 +1384,7 @@ namespace RogStock2025.Modules
                             }
                         }
                     }
-                  else
+                    else
                     {
                         if (ndeArea.Text == strValue)
                         {
@@ -1394,7 +1393,7 @@ namespace RogStock2025.Modules
                     }
 
 
-                 }
+                }
             }
 
             CheckAllChildren(ndeParent);
@@ -1415,9 +1414,9 @@ namespace RogStock2025.Modules
 
             bool blnFound = false;
 
-            void CheckAllChildren(TreeNode ndeNewParent)
+            void CheckAllChildren(TreeNode ndeNewParentCur)
             {
-                foreach (TreeNode ndeTemp in ndeNewParent.Nodes)
+                foreach (TreeNode ndeTemp in ndeNewParentCur.Nodes)
                 {
 
                     if (ndeTemp.Tag != null)
@@ -1449,7 +1448,7 @@ namespace RogStock2025.Modules
 
             */
             void ResetAllChildren(TreeNode ndeNewParent)
-            { 
+            {
                 foreach (TreeNode ndeTemp in ndeNewParent.Nodes)
                 {
 
@@ -1527,7 +1526,7 @@ namespace RogStock2025.Modules
 
 
             int intNum = 0;
- 
+
             foreach (Control ctlTemp in frmTemp.Controls)
             {
                 if (ctlTemp is TabControl)
@@ -1543,7 +1542,7 @@ namespace RogStock2025.Modules
                                 {
                                     if (ctlTemp2 is ComboBox || ctlTemp2 is TextBox)
                                     {
-                                        ctlTemp2.Text = string.Empty;;
+                                        ctlTemp2.Text = string.Empty; ;
                                     }
                                     if (ctlTemp2 is CheckBox)
                                     {
@@ -1586,7 +1585,7 @@ namespace RogStock2025.Modules
                             {
                                 if (ctlTemp2 is ComboBox || ctlTemp2 is TextBox)
                                 {
-                                    ctlTemp2.Text = string.Empty;;
+                                    ctlTemp2.Text = string.Empty; ;
                                 }
                                 if (ctlTemp2 is CheckBox)
                                 {
@@ -1620,10 +1619,10 @@ namespace RogStock2025.Modules
                 try
                 {
                     if (ctlTemp.Name != strIgnore)
-                    { 
+                    {
                         if (ctlTemp is ComboBox || ctlTemp is TextBox)
                         {
-                            ctlTemp.Text = string.Empty;;
+                            ctlTemp.Text = string.Empty; ;
                         }
                         if (ctlTemp is CheckBox)
                         {
@@ -1691,20 +1690,20 @@ namespace RogStock2025.Modules
         }
         public static bool ValidateRequiredFields(Form frmTemp)
         {
-        /*
-         Created 17/02/2025 By Roger Williams
+            /*
+             Created 17/02/2025 By Roger Williams
 
-         Validates form required fields populated - uses tag if 1 required field
+             Validates form required fields populated - uses tag if 1 required field
 
-         VARS
+             VARS
 
-         frmTemp        - form to validate
+             frmTemp        - form to validate
 
-         returns true if ok
+             returns true if ok
 
-        */
+            */
             List<string> lstErrors = new List<string>();
-            string strTemp = string.Empty;;
+            string strTemp = string.Empty; ;
             int intNum = 0;
 
             foreach (Control ctlTemp in frmTemp.Controls)
@@ -1799,14 +1798,14 @@ namespace RogStock2025.Modules
 
             if (lstErrors.Count != 0)
             {
-              strTemp = string.Empty;;
-              //create messagebox to user showing missing required fields
-              for (intNum = 0; intNum != lstErrors.Count; intNum++)
-              {
-                  strTemp = strTemp + lstErrors[intNum].ToString() + "\n";
-              }
+                strTemp = string.Empty; ;
+                //create messagebox to user showing missing required fields
+                for (intNum = 0; intNum != lstErrors.Count; intNum++)
+                {
+                    strTemp = strTemp + lstErrors[intNum].ToString() + "\n";
+                }
 
-              MessageBox.Show("These Fields Are Missing Required Data:\n\n" + strTemp, "Required Data Missing", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                MessageBox.Show("These Fields Are Missing Required Data:\n\n" + strTemp, "Required Data Missing", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
                 return false;
             }
             else
@@ -1817,4 +1816,4 @@ namespace RogStock2025.Modules
 
         //class end
     }
-    }
+}

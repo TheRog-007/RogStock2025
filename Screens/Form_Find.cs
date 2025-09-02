@@ -438,14 +438,14 @@ namespace RogStock2025.Screens
 
                 string strTemp = Modules.clsTables.GetPrimaryField(SQLRead["FFR_TableName"].ToString()); //get primary key
                 int intNum = 1;
-                bool blnOk = false;
+                bool blnOk1 = false;
 
                 for (intNum = 1; intNum != 6; intNum++)
                 {
                     if (this.Controls["PANField" + intNum.ToString()].Enabled)
                     {
                         //set ok
-                        blnOk= true;
+                        blnOk1= true;
                         //add field name
                         strFields += ((Label)this.Controls["PANField" + intNum.ToString()].Controls["LBLField" + intNum.ToString()]).Tag + " AS [" +
                                      ((Label)this.Controls["PANField" + intNum.ToString()].Controls["LBLField" + intNum.ToString()]).Text + "], ";
@@ -462,7 +462,7 @@ namespace RogStock2025.Screens
                                 ((Label)this.Controls["PANField1"].Controls["LBLField1"]).Text + "], " +  strFields;
                 }
 
-                return blnOk;
+                return blnOk1;
             }
 
 

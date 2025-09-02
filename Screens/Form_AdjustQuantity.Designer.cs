@@ -1,4 +1,11 @@
-﻿namespace RogStock2025.Screens
+﻿using System;
+using System.Collections.Generic;
+using System.Drawing;
+using System.Linq;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace RogStock2025.Screens
 {
     partial class frmAdjustQuantity
     {
@@ -28,193 +35,180 @@
         /// </summary>
         private void InitializeComponent()
         {
-            BTNUndo = new Button();
-            CMBSTKI_ItemID = new ComboBox();
-            LBLSTKI_ItemID = new Label();
-            BTNClose = new Button();
-            BTNSave = new Button();
-            LBLLOC_Name = new Label();
-            TXTHidden = new TextBox();
-            DGVLocations = new DataGridView();
-            DGVLots = new DataGridView();
-            label1 = new Label();
-            LBLSTKD_Desc = new Label();
-            BTNFind = new Button();
-            ((System.ComponentModel.ISupportInitialize)DGVLocations).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)DGVLots).BeginInit();
-            SuspendLayout();
+            this.BTNUndo = new System.Windows.Forms.Button();
+            this.CMBSTKI_ItemID = new System.Windows.Forms.ComboBox();
+            this.LBLSTKI_ItemID = new System.Windows.Forms.Label();
+            this.BTNClose = new System.Windows.Forms.Button();
+            this.BTNSave = new System.Windows.Forms.Button();
+            this.LBLLOC_Name = new System.Windows.Forms.Label();
+            this.TXTHidden = new System.Windows.Forms.TextBox();
+            this.DGVLocations = new System.Windows.Forms.DataGridView();
+            this.DGVLots = new System.Windows.Forms.DataGridView();
+            this.label1 = new System.Windows.Forms.Label();
+            this.LBLSTKD_Desc = new System.Windows.Forms.Label();
+            this.BTNFind = new System.Windows.Forms.Button();
+            ((System.ComponentModel.ISupportInitialize)(this.DGVLocations)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.DGVLots)).BeginInit();
+            this.SuspendLayout();
             // 
             // BTNUndo
             // 
-            BTNUndo.Location = new Point(215, 549);
-            BTNUndo.Margin = new Padding(4, 3, 4, 3);
-            BTNUndo.Name = "BTNUndo";
-            BTNUndo.Size = new Size(88, 27);
-            BTNUndo.TabIndex = 4;
-            BTNUndo.Text = "Undo";
-            BTNUndo.UseVisualStyleBackColor = true;
-            BTNUndo.Click += BTNUndo_Click;
+            this.BTNUndo.Location = new System.Drawing.Point(184, 476);
+            this.BTNUndo.Name = "BTNUndo";
+            this.BTNUndo.Size = new System.Drawing.Size(75, 23);
+            this.BTNUndo.TabIndex = 4;
+            this.BTNUndo.Text = "Undo";
+            this.BTNUndo.UseVisualStyleBackColor = true;
+            this.BTNUndo.Click += new System.EventHandler(this.BTNUndo_Click);
             // 
             // CMBSTKI_ItemID
             // 
-            CMBSTKI_ItemID.FormattingEnabled = true;
-            CMBSTKI_ItemID.Location = new Point(93, 14);
-            CMBSTKI_ItemID.Margin = new Padding(4, 3, 4, 3);
-            CMBSTKI_ItemID.MaxLength = 50;
-            CMBSTKI_ItemID.Name = "CMBSTKI_ItemID";
-            CMBSTKI_ItemID.Size = new Size(354, 23);
-            CMBSTKI_ItemID.TabIndex = 0;
-            CMBSTKI_ItemID.Tag = "1";
-            CMBSTKI_ItemID.SelectedValueChanged += CMBSTKI_ItemID_SelectedValueChanged;
-            CMBSTKI_ItemID.Leave += CMBSTKI_ItemID_Leave;
+            this.CMBSTKI_ItemID.FormattingEnabled = true;
+            this.CMBSTKI_ItemID.Location = new System.Drawing.Point(80, 12);
+            this.CMBSTKI_ItemID.MaxLength = 50;
+            this.CMBSTKI_ItemID.Name = "CMBSTKI_ItemID";
+            this.CMBSTKI_ItemID.Size = new System.Drawing.Size(304, 21);
+            this.CMBSTKI_ItemID.TabIndex = 0;
+            this.CMBSTKI_ItemID.Tag = "1";
+            this.CMBSTKI_ItemID.SelectedValueChanged += new System.EventHandler(this.CMBSTKI_ItemID_SelectedValueChanged);
+            this.CMBSTKI_ItemID.Leave += new System.EventHandler(this.CMBSTKI_ItemID_Leave);
             // 
             // LBLSTKI_ItemID
             // 
-            LBLSTKI_ItemID.AutoSize = true;
-            LBLSTKI_ItemID.ForeColor = Color.Red;
-            LBLSTKI_ItemID.Location = new Point(10, 17);
-            LBLSTKI_ItemID.Margin = new Padding(4, 0, 4, 0);
-            LBLSTKI_ItemID.Name = "LBLSTKI_ItemID";
-            LBLSTKI_ItemID.Size = new Size(45, 15);
-            LBLSTKI_ItemID.TabIndex = 15;
-            LBLSTKI_ItemID.Text = "Item ID";
+            this.LBLSTKI_ItemID.AutoSize = true;
+            this.LBLSTKI_ItemID.ForeColor = System.Drawing.Color.Red;
+            this.LBLSTKI_ItemID.Location = new System.Drawing.Point(9, 15);
+            this.LBLSTKI_ItemID.Name = "LBLSTKI_ItemID";
+            this.LBLSTKI_ItemID.Size = new System.Drawing.Size(41, 13);
+            this.LBLSTKI_ItemID.TabIndex = 15;
+            this.LBLSTKI_ItemID.Text = "Item ID";
             // 
             // BTNClose
             // 
-            BTNClose.Location = new Point(757, 548);
-            BTNClose.Margin = new Padding(4, 3, 4, 3);
-            BTNClose.Name = "BTNClose";
-            BTNClose.Size = new Size(88, 27);
-            BTNClose.TabIndex = 5;
-            BTNClose.Text = "Close";
-            BTNClose.UseVisualStyleBackColor = true;
-            BTNClose.Click += BTNClose_Click;
+            this.BTNClose.Location = new System.Drawing.Point(649, 475);
+            this.BTNClose.Name = "BTNClose";
+            this.BTNClose.Size = new System.Drawing.Size(75, 23);
+            this.BTNClose.TabIndex = 5;
+            this.BTNClose.Text = "Close";
+            this.BTNClose.UseVisualStyleBackColor = true;
+            this.BTNClose.Click += new System.EventHandler(this.BTNSave_Click);
             // 
             // BTNSave
             // 
-            BTNSave.Location = new Point(15, 549);
-            BTNSave.Margin = new Padding(4, 3, 4, 3);
-            BTNSave.Name = "BTNSave";
-            BTNSave.Size = new Size(88, 27);
-            BTNSave.TabIndex = 3;
-            BTNSave.Text = "Save";
-            BTNSave.UseVisualStyleBackColor = true;
-            BTNSave.Click += BTNSave_Click;
+            this.BTNSave.Location = new System.Drawing.Point(13, 476);
+            this.BTNSave.Name = "BTNSave";
+            this.BTNSave.Size = new System.Drawing.Size(75, 23);
+            this.BTNSave.TabIndex = 3;
+            this.BTNSave.Text = "Save";
+            this.BTNSave.UseVisualStyleBackColor = true;
+            this.BTNSave.Click += new System.EventHandler(this.BTNSave_Click);
             // 
             // LBLLOC_Name
             // 
-            LBLLOC_Name.AutoSize = true;
-            LBLLOC_Name.ForeColor = Color.Red;
-            LBLLOC_Name.Location = new Point(9, 84);
-            LBLLOC_Name.Margin = new Padding(4, 0, 4, 0);
-            LBLLOC_Name.Name = "LBLLOC_Name";
-            LBLLOC_Name.Size = new Size(61, 15);
-            LBLLOC_Name.TabIndex = 51;
-            LBLLOC_Name.Text = "Locations:";
+            this.LBLLOC_Name.AutoSize = true;
+            this.LBLLOC_Name.ForeColor = System.Drawing.Color.Red;
+            this.LBLLOC_Name.Location = new System.Drawing.Point(8, 73);
+            this.LBLLOC_Name.Name = "LBLLOC_Name";
+            this.LBLLOC_Name.Size = new System.Drawing.Size(56, 13);
+            this.LBLLOC_Name.TabIndex = 51;
+            this.LBLLOC_Name.Text = "Locations:";
             // 
             // TXTHidden
             // 
-            TXTHidden.BackColor = SystemColors.Control;
-            TXTHidden.BorderStyle = BorderStyle.None;
-            TXTHidden.ForeColor = SystemColors.Control;
-            TXTHidden.Location = new Point(0, 0);
-            TXTHidden.Margin = new Padding(4, 3, 4, 3);
-            TXTHidden.Name = "TXTHidden";
-            TXTHidden.Size = new Size(0, 16);
-            TXTHidden.TabIndex = 52;
-            TXTHidden.TabStop = false;
+            this.TXTHidden.BackColor = System.Drawing.SystemColors.Control;
+            this.TXTHidden.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.TXTHidden.ForeColor = System.Drawing.SystemColors.Control;
+            this.TXTHidden.Location = new System.Drawing.Point(0, 0);
+            this.TXTHidden.Name = "TXTHidden";
+            this.TXTHidden.Size = new System.Drawing.Size(0, 13);
+            this.TXTHidden.TabIndex = 52;
+            this.TXTHidden.TabStop = false;
             // 
             // DGVLocations
             // 
-            DGVLocations.AllowUserToAddRows = false;
-            DGVLocations.AllowUserToDeleteRows = false;
-            DGVLocations.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            DGVLocations.EnableHeadersVisualStyles = false;
-            DGVLocations.Location = new Point(14, 114);
-            DGVLocations.Margin = new Padding(4, 3, 4, 3);
-            DGVLocations.MultiSelect = false;
-            DGVLocations.Name = "DGVLocations";
-            DGVLocations.Size = new Size(842, 173);
-            DGVLocations.TabIndex = 1;
-            DGVLocations.CellFormatting += DGVLocations_CellFormatting;
-            DGVLocations.Click += DGVLocations_Click;
+            this.DGVLocations.AllowUserToAddRows = false;
+            this.DGVLocations.AllowUserToDeleteRows = false;
+            this.DGVLocations.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.DGVLocations.EnableHeadersVisualStyles = false;
+            this.DGVLocations.Location = new System.Drawing.Point(12, 99);
+            this.DGVLocations.MultiSelect = false;
+            this.DGVLocations.Name = "DGVLocations";
+            this.DGVLocations.Size = new System.Drawing.Size(722, 150);
+            this.DGVLocations.TabIndex = 1;
+            this.DGVLocations.CellFormatting += new System.Windows.Forms.DataGridViewCellFormattingEventHandler(this.DGVLocations_CellFormatting);
+            this.DGVLocations.Click += new System.EventHandler(this.DGVLocations_Click);
             // 
             // DGVLots
             // 
-            DGVLots.AllowUserToAddRows = false;
-            DGVLots.AllowUserToDeleteRows = false;
-            DGVLots.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            DGVLots.EnableHeadersVisualStyles = false;
-            DGVLots.Location = new Point(13, 347);
-            DGVLots.Margin = new Padding(4, 3, 4, 3);
-            DGVLots.MultiSelect = false;
-            DGVLots.Name = "DGVLots";
-            DGVLots.Size = new Size(842, 173);
-            DGVLots.TabIndex = 2;
-            DGVLots.CellFormatting += DGVLots_CellFormatting;
+            this.DGVLots.AllowUserToAddRows = false;
+            this.DGVLots.AllowUserToDeleteRows = false;
+            this.DGVLots.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.DGVLots.EnableHeadersVisualStyles = false;
+            this.DGVLots.Location = new System.Drawing.Point(11, 301);
+            this.DGVLots.MultiSelect = false;
+            this.DGVLots.Name = "DGVLots";
+            this.DGVLots.Size = new System.Drawing.Size(722, 150);
+            this.DGVLots.TabIndex = 2;
+            this.DGVLots.CellFormatting += new System.Windows.Forms.DataGridViewCellFormattingEventHandler(this.DGVLots_CellFormatting);
             // 
             // label1
             // 
-            label1.AutoSize = true;
-            label1.ForeColor = Color.Red;
-            label1.Location = new Point(8, 317);
-            label1.Margin = new Padding(4, 0, 4, 0);
-            label1.Name = "label1";
-            label1.Size = new Size(32, 15);
-            label1.TabIndex = 54;
-            label1.Text = "Lots:";
+            this.label1.AutoSize = true;
+            this.label1.ForeColor = System.Drawing.Color.Red;
+            this.label1.Location = new System.Drawing.Point(7, 275);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(30, 13);
+            this.label1.TabIndex = 54;
+            this.label1.Text = "Lots:";
             // 
             // LBLSTKD_Desc
             // 
-            LBLSTKD_Desc.AutoSize = true;
-            LBLSTKD_Desc.Font = new Font("Microsoft Sans Serif", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            LBLSTKD_Desc.Location = new Point(13, 47);
-            LBLSTKD_Desc.Margin = new Padding(4, 0, 4, 0);
-            LBLSTKD_Desc.Name = "LBLSTKD_Desc";
-            LBLSTKD_Desc.Size = new Size(0, 17);
-            LBLSTKD_Desc.TabIndex = 56;
+            this.LBLSTKD_Desc.AutoSize = true;
+            this.LBLSTKD_Desc.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.LBLSTKD_Desc.Location = new System.Drawing.Point(11, 41);
+            this.LBLSTKD_Desc.Name = "LBLSTKD_Desc";
+            this.LBLSTKD_Desc.Size = new System.Drawing.Size(0, 17);
+            this.LBLSTKD_Desc.TabIndex = 56;
             // 
             // BTNFind
             // 
-            BTNFind.Location = new Point(461, 13);
-            BTNFind.Margin = new Padding(4, 3, 4, 3);
-            BTNFind.Name = "BTNFind";
-            BTNFind.Size = new Size(46, 23);
-            BTNFind.TabIndex = 74;
-            BTNFind.Text = "Find";
-            BTNFind.UseVisualStyleBackColor = true;
-            BTNFind.Click += BTNFind_Click;
+            this.BTNFind.Location = new System.Drawing.Point(395, 11);
+            this.BTNFind.Name = "BTNFind";
+            this.BTNFind.Size = new System.Drawing.Size(39, 20);
+            this.BTNFind.TabIndex = 74;
+            this.BTNFind.Text = "Find";
+            this.BTNFind.UseVisualStyleBackColor = true;
+            this.BTNFind.Click += new System.EventHandler(this.BTNFind_Click);
             // 
             // frmAdjustQuantity
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
-            AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(866, 584);
-            Controls.Add(BTNFind);
-            Controls.Add(LBLSTKD_Desc);
-            Controls.Add(DGVLots);
-            Controls.Add(label1);
-            Controls.Add(DGVLocations);
-            Controls.Add(TXTHidden);
-            Controls.Add(LBLLOC_Name);
-            Controls.Add(BTNUndo);
-            Controls.Add(CMBSTKI_ItemID);
-            Controls.Add(LBLSTKI_ItemID);
-            Controls.Add(BTNClose);
-            Controls.Add(BTNSave);
-            FormBorderStyle = FormBorderStyle.FixedSingle;
-            Margin = new Padding(4, 3, 4, 3);
-            MaximizeBox = false;
-            Name = "frmAdjustQuantity";
-            StartPosition = FormStartPosition.CenterScreen;
-            Text = "Adjust Quantity";
-            Load += frmAdjustQuantity_Load;
-            Shown += frmAdjustQuantity_Shown;
-            Paint += frmAdjustQuantity_Paint;
-            ((System.ComponentModel.ISupportInitialize)DGVLocations).EndInit();
-            ((System.ComponentModel.ISupportInitialize)DGVLots).EndInit();
-            ResumeLayout(false);
-            PerformLayout();
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.ClientSize = new System.Drawing.Size(742, 506);
+            this.Controls.Add(this.BTNFind);
+            this.Controls.Add(this.LBLSTKD_Desc);
+            this.Controls.Add(this.DGVLots);
+            this.Controls.Add(this.label1);
+            this.Controls.Add(this.DGVLocations);
+            this.Controls.Add(this.TXTHidden);
+            this.Controls.Add(this.LBLLOC_Name);
+            this.Controls.Add(this.BTNUndo);
+            this.Controls.Add(this.CMBSTKI_ItemID);
+            this.Controls.Add(this.LBLSTKI_ItemID);
+            this.Controls.Add(this.BTNClose);
+            this.Controls.Add(this.BTNSave);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
+            this.MaximizeBox = false;
+            this.Name = "frmAdjustQuantity";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            this.Text = "Adjust Quantity";
+            this.Load += new System.EventHandler(this.frmAdjustQuantity_Load);
+            this.Shown += new System.EventHandler(this.frmAdjustQuantity_Shown);
+            this.Paint += new System.Windows.Forms.PaintEventHandler(this.frmAdjustQuantity_Paint);
+            ((System.ComponentModel.ISupportInitialize)(this.DGVLocations)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.DGVLots)).EndInit();
+            this.ResumeLayout(false);
+            this.PerformLayout();
 
         }
 

@@ -1,6 +1,4 @@
-﻿using Microsoft.Data.SqlClient;
-using Microsoft.Data.SqlTypes;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Diagnostics.Eventing.Reader;
@@ -14,7 +12,10 @@ using System.Security.Cryptography.X509Certificates;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using Microsoft.Data.SqlClient;
+using Microsoft.Data.SqlTypes;
 using static System.Net.Mime.MediaTypeNames;
+
 //using static System.Runtime.InteropServices.JavaScript.JSType;
 //using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
@@ -27,7 +28,7 @@ namespace RogStock2025.Modules
         public static Dictionary<int, string> dicSQLErrors = new Dictionary<int, string>();
 
         //find screen comparison operators
-        public static List<string> lstFindOperators = new List<string> {"=", "<", ">", "<>", "LIKE"};
+        public static List<string> lstFindOperators = new List<string> { "=", "<", ">", "<>", "LIKE" };
 
         //data source = server name
         public static readonly string CNST_STR_ODBC = "Data Source=DESKTOP-694Q8HR;Initial Catalog=RogStock;Persist Security Info=True;User ID=sa;Password=RogSQLServer1;TrustServerCertificate=true";
@@ -37,18 +38,32 @@ namespace RogStock2025.Modules
         public static readonly string CNST_STR_OPERATION_ADJUST = "adjusted";
         public static readonly string CNST_STR_OPERATION_DELETE = "deleted";
         public static readonly string CNST_STR_OPERATION_RENAME = "locationrenamed";
-        //report names
-        public static readonly string CNST_STR_REPORT_UOM = "C:\\projects\\VisualStudio\\Csharp\\RogStock2025\\RogStock_Reports\\rptUOM.rdl";
-        public static readonly string CNST_STR_REPORT_PRODUCTFAMILY = "C:\\projects\\VisualStudio\\Csharp\\RogStock2025\\RogStock_Reports\\rptProductFamily.rdl";
-        public static readonly string CNST_STR_REPORT_LOCATIONS = "C:\\projects\\VisualStudio\\Csharp\\RogStock2025\\RogStock_Reports\\rptLocations.rdl";
-        public static readonly string CNST_STR_REPORT_LOTS = "C:\\projects\\VisualStudio\\Csharp\\RogStock2025\\RogStock_Reports\\rptLots.rdl";
-        public static readonly string CNST_STR_REPORT_LOCTRN = "C:\\projects\\VisualStudio\\Csharp\\RogStock2025\\RogStock_Reports\\rptLocTRN.rdl";
-        public static readonly string CNST_STR_REPORT_LOTTRN = "C:\\projects\\VisualStudio\\Csharp\\RogStock2025\\RogStock_Reports\\rptLotTRN.rdl";
 
-        public static readonly string CNST_STR_REPORT_STOCKITEMS_NOFILTER = "C:\\projects\\VisualStudio\\Csharp\\RogStock2025\\RogStock_Reports\\rptStockItems_NoSort.rdl";
-        public static readonly string CNST_STR_REPORT_STOCKITEMS_UOM = "C:\\projects\\VisualStudio\\Csharp\\RogStock2025\\RogStock_Reports\\rptStockItems_UOM.rdl";
-        public static readonly string CNST_STR_REPORT_STOCKITEMS_PRODUCTFAMILY = "C:\\projects\\VisualStudio\\Csharp\\RogStock2025\\RogStock_Reports\\rptStockItems_ProductFamily.rdl";
-        public static readonly string CNST_STR_REPORT_STOCKITEMS_LOCLOT = "C:\\projects\\VisualStudio\\Csharp\\RogStock2025\\RogStock_Reports\\rptStockItems_LocLot.rdl";
+        //rogstock2025 installation folder - this is where the reports are stored!
+        public static readonly string CNST_STR_INSTALLATIONPATH = "C:\\RogStock2025";
+        public static readonly string CNST_STR_REPORTSPATH = CNST_STR_INSTALLATIONPATH + "\\Reports";
+        //reports
+        public static readonly string CNST_STR_REPORT_UOM = CNST_STR_REPORTSPATH + "\\rptUOM.rdl";
+        public static readonly string CNST_STR_REPORT_PRODUCTFAMILY = CNST_STR_REPORTSPATH + "\\rptProductFamily.rdl";
+        public static readonly string CNST_STR_REPORT_LOCATIONS = CNST_STR_REPORTSPATH + "\\rptLocations.rdl";
+        public static readonly string CNST_STR_REPORT_LOTS = CNST_STR_REPORTSPATH + "\\rptLots.rdl";
+        public static readonly string CNST_STR_REPORT_LOCTRN = CNST_STR_REPORTSPATH + "\\rptLocTRN.rdl";
+        public static readonly string CNST_STR_REPORT_LOTTRN = CNST_STR_REPORTSPATH + "\\rptLotTRN.rdl";
+
+        public static readonly string CNST_STR_REPORT_STOCK_ITEMS_BASIC = CNST_STR_REPORTSPATH + "\\rptStockItems_Basic.rdl";
+        public static readonly string CNST_STR_REPORT_STOCK_ITEMS_ALLINFORMATION = CNST_STR_REPORTSPATH + "\\rptStockItems_AllInformation.rdl";
+        public static readonly string CNST_STR_REPORT_STOCK_ITEMS_TRANSACTIONHISTORY = CNST_STR_REPORTSPATH + "\\rptStockItems_TRNHistory.rdl";
+        public static readonly string CNST_STR_REPORT_STOCK_ITEMS_UOM = CNST_STR_REPORTSPATH + "\\rptStockItems_UOM.rdl";
+        public static readonly string CNST_STR_REPORT_STOCK_ITEMS_PRODUCTFAMILY = CNST_STR_REPORTSPATH + "\\rptStockItems_ProductFamily.rdl";
+        public static readonly string CNST_STR_REPORT_STOCK_ITEMS_LOCLOT = CNST_STR_REPORTSPATH + "\\rptStockItems_LocLot.rdl";
+        //sub reports
+        public static readonly string CNST_STR_REPORT_STOCK_ITEMS_SUB = CNST_STR_REPORTSPATH + "\\rptSubStockItems.rdlc";
+        public static readonly string CNST_STR_REPORT_STOCK_ITEMS_TRANSACTIONHISTORY_SUB = CNST_STR_REPORTSPATH + "\\rptSubStockItems_TRNHistory_Lot.rdlc";
+
+        public static readonly string CNST_STR_REPORT_LOGIN = CNST_STR_REPORTSPATH + "\\rptLogins.rdl";
+        public static readonly string CNST_STR_REPORT_LOGIN_CURRENT = CNST_STR_REPORTSPATH + "\\rptCurrentLogins.rdl";
+        public static readonly string CNST_STR_REPORT_USERGROUPS = CNST_STR_REPORTSPATH + "\\rptUserGroups.rdl";
+
 
         //global variable for passback selected primary key from frmFind
         public static object objFindSelected = null;
@@ -157,7 +172,7 @@ namespace RogStock2025.Modules
         //    */
 
         //    return "w";
-         
+
         //}
 
 
@@ -182,9 +197,9 @@ namespace RogStock2025.Modules
             */
 
             StreamReader strmTemp = null;
-            string strTemp = string.Empty;;
-            string strError = string.Empty;;
-            string strMsg = string.Empty;;
+            string strTemp = string.Empty; ;
+            string strError = string.Empty; ;
+            string strMsg = string.Empty; ;
 
             if (strPath.Length == 0 || !File.Exists(strPath))
             {
@@ -273,7 +288,7 @@ namespace RogStock2025.Modules
             SqlConnection SQLConn;
             SqlCommand SQLCmd;
             bool blnOk = false;
-            string strTemp = string.Empty;;
+            string strTemp = string.Empty; ;
 
             try
             {
@@ -329,9 +344,9 @@ namespace RogStock2025.Modules
             SqlConnection SQLConn;
             SqlCommand SQLCmd;
             SqlDataReader SQLRead;
-            string strTemp = string.Empty;;
+            string strTemp = string.Empty; ;
             bool blnOk = false;
-            
+
             try
             {
                 using (SQLConn = new SqlConnection(CNST_STR_ODBC))
@@ -371,7 +386,7 @@ namespace RogStock2025.Modules
             catch (Exception ex)
             {
                 //Whoops!
-                MessageBox.Show("Error Opening Database - Check SQL Server\n\n"+ex.Message, "Database Open Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Error Opening Database - Check SQL Server\n\n" + ex.Message, "Database Open Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return false;
             }
         }
@@ -394,8 +409,8 @@ namespace RogStock2025.Modules
             SqlConnection SQLConn;
             SqlCommand SQLCmd;
 
-               string GetLocalIP()
-               {
+            string GetLocalIP()
+            {
                 /*
                  Created 18/02/2025 By Roger Williams
 
@@ -404,8 +419,8 @@ namespace RogStock2025.Modules
                  Modified VB code copied from the internet!
 
                 */
-                string strIP = string.Empty;;
-                string strHostName = string.Empty;;
+                string strIP = string.Empty; ;
+                string strHostName = string.Empty; ;
                 IPHostEntry IPHost;
 
                 strHostName = Dns.GetHostName();
@@ -423,7 +438,7 @@ namespace RogStock2025.Modules
                     }
                 }
                 return strIP;
-               }
+            }
 
             try
             {
@@ -434,7 +449,7 @@ namespace RogStock2025.Modules
                 {
                     SQLConn.Open();
                     SQLCmd = SQLConn.CreateCommand();
-                    SQLCmd.CommandText = "INSERT INTO " + Modules.clsTables.CNST_STR_LOGINCURRENT + " (LOGC_User, LOGC_PCIP)  VALUES ('" + strUser + "','" + GetLocalIP() + "');";
+                    SQLCmd.CommandText = "INSERT INTO " + Modules.clsTables.CNST_STR_LOGIN_CURRENT + " (LOGC_User, LOGC_PCIP)  VALUES ('" + strUser + "','" + GetLocalIP() + "');";
                     SQLCmd.CommandType = CommandType.Text;
                     SQLCmd.ExecuteNonQuery();
                     SQLConn.Close();
@@ -458,12 +473,12 @@ namespace RogStock2025.Modules
             SqlConnection SQLConn;
             SqlCommand SQLCmd;
             try
-            { 
+            {
                 using (SQLConn = new SqlConnection(CNST_STR_ODBC))
                 {
                     SQLConn.Open();
                     SQLCmd = SQLConn.CreateCommand();
-                    SQLCmd.CommandText = "DELETE FROM " + Modules.clsTables.CNST_STR_LOGINCURRENT + " WHERE LOGC_User = '" + strLoggedInUser + "' AND LOGC_PCIP = '" + strLoggedInIP + "';";
+                    SQLCmd.CommandText = "DELETE FROM " + Modules.clsTables.CNST_STR_LOGIN_CURRENT + " WHERE LOGC_User = '" + strLoggedInUser + "' AND LOGC_PCIP = '" + strLoggedInIP + "';";
                     SQLCmd.CommandType = CommandType.Text;
                     SQLCmd.ExecuteNonQuery();
                     SQLConn.Close();
@@ -495,7 +510,7 @@ namespace RogStock2025.Modules
             SqlConnection SQLConn;
             SqlCommand SQLCmd;
             bool blnOk = false;
- 
+
             try
             {
                 using (SQLConn = new SqlConnection(CNST_STR_ODBC))
@@ -708,7 +723,7 @@ namespace RogStock2025.Modules
                     SQLCmd.CommandText = "SELECT * FROM " + Modules.clsTables.CNST_STR_MENU_USERGROUPS + " WHERE USRGRP_Group ='" + strUserGroup + "';";
                     SQLCmd.CommandType = CommandType.Text;
 
-                    if (SQLCmd.ExecuteScalar() != null )
+                    if (SQLCmd.ExecuteScalar() != null)
                     {
                         blnOk = true;
                     }
@@ -822,6 +837,7 @@ namespace RogStock2025.Modules
                 return false;
             }
         }
+
 
         public static bool CheckForStockItems()
         /*
@@ -946,6 +962,44 @@ namespace RogStock2025.Modules
 
             return false;
         }
+
+        public static bool CheckLLocTRNRecords()
+        {
+            /*
+                 Created 29/08/2025 By Roger Williams
+
+                 Returns the true if loc_trn has records
+
+
+            */
+
+            SqlConnection SQLConnStock;
+            SqlCommand SQLCmdStock;
+            SqlDataAdapter DADLOTStock;
+            DataSet DSTLOTStock;
+
+            try
+            {
+                using (SQLConnStock = new SqlConnection(CNST_STR_ODBC))
+                {
+                    SQLConnStock.Open();
+                    //load stock items
+                    SQLCmdStock = new SqlCommand("SELECT * FROM " + Modules.clsTables.CNST_STR_LOCTRN + ";", SQLConnStock);
+                    DADLOTStock = new SqlDataAdapter(SQLCmdStock);
+                    DSTLOTStock = new DataSet();
+                    DADLOTStock.Fill(DSTLOTStock, Modules.clsTables.CNST_STR_LOCTRN);
+
+                    //return loc/lot tracking setting
+                    return DSTLOTStock.Tables[Modules.clsTables.CNST_STR_LOCTRN].Rows.Count != 0;
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Error Opening Database", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
+            }
+        }
+
         public static bool CheckForLotTracking(string strItemID)
         /*
              Created 28/02/2025 By Roger Williams
@@ -1156,6 +1210,9 @@ namespace RogStock2025.Modules
                 return false;
             }
         }
+
+
+
         public static bool CheckStockItemIDExists(string strItemID)
         {
             /*
@@ -1326,6 +1383,94 @@ namespace RogStock2025.Modules
             }
         }
 
+        public static bool CheckForLogins()
+        {
+            /*
+                 Created 27/08/2025 By Roger Williams
+
+                 Returns true if ANY stock login records exist 
+
+            */
+            SqlConnection SQLConnStock;
+            SqlCommand SQLCmdStock;
+            SqlDataAdapter DADStock;
+            DataSet DSTStock;
+            int intRows = 0;
+
+            try
+            {
+                using (SQLConnStock = new SqlConnection(CNST_STR_ODBC))
+                {
+
+                    SQLConnStock.Open();
+                    //load stock items
+                    SQLCmdStock = new SqlCommand("SELECT * FROM " + Modules.clsTables.CNST_STR_LOGIN + ";", SQLConnStock);
+                    DADStock = new SqlDataAdapter(SQLCmdStock);
+                    DSTStock = new DataSet();
+                    intRows = DADStock.Fill(DSTStock, Modules.clsTables.CNST_STR_LOGIN);
+
+                    //any records?
+                    if (intRows == 0)
+                    {
+                        return false;
+                    }
+                    else
+                    {
+                        return true;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Error Opening Database", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
+            }
+        }
+
+        public static bool CheckForCurrentLogins()
+        {
+            /*
+                 Created 27/08/2025 By Roger Williams
+
+                 Returns true if ANY stock login_current records exist 
+
+            */
+            SqlConnection SQLConnStock;
+            SqlCommand SQLCmdStock;
+            SqlDataAdapter DADStock;
+            DataSet DSTStock;
+            int intRows = 0;
+
+            try
+            {
+                using (SQLConnStock = new SqlConnection(CNST_STR_ODBC))
+                {
+
+                    SQLConnStock.Open();
+                    //load stock items
+                    SQLCmdStock = new SqlCommand("SELECT * FROM " + Modules.clsTables.CNST_STR_LOGIN_CURRENT + ";", SQLConnStock);
+                    DADStock = new SqlDataAdapter(SQLCmdStock);
+                    DSTStock = new DataSet();
+                    intRows = DADStock.Fill(DSTStock, Modules.clsTables.CNST_STR_LOGIN_CURRENT);
+
+                    //any records?
+                    if (intRows == 0)
+                    {
+                        return false;
+                    }
+                    else
+                    {
+                        return true;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Error Opening Database", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
+            }
+        }
+
         public static bool CheckUOMExists(string strUOM)
         {
             /*
@@ -1400,7 +1545,7 @@ namespace RogStock2025.Modules
                     SQLCmd.CommandText = "SELECT  COUNT (*) FROM " + Modules.clsTables.CNST_STR_MENU_MENUITEMS + " WHERE MNU_DisplayWhere ='" + strArea + "';";
                     SQLCmd.CommandType = CommandType.Text;
 
-                    intNum =(int) SQLCmd.ExecuteScalar();
+                    intNum = (int)SQLCmd.ExecuteScalar();
 
                     SQLConn.Close();
                     return intNum;
@@ -1585,7 +1730,7 @@ namespace RogStock2025.Modules
 
             */
 
-            SqlConnection SQLConn; 
+            SqlConnection SQLConn;
             SqlCommand SQLCmd;
             SqlDataReader SQLRead;
 
@@ -1598,9 +1743,9 @@ namespace RogStock2025.Modules
                 {
                     SQLConn.Open();
                     SQLCmd = SQLConn.CreateCommand();
-                   
+
                     if (blnDistinct)
-                    { 
+                    {
                         SQLCmd.CommandText = "SELECT DISTINCT " + strKeyField + " FROM " + strTable;
                     }
                     else
@@ -1660,7 +1805,7 @@ namespace RogStock2025.Modules
                         }
                         if (strTable == Modules.clsTables.CNST_STR_LOGIN)
                         {
-                           CMBTemp.Items.Add(SQLRead[1].ToString());
+                            CMBTemp.Items.Add(SQLRead[1].ToString());
                         }
                         if (strTable == Modules.clsTables.CNST_STR_STOCK_LOC)
                         {
@@ -1688,10 +1833,10 @@ namespace RogStock2025.Modules
                         }
                         if (strTable == Modules.clsTables.CNST_STR_MENU_USERGROUPS)
                         {
-                            CMBTemp.Items.Add(SQLRead[1].ToString());
+                            CMBTemp.Items.Add(SQLRead[0].ToString());
                         }
                     }
-                    
+
                     SQLRead.Close();
                     SQLConn.Close();
                 }
@@ -1699,7 +1844,7 @@ namespace RogStock2025.Modules
             catch (Exception ex)
             {
                 //Whoops!
-                MessageBox.Show("Error Opening Table " + strTable +  " - Check SQL Server\n\n" + ex.Message, "Database Open Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Error Opening Table " + strTable + " - Check SQL Server\n\n" + ex.Message, "Database Open Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
         }
@@ -1840,7 +1985,7 @@ namespace RogStock2025.Modules
                 return false;
             }
         }
- 
+
         public static bool UOMUsed(string strUOM)
         {
             /*
@@ -1886,7 +2031,7 @@ namespace RogStock2025.Modules
 
 
         //get sql table schemas into dictionary
-        public static void  GetSQLSchema()
+        public static void GetSQLSchema()
         {
             /*
                  Created 03/08/2025 By Roger Williams
@@ -1933,7 +2078,7 @@ namespace RogStock2025.Modules
 
                     //    SDRTable.Close();
                     //}
-                    
+
                     //SDRTable = null;
                     //get "secondary/tertiary keys" these are the 2nd and 3rd columns (as long as column is not timestamp!)
                     //from SQL Server
@@ -1981,7 +2126,7 @@ namespace RogStock2025.Modules
                             intColNbr++;
                         }
 
-                SDRTable.Close();
+                        SDRTable.Close();
                     }
                 }
             }
@@ -1991,7 +2136,7 @@ namespace RogStock2025.Modules
             }
         }
 
-        public static string SaveRecord(SqlConnection SQLConn, string strTableName, Form frmFrom,bool blnEdit, SqlTransaction SQLTrans)
+        public static string SaveRecord(SqlConnection SQLConn, string strTableName, Form frmFrom, bool blnEdit, SqlTransaction SQLTrans)
         {
             /*
                  Created 07/08/2025 By Roger Williams
@@ -2054,7 +2199,7 @@ namespace RogStock2025.Modules
                         strReturn = "'" + strValue + "'";
                         break;
                     case "number":
-                        strReturn =  strValue;
+                        strReturn = strValue;
                         break;
                     case "boolean":
                         if (strValue == "true")
@@ -2093,78 +2238,78 @@ namespace RogStock2025.Modules
             strPrimaryKey = Modules.clsTables.GetPrimaryField(strTableName);
 
             //create SQl value strings from controls
-                foreach (Control ctlTemp in frmFrom.Controls)
+            foreach (Control ctlTemp in frmFrom.Controls)
+            {
+                if (ctlTemp.Tag != null)
                 {
-                    if (ctlTemp.Tag != null)
+                    //strip any | from tag
+                    if (ctlTemp.Tag.ToString().Contains("|"))
                     {
-                        //strip any | from tag
-                        if (ctlTemp.Tag.ToString().Contains("|"))
-                        {
-                            //strip |
-                            strTemp = ctlTemp.Tag.ToString().Substring(2, ctlTemp.Tag.ToString().Length - 2);
-                        }
-                        else
-                        {
-                            strTemp = ctlTemp.Tag.ToString();
-                        }
-
-                        //skip first 3 chars as they are control type
-                        strFieldsName += ctlTemp.Name.Substring(3, ctlTemp.Name.Length) + ", ";
-
-                        if (blnEdit == false)
-                        {
-
-                            //add new record
-                            switch (strTemp)
-                            {
-                                case "TextBox":
-                                    //skip first 3 chars as they are control type
-                                    strFieldsName += ctlTemp.Name.Substring(3, ctlTemp.Name.Length) + ", ";
-                                    strFieldsValue += FormatValue(((TextBox)ctlTemp).Text, ((TextBox)ctlTemp).Tag.ToString()) + ",";
-                                    break;
-                                case "ComboBox":
-                                    //skip first 3 chars as they are control type
-                                    strFieldsName += ctlTemp.Name.Substring(3, ctlTemp.Name.Length) + ", ";
-                                    strFieldsValue += FormatValue(((ComboBox)ctlTemp).Text, ((ComboBox)ctlTemp).Tag.ToString()) + ",";
-                                    break;
-                                case "NumericUpDown":
-                                    //skip first 3 chars as they are control type
-                                    strFieldsName += ctlTemp.Name.Substring(3, ctlTemp.Name.Length) + ", ";
-                                    strFieldsValue += FormatValue(((NumericUpDown)ctlTemp).Value.ToString(), ((NumericUpDown)ctlTemp).Tag.ToString()) + ",";
-                                    break;
-                                case "CheckBox":
-                                    //skip first 3 chars as they are control type
-                                    strFieldsName += ctlTemp.Name.Substring(3, ctlTemp.Name.Length) + ", ";
-                                    strFieldsValue += FormatValue(((CheckBox)ctlTemp).Checked.ToString(), ((CheckBox)ctlTemp).Tag.ToString()) + ",";
-                                    break;
-                            }
-                        }
-                        else
-                        {
-                            //edit record
-                            switch (strTemp)
-                            {
-                                case "TextBox":
-                                    //skip first 3 chars as they are control type
-                                    strFieldsValue += ctlTemp.Name.Substring(3, ctlTemp.Name.Length) + "= " + FormatValue(((TextBox)ctlTemp).Text, ((TextBox)ctlTemp).Tag.ToString()) + ",";
-                                    break;
-                                case "ComboBox":
-                                    //skip first 3 chars as they are control type
-                                    strFieldsValue += ctlTemp.Name.Substring(3, ctlTemp.Name.Length) + "= " + FormatValue(((ComboBox)ctlTemp).Text, ((ComboBox)ctlTemp).Tag.ToString()) + ",";
-                                break;
-                                case "NumericUpDown":
-                                    //skip first 3 chars as they are control type
-                                    strFieldsValue += ctlTemp.Name.Substring(3, ctlTemp.Name.Length) + "= " + FormatValue(((NumericUpDown)ctlTemp).Value.ToString(), ((NumericUpDown)ctlTemp).Tag.ToString()) + ",";
-                                    break;
-                                case "CheckBox":
-                                    //skip first 3 chars as they are control type
-                                    strFieldsValue += ctlTemp.Name.Substring(3, ctlTemp.Name.Length) + "= " + FormatValue(((CheckBox)ctlTemp).Checked.ToString(), ((CheckBox)ctlTemp).Tag.ToString()) + ",";
-                                    break;
-                            }
-                        }
-     
+                        //strip |
+                        strTemp = ctlTemp.Tag.ToString().Substring(2, ctlTemp.Tag.ToString().Length - 2);
                     }
+                    else
+                    {
+                        strTemp = ctlTemp.Tag.ToString();
+                    }
+
+                    //skip first 3 chars as they are control type
+                    strFieldsName += ctlTemp.Name.Substring(3, ctlTemp.Name.Length) + ", ";
+
+                    if (blnEdit == false)
+                    {
+
+                        //add new record
+                        switch (strTemp)
+                        {
+                            case "TextBox":
+                                //skip first 3 chars as they are control type
+                                strFieldsName += ctlTemp.Name.Substring(3, ctlTemp.Name.Length) + ", ";
+                                strFieldsValue += FormatValue(((TextBox)ctlTemp).Text, ((TextBox)ctlTemp).Tag.ToString()) + ",";
+                                break;
+                            case "ComboBox":
+                                //skip first 3 chars as they are control type
+                                strFieldsName += ctlTemp.Name.Substring(3, ctlTemp.Name.Length) + ", ";
+                                strFieldsValue += FormatValue(((ComboBox)ctlTemp).Text, ((ComboBox)ctlTemp).Tag.ToString()) + ",";
+                                break;
+                            case "NumericUpDown":
+                                //skip first 3 chars as they are control type
+                                strFieldsName += ctlTemp.Name.Substring(3, ctlTemp.Name.Length) + ", ";
+                                strFieldsValue += FormatValue(((NumericUpDown)ctlTemp).Value.ToString(), ((NumericUpDown)ctlTemp).Tag.ToString()) + ",";
+                                break;
+                            case "CheckBox":
+                                //skip first 3 chars as they are control type
+                                strFieldsName += ctlTemp.Name.Substring(3, ctlTemp.Name.Length) + ", ";
+                                strFieldsValue += FormatValue(((CheckBox)ctlTemp).Checked.ToString(), ((CheckBox)ctlTemp).Tag.ToString()) + ",";
+                                break;
+                        }
+                    }
+                    else
+                    {
+                        //edit record
+                        switch (strTemp)
+                        {
+                            case "TextBox":
+                                //skip first 3 chars as they are control type
+                                strFieldsValue += ctlTemp.Name.Substring(3, ctlTemp.Name.Length) + "= " + FormatValue(((TextBox)ctlTemp).Text, ((TextBox)ctlTemp).Tag.ToString()) + ",";
+                                break;
+                            case "ComboBox":
+                                //skip first 3 chars as they are control type
+                                strFieldsValue += ctlTemp.Name.Substring(3, ctlTemp.Name.Length) + "= " + FormatValue(((ComboBox)ctlTemp).Text, ((ComboBox)ctlTemp).Tag.ToString()) + ",";
+                                break;
+                            case "NumericUpDown":
+                                //skip first 3 chars as they are control type
+                                strFieldsValue += ctlTemp.Name.Substring(3, ctlTemp.Name.Length) + "= " + FormatValue(((NumericUpDown)ctlTemp).Value.ToString(), ((NumericUpDown)ctlTemp).Tag.ToString()) + ",";
+                                break;
+                            case "CheckBox":
+                                //skip first 3 chars as they are control type
+                                strFieldsValue += ctlTemp.Name.Substring(3, ctlTemp.Name.Length) + "= " + FormatValue(((CheckBox)ctlTemp).Checked.ToString(), ((CheckBox)ctlTemp).Tag.ToString()) + ",";
+                                break;
+                        }
+                    }
+
                 }
+            }
 
             //aave data!
             try
@@ -2182,7 +2327,7 @@ namespace RogStock2025.Modules
                     //new record
                     strFieldsName += ") ";
                     strFieldsValue = " VALUES (" + strFieldsValue + ")";
-                    strSQL += strFieldsName +  strFieldsValue + ";";
+                    strSQL += strFieldsName + strFieldsValue + ";";
                 }
 
                 //save record

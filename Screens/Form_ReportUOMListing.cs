@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
-using Microsoft.Data.SqlClient;
 //using System.Data.SqlTypes;
 using System.Drawing;
 using System.Drawing.Printing;
@@ -11,6 +10,7 @@ using System.Security.Policy;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using Microsoft.Data.SqlClient;
 using Microsoft.Reporting.WinForms;
 
 namespace RogStock2025.Screens
@@ -24,7 +24,7 @@ namespace RogStock2025.Screens
 
 
      */
-    public partial class frmReportUOMListing: Form
+    public partial class frmReportUOMListing : Form
     {
         Pen penTemp;
         bool blnShow = true;
@@ -57,7 +57,7 @@ namespace RogStock2025.Screens
 
 
             //draw line
-           e.Graphics.DrawLine(penTemp, 0, 55, this.Width, 55);
+            e.Graphics.DrawLine(penTemp, 0, 120, this.Width, 120);
         }
 
         private void frmReportUOMListing_Load(object sender, EventArgs e)
@@ -102,10 +102,10 @@ namespace RogStock2025.Screens
             }
         }
 
-          private void CMBSTKU_Desc_Leave(object sender, EventArgs e)
+        private void CMBSTKU_Desc_Leave(object sender, EventArgs e)
         {
             /*
-                   Created 05/03/2025 By Roger Williams
+                   Created 27/08/2025 By Roger Williams
 
                    If typed value in list enable form
 
@@ -141,7 +141,7 @@ namespace RogStock2025.Screens
             */
             if (this.CHKAll.Checked)
             {
-                this.CMBSTKU_Desc.Text = string.Empty;;
+                this.CMBSTKU_Desc.Text = string.Empty; ;
             }
         }
 
@@ -160,7 +160,13 @@ namespace RogStock2025.Screens
             SqlDataAdapter DADUOM;
             DataSet DSTUOM;
             ReportDataSource RDSReportDataSource = new ReportDataSource();
-            //   PageSettings PGETemp;
+
+            if (this.CHKAll.Checked == false && this.CMBSTKU_Desc.Text == String.Empty)
+            {
+                MessageBox.Show("No UOM Selected!", "No Data", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                return;
+            }
+
 
             try
             {
@@ -172,11 +178,11 @@ namespace RogStock2025.Screens
 
                     if (this.CHKAll.Checked)
                     {
-                        SQLCmd = new SqlCommand(Modules.clsTables.CNST_STR_SELECT_STOCK_UOM, SQLConn);
+                        SQLCmd = new SqlCommand(Modules.clsTables.CNST_STR_SELECT_STOCK_UOM + Modules.clsTables.CNST_STR_SELECT_STOCK_UOM_ORDERBY, SQLConn);
                     }
                     else
                     {
-                        SQLCmd = new SqlCommand(" SELECT * FROM " + Modules.clsTables.CNST_STR_STOCK_UOM + " WHERE STKU_Desc = '" + this.CMBSTKU_Desc.Text + "';", SQLConn);
+                        SQLCmd = new SqlCommand(" SELECT * FROM " + Modules.clsTables.CNST_STR_STOCK_UOM + " WHERE STKU_Desc = '" + this.CMBSTKU_Desc.Text + "' " + Modules.clsTables.CNST_STR_SELECT_STOCK_UOM_ORDERBY, SQLConn);
                     }
 
                     DADUOM = new SqlDataAdapter(SQLCmd);
@@ -205,5 +211,7 @@ namespace RogStock2025.Screens
                 MessageBox.Show("Database Error Cannot Retrieve Data!", "Report Failed", MessageBoxButtons.OK, MessageBoxIcon.Stop);
             }
         }
+
+
     }
 }

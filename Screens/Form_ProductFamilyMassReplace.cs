@@ -138,8 +138,6 @@ namespace RogStock2025.Screens
 
         //form events
 
-
-
         private void frmProductFamilyMassReplace_Load(object sender, EventArgs e)
         {
             /*
@@ -278,6 +276,21 @@ namespace RogStock2025.Screens
             }
 
             blnOk = false;
+        }
+
+        private void frmProductFamilyMassReplace_Shown(object sender, EventArgs e)
+        {
+            /*
+                     Created 25/02/2025 By Roger Williams
+
+                     If no lots rcords close form
+
+             */
+            if (blnShow == false)
+            {
+                MessageBox.Show("Cannot Continue No Product Family Records Found", "load Failed!", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                BTNClose_Click(sender, e);
+            }
         }
     }
 }

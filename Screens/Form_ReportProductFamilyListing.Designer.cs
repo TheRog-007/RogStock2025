@@ -1,4 +1,8 @@
-﻿namespace RogStock2025.Screens
+﻿using System.Drawing;
+using System.Windows.Forms;
+using System;
+
+namespace RogStock2025.Screens
 {
     partial class frmReportProductFamilyListing
     {
@@ -28,104 +32,115 @@
         /// </summary>
         private void InitializeComponent()
         {
-            BTNClose = new Button();
-            panel1 = new Panel();
-            BTNShow = new Button();
-            CHKAll = new CheckBox();
-            CMBSTKP_ProductFamily = new ComboBox();
-            LBLSTKP_ProdFam = new Label();
-            panel1.SuspendLayout();
-            SuspendLayout();
+            this.BTNClose = new System.Windows.Forms.Button();
+            this.panel1 = new System.Windows.Forms.Panel();
+            this.BTNShow = new System.Windows.Forms.Button();
+            this.CHKAll = new System.Windows.Forms.CheckBox();
+            this.CMBSTKP_ProductFamily = new System.Windows.Forms.ComboBox();
+            this.LBLSTKP_ProdFam = new System.Windows.Forms.Label();
+            this.RPTProdFam = new Microsoft.Reporting.WinForms.ReportViewer();
+            this.panel1.SuspendLayout();
+            this.SuspendLayout();
             // 
             // BTNClose
             // 
-            BTNClose.DialogResult = DialogResult.Cancel;
-            BTNClose.Location = new Point(1106, 18);
-            BTNClose.Margin = new Padding(4, 3, 4, 3);
-            BTNClose.Name = "BTNClose";
-            BTNClose.Size = new Size(88, 27);
-            BTNClose.TabIndex = 3;
-            BTNClose.Text = "Close";
-            BTNClose.UseVisualStyleBackColor = true;
-            BTNClose.Click += BTNClose_Click;
+            this.BTNClose.DialogResult = System.Windows.Forms.DialogResult.Cancel;
+            this.BTNClose.Location = new System.Drawing.Point(927, 53);
+            this.BTNClose.Name = "BTNClose";
+            this.BTNClose.Size = new System.Drawing.Size(96, 23);
+            this.BTNClose.TabIndex = 1;
+            this.BTNClose.Text = "Close";
+            this.BTNClose.UseVisualStyleBackColor = true;
+            this.BTNClose.Click += new System.EventHandler(this.BTNClose_Click);
             // 
             // panel1
             // 
-            panel1.BorderStyle = BorderStyle.FixedSingle;
-            panel1.Controls.Add(BTNShow);
-            panel1.Controls.Add(CHKAll);
-            panel1.Controls.Add(CMBSTKP_ProductFamily);
-            panel1.Controls.Add(LBLSTKP_ProdFam);
-            panel1.Location = new Point(18, 14);
-            panel1.Margin = new Padding(4, 3, 4, 3);
-            panel1.Name = "panel1";
-            panel1.Size = new Size(563, 44);
-            panel1.TabIndex = 49;
+            this.panel1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.panel1.Controls.Add(this.CHKAll);
+            this.panel1.Controls.Add(this.CMBSTKP_ProductFamily);
+            this.panel1.Controls.Add(this.LBLSTKP_ProdFam);
+            this.panel1.Location = new System.Drawing.Point(15, 12);
+            this.panel1.Name = "panel1";
+            this.panel1.Size = new System.Drawing.Size(350, 38);
+            this.panel1.TabIndex = 49;
             // 
             // BTNShow
             // 
-            BTNShow.Location = new Point(418, 7);
-            BTNShow.Margin = new Padding(4, 3, 4, 3);
-            BTNShow.Name = "BTNShow";
-            BTNShow.Size = new Size(112, 27);
-            BTNShow.TabIndex = 2;
-            BTNShow.Text = "Show Report";
-            BTNShow.UseVisualStyleBackColor = true;
-            BTNShow.Click += BTNShow_Click;
+            this.BTNShow.Location = new System.Drawing.Point(927, 12);
+            this.BTNShow.Name = "BTNShow";
+            this.BTNShow.Size = new System.Drawing.Size(96, 23);
+            this.BTNShow.TabIndex = 0;
+            this.BTNShow.Text = "Show Report";
+            this.BTNShow.UseVisualStyleBackColor = true;
+            this.BTNShow.Click += new System.EventHandler(this.BTNShow_Click);
             // 
             // CHKAll
             // 
-            CHKAll.AutoSize = true;
-            CHKAll.Checked = true;
-            CHKAll.CheckState = CheckState.Checked;
-            CHKAll.Location = new Point(352, 12);
-            CHKAll.Margin = new Padding(4, 3, 4, 3);
-            CHKAll.Name = "CHKAll";
-            CHKAll.Size = new Size(40, 19);
-            CHKAll.TabIndex = 1;
-            CHKAll.Text = "All";
-            CHKAll.UseVisualStyleBackColor = true;
+            this.CHKAll.AutoSize = true;
+            this.CHKAll.Checked = true;
+            this.CHKAll.CheckState = System.Windows.Forms.CheckState.Checked;
+            this.CHKAll.Location = new System.Drawing.Point(302, 10);
+            this.CHKAll.Name = "CHKAll";
+            this.CHKAll.Size = new System.Drawing.Size(37, 17);
+            this.CHKAll.TabIndex = 1;
+            this.CHKAll.Text = "All";
+            this.CHKAll.UseVisualStyleBackColor = true;
+            this.CHKAll.Click += new System.EventHandler(this.CHKAll_CheckedChanged);
             // 
             // CMBSTKP_ProductFamily
             // 
-            CMBSTKP_ProductFamily.FormattingEnabled = true;
-            CMBSTKP_ProductFamily.Location = new Point(105, 7);
-            CMBSTKP_ProductFamily.Margin = new Padding(4, 3, 4, 3);
-            CMBSTKP_ProductFamily.MaxLength = 20;
-            CMBSTKP_ProductFamily.Name = "CMBSTKP_ProductFamily";
-            CMBSTKP_ProductFamily.Size = new Size(233, 23);
-            CMBSTKP_ProductFamily.TabIndex = 0;
-            CMBSTKP_ProductFamily.Tag = "1";
+            this.CMBSTKP_ProductFamily.FormattingEnabled = true;
+            this.CMBSTKP_ProductFamily.Location = new System.Drawing.Point(90, 6);
+            this.CMBSTKP_ProductFamily.MaxLength = 20;
+            this.CMBSTKP_ProductFamily.Name = "CMBSTKP_ProductFamily";
+            this.CMBSTKP_ProductFamily.Size = new System.Drawing.Size(200, 21);
+            this.CMBSTKP_ProductFamily.TabIndex = 0;
+            this.CMBSTKP_ProductFamily.Tag = "1";
+            this.CMBSTKP_ProductFamily.SelectedValueChanged += new System.EventHandler(this.CMBSTKP_ProductFamily_SelectedValueChanged);
+            this.CMBSTKP_ProductFamily.Leave += new System.EventHandler(this.CMBSTKP_ProductFamily_Leave);
             // 
             // LBLSTKP_ProdFam
             // 
-            LBLSTKP_ProdFam.AutoSize = true;
-            LBLSTKP_ProdFam.ForeColor = Color.Black;
-            LBLSTKP_ProdFam.Location = new Point(7, 12);
-            LBLSTKP_ProdFam.Margin = new Padding(4, 0, 4, 0);
-            LBLSTKP_ProdFam.Name = "LBLSTKP_ProdFam";
-            LBLSTKP_ProdFam.Size = new Size(90, 15);
-            LBLSTKP_ProdFam.TabIndex = 48;
-            LBLSTKP_ProdFam.Text = "Product Family:";
+            this.LBLSTKP_ProdFam.AutoSize = true;
+            this.LBLSTKP_ProdFam.ForeColor = System.Drawing.Color.Black;
+            this.LBLSTKP_ProdFam.Location = new System.Drawing.Point(6, 10);
+            this.LBLSTKP_ProdFam.Name = "LBLSTKP_ProdFam";
+            this.LBLSTKP_ProdFam.Size = new System.Drawing.Size(79, 13);
+            this.LBLSTKP_ProdFam.TabIndex = 48;
+            this.LBLSTKP_ProdFam.Text = "Product Family:";
+            // 
+            // RPTProdFam
+            // 
+            this.RPTProdFam.Enabled = false;
+            this.RPTProdFam.Location = new System.Drawing.Point(15, 130);
+            this.RPTProdFam.Name = "RPTProdFam";
+            this.RPTProdFam.ServerReport.BearerToken = null;
+            this.RPTProdFam.ServerReport.DisplayName = "Product Family Listing";
+            this.RPTProdFam.ServerReport.ReportPath = "/projects/VisualStudio/Csharp/RogStock2025_Reports/RogStock_Reports/Reports\\rptPr" +
+    "oductFamily";
+            this.RPTProdFam.ServerReport.ReportServerUrl = new System.Uri("http://DESKTOP-694Q8HR:80/ReportServer", System.UriKind.Absolute);
+            this.RPTProdFam.Size = new System.Drawing.Size(1008, 515);
+            this.RPTProdFam.TabIndex = 50;
             // 
             // frmReportProductFamilyListing
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
-            AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1213, 758);
-            Controls.Add(panel1);
-            Controls.Add(BTNClose);
-            FormBorderStyle = FormBorderStyle.FixedSingle;
-            Margin = new Padding(4, 3, 4, 3);
-            MaximizeBox = false;
-            Name = "frmReportProductFamilyListing";
-            Text = "Product Family Listing";
-            Load += frmReportProductFamilyListing_Load;
-            Shown += frmReportProductFamilyListing_Shown;
-            Paint += frmReportProductFamilyListing_Paint;
-            panel1.ResumeLayout(false);
-            panel1.PerformLayout();
-            ResumeLayout(false);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.ClientSize = new System.Drawing.Size(1040, 657);
+            this.Controls.Add(this.BTNShow);
+            this.Controls.Add(this.RPTProdFam);
+            this.Controls.Add(this.panel1);
+            this.Controls.Add(this.BTNClose);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
+            this.MaximizeBox = false;
+            this.Name = "frmReportProductFamilyListing";
+            this.Text = "Product Family Listing";
+            this.Load += new System.EventHandler(this.frmReportProductFamilyListing_Load);
+            this.Shown += new System.EventHandler(this.frmReportProductFamilyListing_Shown);
+            this.Paint += new System.Windows.Forms.PaintEventHandler(this.frmReportProductFamilyListing_Paint);
+            this.panel1.ResumeLayout(false);
+            this.panel1.PerformLayout();
+            this.ResumeLayout(false);
 
         }
 

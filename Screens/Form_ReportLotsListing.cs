@@ -1,19 +1,18 @@
-﻿using Microsoft.Reporting.WinForms;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
-using Microsoft.Data.SqlClient;
-//using System.Data.SqlTypes;
 using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using Microsoft.Data.SqlClient;
+using Microsoft.Reporting.WinForms;
 
 namespace RogStock2025.Screens
 {
-    public partial class frmReportLots: Form
+    public partial class frmReportLotsListing : Form
     {
         /*
               Created 10/03/2025 By Roger Williams
@@ -23,14 +22,9 @@ namespace RogStock2025.Screens
 
          */
         bool blnShow = true;
-        //data table vars
-        SqlConnection SQLConn;
-        SqlCommand SQLCmd = new SqlCommand();
-        SqlDataAdapter DADLot;
-        DataSet DSTLot;
         Pen penTemp;
 
-        public frmReportLots()
+        public frmReportLotsListing()
         {
             InitializeComponent();
         }
@@ -45,68 +39,79 @@ namespace RogStock2025.Screens
             */
 
             ReportDataSource RDSReportDataSource = new ReportDataSource();
+            SqlCommand SQLCmd = null;
+            SqlConnection SQLConn;
+            SqlDataAdapter DADLot;
+            DataSet DSTLot;
+
+
+            if (this.CHKALLItems.Checked == false && this.CMBSTKI_ItemID.Text == String.Empty)
+            {
+                MessageBox.Show("No Item Selected!", "No Data", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                return;
+            }
+
+
+            if (this.CHKAllLots.Checked == false && this.CMBLOT_ID.Text == String.Empty)
+            {
+                MessageBox.Show("No Lot Selected!", "No Data", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                return;
+            }
 
 
             try
             {
-                SQLCmd.Connection = SQLConn;
-                //get Lotation data
-                DSTLot = new DataSet();
-
-                //check for filter options
-                if (this.CHKALLItems.Checked)
+                using (SQLConn = new SqlConnection(Modules.clsData.CNST_STR_ODBC))
                 {
-                    //check if filtering item ID
-                    SQLCmd.CommandText = "SELECT * FROM " + Modules.clsTables.CNST_STR_STOCK_LOT;
-                }
-                else
-                {
-                    SQLCmd.CommandText = "SELECT * FROM " + Modules.clsTables.CNST_STR_STOCK_LOT + " WHERE LOT_ItemID = '" + this.CMBSTKI_ItemID.Text + "'";
-                }
+                    SQLConn.Open();
+                    SQLCmd = SQLConn.CreateCommand();
+                    //get Lotation data
+                    DSTLot = new DataSet();
 
-
-                if (this.CHKAllLots.Checked == false)
-                {
-                    if (SQLCmd.CommandText.Contains("WHERE"))
+                    //check for filter options
+                    if (this.CHKALLItems.Checked)
                     {
-                        SQLCmd.CommandText += " AND LOT_ID = " + this.CMBLOT_ID.Text;
+                        //check if filtering item ID
+                        SQLCmd.CommandText = Modules.clsTables.CNST_STR_SELECT_STOCK_LOT;
                     }
                     else
                     {
-                        SQLCmd.CommandText += " WHERE LOT_ID = " + this.CMBLOT_ID.Text;
+                        SQLCmd.CommandText = Modules.clsTables.CNST_STR_SELECT_STOCK_LOT + " AND " + Modules.clsTables.CNST_STR_STOCK_LOT + ".LOT_ItemID = '" + this.CMBSTKI_ItemID.Text + "' ";
                     }
-                }
 
-                SQLCmd.CommandText += ";";
 
-                //set report path
-                this.RPTLots.LocalReport.ReportPath = Modules.clsData.CNST_STR_REPORT_LOTS;
+                    if (this.CHKAllLots.Checked == false)
+                    {
+                        SQLCmd.CommandText += " AND " + Modules.clsTables.CNST_STR_STOCK_LOT + ".LOT_Nbr = " + this.CMBLOT_ID.Text;
+                    }
 
-                this.DADLot = new SqlDataAdapter(SQLCmd);
-                this.DADLot.Fill(DSTLot, Modules.clsTables.CNST_STR_STOCK_LOT);
+                    SQLCmd.CommandText += ";"; // Modules.clsTables.CNST_STR_SELECT_STOCK_LOT_ORDERBY;
 
-                //cehck if records to print
-                if (this.DSTLot.Tables[Modules.clsTables.CNST_STR_STOCK_LOT].Rows.Count != 0)
-                { 
-                    //main report datasource
-                    RDSReportDataSource.Name = "DataSet1";
-                    RDSReportDataSource.Value = DSTLot.Tables[Modules.clsTables.CNST_STR_STOCK_LOT];
+                    //set report path
+                    this.RPTLots.LocalReport.ReportPath = Modules.clsData.CNST_STR_REPORT_LOTS;
 
-                    this.RPTLots.LocalReport.DataSources.Clear();
-                    this.RPTLots.LocalReport.DataSources.Add(RDSReportDataSource);
-                    this.RPTLots.RefreshReport();
-                    this.RPTLots.Enabled = true;
-                }
-                else
-                {
-                    MessageBox.Show("No Records Found!", "No Data", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                    DSTLot = new DataSet();
+                    DADLot = new SqlDataAdapter(SQLCmd);
+                    DADLot.Fill(DSTLot, Modules.clsTables.CNST_STR_STOCK_LOT);
+
+                    if (DSTLot.Tables[Modules.clsTables.CNST_STR_STOCK_LOT].Rows.Count != 0)
+                    {
+                        this.RPTLots.LocalReport.DataSources.Clear();
+                        //main report datasource = TBLTemp
+                        this.RPTLots.LocalReport.DataSources.Add(new ReportDataSource("DataSet1", DSTLot.Tables[0]));
+                        this.RPTLots.RefreshReport();
+                        this.RPTLots.Enabled = true;
+                    }
+                    else
+                    {
+                        MessageBox.Show("No Records Found!", "No Data", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                    }
                 }
             }
             catch (Exception ex)
             {
                 MessageBox.Show("Database Error Cannot Retrieve Data!", "Report Failed", MessageBoxButtons.OK, MessageBoxIcon.Stop);
             }
-
         }
 
         private void BTNClose_Click(object sender, EventArgs e)
@@ -122,37 +127,7 @@ namespace RogStock2025.Screens
             this.Close();
         }
 
-        private void frmReportLots_Load(object sender, EventArgs e)
-        {
-            /*
-               Created 10/03/2025 By Roger Williams
-
-               If no Lot closes form!
-               Else populates comboboxes and opens sql connection
-
-             */
-            if (Modules.clsData.CheckForStockItems())
-            {
-                try
-                {
-                    SQLConn = new SqlConnection(Modules.clsData.CNST_STR_ODBC);
-                    SQLConn.Open();
-                    Modules.clsData.PopulateComboBoxes(this.CMBLOT_ID, Modules.clsTables.CNST_STR_STOCK_LOT, "", "", "", "", "", false);
-                    Modules.clsData.PopulateComboBoxes(this.CMBSTKI_ItemID, Modules.clsTables.CNST_STR_STOCK_ITEMS, "", "", "", "", "", false);
-                    this.LocationChanged += Modules.clsView.FormLocationChanged;
-                    penTemp = new Pen(Color.Black, 1);
-                    penTemp.Color = Color.Black;
-                    //apply system theme
-                    Modules.clsView.SetTheme(this, null);
-                }
-                catch (Exception ex)
-                {
-                    MessageBox.Show("Database Error Cannot Retrieve Data!", "Report Failed", MessageBoxButtons.OK, MessageBoxIcon.Stop);
-                    blnShow = false;
-                }
-            }
-        }
-
+ 
         private void CMBSTKI_ItemID_Leave(object sender, EventArgs e)
         {
             /*
@@ -218,7 +193,7 @@ namespace RogStock2025.Screens
             */
             if (this.CHKALLItems.Checked)
             {
-                this.CMBSTKI_ItemID.Text = string.Empty;;
+                this.CMBSTKI_ItemID.Text = string.Empty; ;
             }
         }
 
@@ -231,11 +206,11 @@ namespace RogStock2025.Screens
             */
             if (this.CHKAllLots.Checked)
             {
-                this.CMBLOT_ID.Text = string.Empty;;
+                this.CMBLOT_ID.Text = string.Empty; ;
             }
         }
 
-        private void frmReportLots_Paint(object sender, PaintEventArgs e)
+        private void frmReportLotsListing_Paint(object sender, PaintEventArgs e)
         {
             /*
               Created 5/03/2025 By Roger Williams
@@ -245,7 +220,36 @@ namespace RogStock2025.Screens
             */
 
             //draw line
-            e.Graphics.DrawLine(penTemp, 0, 108, this.Width, 108);
+            e.Graphics.DrawLine(penTemp, 0, 120, this.Width, 120);
+        }
+
+        private void frmReportLotsListing_Load(object sender, EventArgs e)
+        {
+            /*
+               Created 10/03/2025 By Roger Williams
+
+               If no Lot closes form!
+               Else populates comboboxes and opens sql connection
+
+             */
+            if (Modules.clsData.CheckForStockItems())
+            {
+                try
+                {
+                    Modules.clsData.PopulateComboBoxes(this.CMBLOT_ID, Modules.clsTables.CNST_STR_STOCK_LOT, "", "", "", "", "", false);
+                    Modules.clsData.PopulateComboBoxes(this.CMBSTKI_ItemID, Modules.clsTables.CNST_STR_STOCK_ITEMS, "", "", "", "", "", false);
+                    this.LocationChanged += Modules.clsView.FormLocationChanged;
+                    penTemp = new Pen(Color.Black, 1);
+                    penTemp.Color = Color.Black;
+                    //apply system theme
+                    Modules.clsView.SetTheme(this, null);
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Database Error Cannot Retrieve Data!", "Report Failed", MessageBoxButtons.OK, MessageBoxIcon.Stop);
+                    blnShow = false;
+                }
+            }
         }
     }
 }

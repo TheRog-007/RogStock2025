@@ -424,6 +424,5 @@ namespace RogStock2025.Screens
 
             blnOk = false;
         }
-
     }
 }

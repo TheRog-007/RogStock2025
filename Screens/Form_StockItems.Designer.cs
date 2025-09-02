@@ -1,4 +1,11 @@
-﻿namespace RogStock2025.Screens
+﻿using System;
+using System.Collections.Generic;
+using System.Drawing;
+using System.Linq;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace RogStock2025.Screens
 {
     partial class frmStockItems
     {
@@ -28,449 +35,432 @@
         /// </summary>
         private void InitializeComponent()
         {
-            BTNSave = new Button();
-            BTNClose = new Button();
-            LBLSTKI_ItemID = new Label();
-            CMBSTKI_ItemID = new ComboBox();
-            BTNNew = new Button();
-            TABStockItem = new TabControl();
-            PGEDesc = new TabPage();
-            TXTSTKD_LongDesc = new TextBox();
-            LBLSTKD_LongDesc = new Label();
-            TXTSTKD_Desc = new TextBox();
-            LBLSTKD_Desc = new Label();
-            PGEMedia = new TabPage();
-            WEBPreview = new WebBrowser();
-            label8 = new Label();
-            BTNRemoveFile = new Button();
-            BTNAddFile = new Button();
-            LVMedia = new ListView();
-            columnHeader1 = new ColumnHeader();
-            columnHeader2 = new ColumnHeader();
-            label7 = new Label();
-            CMBSTKI_UOM = new ComboBox();
-            LBLSTKU_Desc = new Label();
-            CHKSTKI_LocLot = new CheckBox();
-            NUDSTKI_Price = new NumericUpDown();
-            LBLSTKI_Price = new Label();
-            CMBSTKI_ProductFamily = new ComboBox();
-            LBLSTKI_ProductFamily = new Label();
-            OFDSelectFile = new OpenFileDialog();
-            BTNUndo = new Button();
-            BTNDelete = new Button();
-            TXTHidden = new TextBox();
-            textBox1 = new TextBox();
-            BTNFind = new Button();
-            TABStockItem.SuspendLayout();
-            PGEDesc.SuspendLayout();
-            PGEMedia.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)NUDSTKI_Price).BeginInit();
-            SuspendLayout();
+            this.BTNSave = new System.Windows.Forms.Button();
+            this.BTNClose = new System.Windows.Forms.Button();
+            this.LBLSTKI_ItemID = new System.Windows.Forms.Label();
+            this.CMBSTKI_ItemID = new System.Windows.Forms.ComboBox();
+            this.BTNNew = new System.Windows.Forms.Button();
+            this.TABStockItem = new System.Windows.Forms.TabControl();
+            this.PGEDesc = new System.Windows.Forms.TabPage();
+            this.TXTSTKD_LongDesc = new System.Windows.Forms.TextBox();
+            this.LBLSTKD_LongDesc = new System.Windows.Forms.Label();
+            this.TXTSTKD_Desc = new System.Windows.Forms.TextBox();
+            this.LBLSTKD_Desc = new System.Windows.Forms.Label();
+            this.PGEMedia = new System.Windows.Forms.TabPage();
+            this.WEBPreview = new System.Windows.Forms.WebBrowser();
+            this.label8 = new System.Windows.Forms.Label();
+            this.BTNRemoveFile = new System.Windows.Forms.Button();
+            this.BTNAddFile = new System.Windows.Forms.Button();
+            this.LVMedia = new System.Windows.Forms.ListView();
+            this.columnHeader1 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
+            this.columnHeader2 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
+            this.label7 = new System.Windows.Forms.Label();
+            this.CMBSTKI_UOM = new System.Windows.Forms.ComboBox();
+            this.LBLSTKU_Desc = new System.Windows.Forms.Label();
+            this.CHKSTKI_LocLot = new System.Windows.Forms.CheckBox();
+            this.NUDSTKI_Price = new System.Windows.Forms.NumericUpDown();
+            this.LBLSTKI_Price = new System.Windows.Forms.Label();
+            this.CMBSTKI_ProductFamily = new System.Windows.Forms.ComboBox();
+            this.LBLSTKI_ProductFamily = new System.Windows.Forms.Label();
+            this.OFDSelectFile = new System.Windows.Forms.OpenFileDialog();
+            this.BTNUndo = new System.Windows.Forms.Button();
+            this.BTNDelete = new System.Windows.Forms.Button();
+            this.TXTHidden = new System.Windows.Forms.TextBox();
+            this.textBox1 = new System.Windows.Forms.TextBox();
+            this.BTNFind = new System.Windows.Forms.Button();
+            this.TABStockItem.SuspendLayout();
+            this.PGEDesc.SuspendLayout();
+            this.PGEMedia.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.NUDSTKI_Price)).BeginInit();
+            this.SuspendLayout();
             // 
             // BTNSave
             // 
-            BTNSave.Location = new Point(21, 535);
-            BTNSave.Margin = new Padding(4, 3, 4, 3);
-            BTNSave.Name = "BTNSave";
-            BTNSave.Size = new Size(88, 27);
-            BTNSave.TabIndex = 7;
-            BTNSave.Text = "Save";
-            BTNSave.UseVisualStyleBackColor = true;
-            BTNSave.Click += BTNSave_Click;
+            this.BTNSave.Location = new System.Drawing.Point(18, 464);
+            this.BTNSave.Name = "BTNSave";
+            this.BTNSave.Size = new System.Drawing.Size(75, 23);
+            this.BTNSave.TabIndex = 7;
+            this.BTNSave.Text = "Save";
+            this.BTNSave.UseVisualStyleBackColor = true;
+            this.BTNSave.Click += new System.EventHandler(this.BTNSave_Click);
             // 
             // BTNClose
             // 
-            BTNClose.DialogResult = DialogResult.Cancel;
-            BTNClose.Location = new Point(780, 534);
-            BTNClose.Margin = new Padding(4, 3, 4, 3);
-            BTNClose.Name = "BTNClose";
-            BTNClose.Size = new Size(88, 27);
-            BTNClose.TabIndex = 10;
-            BTNClose.Text = "Close";
-            BTNClose.UseVisualStyleBackColor = true;
-            BTNClose.Click += BTNClose_Click;
+            this.BTNClose.DialogResult = System.Windows.Forms.DialogResult.Cancel;
+            this.BTNClose.Location = new System.Drawing.Point(669, 463);
+            this.BTNClose.Name = "BTNClose";
+            this.BTNClose.Size = new System.Drawing.Size(75, 23);
+            this.BTNClose.TabIndex = 10;
+            this.BTNClose.Text = "Close";
+            this.BTNClose.UseVisualStyleBackColor = true;
+            this.BTNClose.Click += new System.EventHandler(this.BTNClose_Click);
             // 
             // LBLSTKI_ItemID
             // 
-            LBLSTKI_ItemID.AutoSize = true;
-            LBLSTKI_ItemID.ForeColor = Color.Red;
-            LBLSTKI_ItemID.Location = new Point(9, 16);
-            LBLSTKI_ItemID.Margin = new Padding(4, 0, 4, 0);
-            LBLSTKI_ItemID.Name = "LBLSTKI_ItemID";
-            LBLSTKI_ItemID.Size = new Size(45, 15);
-            LBLSTKI_ItemID.TabIndex = 2;
-            LBLSTKI_ItemID.Text = "Item ID";
+            this.LBLSTKI_ItemID.AutoSize = true;
+            this.LBLSTKI_ItemID.ForeColor = System.Drawing.Color.Red;
+            this.LBLSTKI_ItemID.Location = new System.Drawing.Point(8, 14);
+            this.LBLSTKI_ItemID.Name = "LBLSTKI_ItemID";
+            this.LBLSTKI_ItemID.Size = new System.Drawing.Size(41, 13);
+            this.LBLSTKI_ItemID.TabIndex = 2;
+            this.LBLSTKI_ItemID.Text = "Item ID";
             // 
             // CMBSTKI_ItemID
             // 
-            CMBSTKI_ItemID.FormattingEnabled = true;
-            CMBSTKI_ItemID.Location = new Point(68, 13);
-            CMBSTKI_ItemID.Margin = new Padding(4, 3, 4, 3);
-            CMBSTKI_ItemID.MaxLength = 50;
-            CMBSTKI_ItemID.Name = "CMBSTKI_ItemID";
-            CMBSTKI_ItemID.Size = new Size(354, 23);
-            CMBSTKI_ItemID.TabIndex = 0;
-            CMBSTKI_ItemID.Tag = "1";
-            CMBSTKI_ItemID.TextUpdate += CMBSTKI_ItemID_TextUpdate;
-            CMBSTKI_ItemID.SelectedValueChanged += CMBSTKI_ItemID_SelectedValueChanged;
-            CMBSTKI_ItemID.TextChanged += CMBSTKI_ItemID_TextChanged;
-            CMBSTKI_ItemID.Enter += CMBSTKI_ItemID_Enter;
-            CMBSTKI_ItemID.Leave += CMBSTKI_ItemID_Leave;
+            this.CMBSTKI_ItemID.FormattingEnabled = true;
+            this.CMBSTKI_ItemID.Location = new System.Drawing.Point(58, 11);
+            this.CMBSTKI_ItemID.MaxLength = 50;
+            this.CMBSTKI_ItemID.Name = "CMBSTKI_ItemID";
+            this.CMBSTKI_ItemID.Size = new System.Drawing.Size(304, 21);
+            this.CMBSTKI_ItemID.TabIndex = 0;
+            this.CMBSTKI_ItemID.Tag = "1";
+            this.CMBSTKI_ItemID.TextUpdate += new System.EventHandler(this.CMBSTKI_ItemID_TextUpdate);
+            this.CMBSTKI_ItemID.SelectedValueChanged += new System.EventHandler(this.CMBSTKI_ItemID_SelectedValueChanged);
+            this.CMBSTKI_ItemID.Enter += new System.EventHandler(this.CMBSTKI_ItemID_Enter);
+            this.CMBSTKI_ItemID.Leave += new System.EventHandler(this.CMBSTKI_ItemID_TextUpdate);
             // 
             // BTNNew
             // 
-            BTNNew.Location = new Point(429, 13);
-            BTNNew.Margin = new Padding(4, 3, 4, 3);
-            BTNNew.Name = "BTNNew";
-            BTNNew.Size = new Size(46, 23);
-            BTNNew.TabIndex = 1;
-            BTNNew.Text = "New";
-            BTNNew.UseVisualStyleBackColor = true;
-            BTNNew.Click += BTNNew_Click;
+            this.BTNNew.Location = new System.Drawing.Point(368, 11);
+            this.BTNNew.Name = "BTNNew";
+            this.BTNNew.Size = new System.Drawing.Size(39, 20);
+            this.BTNNew.TabIndex = 1;
+            this.BTNNew.Text = "New";
+            this.BTNNew.UseVisualStyleBackColor = true;
+            this.BTNNew.Click += new System.EventHandler(this.BTNNew_Click);
             // 
             // TABStockItem
             // 
-            TABStockItem.Controls.Add(PGEDesc);
-            TABStockItem.Controls.Add(PGEMedia);
-            TABStockItem.Location = new Point(23, 100);
-            TABStockItem.Margin = new Padding(4, 3, 4, 3);
-            TABStockItem.Name = "TABStockItem";
-            TABStockItem.SelectedIndex = 0;
-            TABStockItem.Size = new Size(854, 427);
-            TABStockItem.TabIndex = 6;
+            this.TABStockItem.Controls.Add(this.PGEDesc);
+            this.TABStockItem.Controls.Add(this.PGEMedia);
+            this.TABStockItem.Location = new System.Drawing.Point(20, 87);
+            this.TABStockItem.Name = "TABStockItem";
+            this.TABStockItem.SelectedIndex = 0;
+            this.TABStockItem.Size = new System.Drawing.Size(732, 370);
+            this.TABStockItem.TabIndex = 6;
             // 
             // PGEDesc
             // 
-            PGEDesc.Controls.Add(TXTSTKD_LongDesc);
-            PGEDesc.Controls.Add(LBLSTKD_LongDesc);
-            PGEDesc.Controls.Add(TXTSTKD_Desc);
-            PGEDesc.Controls.Add(LBLSTKD_Desc);
-            PGEDesc.Location = new Point(4, 24);
-            PGEDesc.Margin = new Padding(4, 3, 4, 3);
-            PGEDesc.Name = "PGEDesc";
-            PGEDesc.Padding = new Padding(4, 3, 4, 3);
-            PGEDesc.Size = new Size(846, 399);
-            PGEDesc.TabIndex = 0;
-            PGEDesc.Text = "Description";
-            PGEDesc.UseVisualStyleBackColor = true;
+            this.PGEDesc.Controls.Add(this.TXTSTKD_LongDesc);
+            this.PGEDesc.Controls.Add(this.LBLSTKD_LongDesc);
+            this.PGEDesc.Controls.Add(this.TXTSTKD_Desc);
+            this.PGEDesc.Controls.Add(this.LBLSTKD_Desc);
+            this.PGEDesc.Location = new System.Drawing.Point(4, 22);
+            this.PGEDesc.Name = "PGEDesc";
+            this.PGEDesc.Padding = new System.Windows.Forms.Padding(3, 3, 3, 3);
+            this.PGEDesc.Size = new System.Drawing.Size(724, 344);
+            this.PGEDesc.TabIndex = 0;
+            this.PGEDesc.Text = "Description";
+            this.PGEDesc.UseVisualStyleBackColor = true;
             // 
             // TXTSTKD_LongDesc
             // 
-            TXTSTKD_LongDesc.Location = new Point(24, 172);
-            TXTSTKD_LongDesc.Margin = new Padding(4, 3, 4, 3);
-            TXTSTKD_LongDesc.MaxLength = 4096;
-            TXTSTKD_LongDesc.Multiline = true;
-            TXTSTKD_LongDesc.Name = "TXTSTKD_LongDesc";
-            TXTSTKD_LongDesc.Size = new Size(790, 199);
-            TXTSTKD_LongDesc.TabIndex = 3;
+            this.TXTSTKD_LongDesc.Location = new System.Drawing.Point(21, 149);
+            this.TXTSTKD_LongDesc.MaxLength = 4096;
+            this.TXTSTKD_LongDesc.Multiline = true;
+            this.TXTSTKD_LongDesc.Name = "TXTSTKD_LongDesc";
+            this.TXTSTKD_LongDesc.Size = new System.Drawing.Size(678, 173);
+            this.TXTSTKD_LongDesc.TabIndex = 3;
             // 
             // LBLSTKD_LongDesc
             // 
-            LBLSTKD_LongDesc.AutoSize = true;
-            LBLSTKD_LongDesc.Location = new Point(21, 147);
-            LBLSTKD_LongDesc.Margin = new Padding(4, 0, 4, 0);
-            LBLSTKD_LongDesc.Name = "LBLSTKD_LongDesc";
-            LBLSTKD_LongDesc.Size = new Size(97, 15);
-            LBLSTKD_LongDesc.TabIndex = 2;
-            LBLSTKD_LongDesc.Text = "Long Description";
+            this.LBLSTKD_LongDesc.AutoSize = true;
+            this.LBLSTKD_LongDesc.Location = new System.Drawing.Point(18, 127);
+            this.LBLSTKD_LongDesc.Name = "LBLSTKD_LongDesc";
+            this.LBLSTKD_LongDesc.Size = new System.Drawing.Size(87, 13);
+            this.LBLSTKD_LongDesc.TabIndex = 2;
+            this.LBLSTKD_LongDesc.Text = "Long Description";
             // 
             // TXTSTKD_Desc
             // 
-            TXTSTKD_Desc.Location = new Point(24, 33);
-            TXTSTKD_Desc.Margin = new Padding(4, 3, 4, 3);
-            TXTSTKD_Desc.MaxLength = 523;
-            TXTSTKD_Desc.Multiline = true;
-            TXTSTKD_Desc.Name = "TXTSTKD_Desc";
-            TXTSTKD_Desc.Size = new Size(790, 96);
-            TXTSTKD_Desc.TabIndex = 1;
-            TXTSTKD_Desc.Tag = "1";
+            this.TXTSTKD_Desc.Location = new System.Drawing.Point(21, 29);
+            this.TXTSTKD_Desc.MaxLength = 523;
+            this.TXTSTKD_Desc.Multiline = true;
+            this.TXTSTKD_Desc.Name = "TXTSTKD_Desc";
+            this.TXTSTKD_Desc.Size = new System.Drawing.Size(678, 84);
+            this.TXTSTKD_Desc.TabIndex = 1;
+            this.TXTSTKD_Desc.Tag = "1";
             // 
             // LBLSTKD_Desc
             // 
-            LBLSTKD_Desc.AutoSize = true;
-            LBLSTKD_Desc.ForeColor = Color.Red;
-            LBLSTKD_Desc.Location = new Point(21, 14);
-            LBLSTKD_Desc.Margin = new Padding(4, 0, 4, 0);
-            LBLSTKD_Desc.Name = "LBLSTKD_Desc";
-            LBLSTKD_Desc.Size = new Size(67, 15);
-            LBLSTKD_Desc.TabIndex = 0;
-            LBLSTKD_Desc.Text = "Description";
+            this.LBLSTKD_Desc.AutoSize = true;
+            this.LBLSTKD_Desc.ForeColor = System.Drawing.Color.Red;
+            this.LBLSTKD_Desc.Location = new System.Drawing.Point(18, 12);
+            this.LBLSTKD_Desc.Name = "LBLSTKD_Desc";
+            this.LBLSTKD_Desc.Size = new System.Drawing.Size(60, 13);
+            this.LBLSTKD_Desc.TabIndex = 0;
+            this.LBLSTKD_Desc.Text = "Description";
             // 
             // PGEMedia
             // 
-            PGEMedia.Controls.Add(WEBPreview);
-            PGEMedia.Controls.Add(label8);
-            PGEMedia.Controls.Add(BTNRemoveFile);
-            PGEMedia.Controls.Add(BTNAddFile);
-            PGEMedia.Controls.Add(LVMedia);
-            PGEMedia.Controls.Add(label7);
-            PGEMedia.Location = new Point(4, 24);
-            PGEMedia.Margin = new Padding(4, 3, 4, 3);
-            PGEMedia.Name = "PGEMedia";
-            PGEMedia.Padding = new Padding(4, 3, 4, 3);
-            PGEMedia.Size = new Size(846, 399);
-            PGEMedia.TabIndex = 1;
-            PGEMedia.Text = "Media";
-            PGEMedia.UseVisualStyleBackColor = true;
+            this.PGEMedia.Controls.Add(this.WEBPreview);
+            this.PGEMedia.Controls.Add(this.label8);
+            this.PGEMedia.Controls.Add(this.BTNRemoveFile);
+            this.PGEMedia.Controls.Add(this.BTNAddFile);
+            this.PGEMedia.Controls.Add(this.LVMedia);
+            this.PGEMedia.Controls.Add(this.label7);
+            this.PGEMedia.Location = new System.Drawing.Point(4, 22);
+            this.PGEMedia.Name = "PGEMedia";
+            this.PGEMedia.Padding = new System.Windows.Forms.Padding(3, 3, 3, 3);
+            this.PGEMedia.Size = new System.Drawing.Size(724, 344);
+            this.PGEMedia.TabIndex = 1;
+            this.PGEMedia.Text = "Media";
+            this.PGEMedia.UseVisualStyleBackColor = true;
             // 
             // WEBPreview
             // 
-            WEBPreview.Location = new Point(566, 57);
-            WEBPreview.Margin = new Padding(4, 3, 4, 3);
-            WEBPreview.MinimumSize = new Size(23, 23);
-            WEBPreview.Name = "WEBPreview";
-            WEBPreview.ScriptErrorsSuppressed = true;
-            WEBPreview.Size = new Size(258, 263);
-            WEBPreview.TabIndex = 6;
-            WEBPreview.WebBrowserShortcutsEnabled = false;
+            this.WEBPreview.Location = new System.Drawing.Point(485, 49);
+            this.WEBPreview.MinimumSize = new System.Drawing.Size(20, 20);
+            this.WEBPreview.Name = "WEBPreview";
+            this.WEBPreview.ScriptErrorsSuppressed = true;
+            this.WEBPreview.Size = new System.Drawing.Size(221, 228);
+            this.WEBPreview.TabIndex = 6;
+            this.WEBPreview.WebBrowserShortcutsEnabled = false;
             // 
             // label8
             // 
-            label8.AutoSize = true;
-            label8.Location = new Point(554, 23);
-            label8.Margin = new Padding(4, 0, 4, 0);
-            label8.Name = "label8";
-            label8.Size = new Size(84, 15);
-            label8.TabIndex = 5;
-            label8.Text = "Image Preview";
+            this.label8.AutoSize = true;
+            this.label8.Location = new System.Drawing.Point(475, 20);
+            this.label8.Name = "label8";
+            this.label8.Size = new System.Drawing.Size(77, 13);
+            this.label8.TabIndex = 5;
+            this.label8.Text = "Image Preview";
             // 
             // BTNRemoveFile
             // 
-            BTNRemoveFile.Location = new Point(182, 344);
-            BTNRemoveFile.Margin = new Padding(4, 3, 4, 3);
-            BTNRemoveFile.Name = "BTNRemoveFile";
-            BTNRemoveFile.Size = new Size(94, 27);
-            BTNRemoveFile.TabIndex = 4;
-            BTNRemoveFile.Text = "Remove File";
-            BTNRemoveFile.UseVisualStyleBackColor = true;
-            BTNRemoveFile.Click += BTNRemoveFile_Click;
+            this.BTNRemoveFile.Location = new System.Drawing.Point(156, 298);
+            this.BTNRemoveFile.Name = "BTNRemoveFile";
+            this.BTNRemoveFile.Size = new System.Drawing.Size(81, 23);
+            this.BTNRemoveFile.TabIndex = 4;
+            this.BTNRemoveFile.Text = "Remove File";
+            this.BTNRemoveFile.UseVisualStyleBackColor = true;
+            this.BTNRemoveFile.Click += new System.EventHandler(this.BTNRemoveFile_Click);
             // 
             // BTNAddFile
             // 
-            BTNAddFile.Location = new Point(23, 344);
-            BTNAddFile.Margin = new Padding(4, 3, 4, 3);
-            BTNAddFile.Name = "BTNAddFile";
-            BTNAddFile.Size = new Size(88, 27);
-            BTNAddFile.TabIndex = 2;
-            BTNAddFile.Text = "Add File";
-            BTNAddFile.UseVisualStyleBackColor = true;
-            BTNAddFile.Click += BTNAddFile_Click;
+            this.BTNAddFile.Location = new System.Drawing.Point(20, 298);
+            this.BTNAddFile.Name = "BTNAddFile";
+            this.BTNAddFile.Size = new System.Drawing.Size(75, 23);
+            this.BTNAddFile.TabIndex = 2;
+            this.BTNAddFile.Text = "Add File";
+            this.BTNAddFile.UseVisualStyleBackColor = true;
+            this.BTNAddFile.Click += new System.EventHandler(this.BTNAddFile_Click);
             // 
             // LVMedia
             // 
-            LVMedia.Columns.AddRange(new ColumnHeader[] { columnHeader1, columnHeader2 });
-            LVMedia.Location = new Point(27, 57);
-            LVMedia.Margin = new Padding(4, 3, 4, 3);
-            LVMedia.Name = "LVMedia";
-            LVMedia.Size = new Size(506, 262);
-            LVMedia.TabIndex = 1;
-            LVMedia.UseCompatibleStateImageBehavior = false;
-            LVMedia.View = View.Details;
-            LVMedia.DoubleClick += LVMedia_DoubleClick;
+            this.LVMedia.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
+            this.columnHeader1,
+            this.columnHeader2});
+            this.LVMedia.HideSelection = false;
+            this.LVMedia.Location = new System.Drawing.Point(23, 49);
+            this.LVMedia.Name = "LVMedia";
+            this.LVMedia.Size = new System.Drawing.Size(434, 228);
+            this.LVMedia.TabIndex = 1;
+            this.LVMedia.UseCompatibleStateImageBehavior = false;
+            this.LVMedia.View = System.Windows.Forms.View.Details;
+            this.LVMedia.DoubleClick += new System.EventHandler(this.LVMedia_DoubleClick);
             // 
             // columnHeader1
             // 
-            columnHeader1.Text = "Path";
-            columnHeader1.Width = 600;
+            this.columnHeader1.Text = "Path";
+            this.columnHeader1.Width = 600;
             // 
             // columnHeader2
             // 
-            columnHeader2.Text = "type";
-            columnHeader2.Width = 0;
+            this.columnHeader2.Text = "type";
+            this.columnHeader2.Width = 0;
             // 
             // label7
             // 
-            label7.AutoSize = true;
-            label7.Location = new Point(23, 24);
-            label7.Margin = new Padding(4, 0, 4, 0);
-            label7.Name = "label7";
-            label7.Size = new Size(112, 15);
-            label7.TabIndex = 0;
-            label7.Text = "Media Maintenance";
+            this.label7.AutoSize = true;
+            this.label7.Location = new System.Drawing.Point(20, 21);
+            this.label7.Name = "label7";
+            this.label7.Size = new System.Drawing.Size(101, 13);
+            this.label7.TabIndex = 0;
+            this.label7.Text = "Media Maintenance";
             // 
             // CMBSTKI_UOM
             // 
-            CMBSTKI_UOM.FormattingEnabled = true;
-            CMBSTKI_UOM.Location = new Point(68, 44);
-            CMBSTKI_UOM.Margin = new Padding(4, 3, 4, 3);
-            CMBSTKI_UOM.MaxLength = 20;
-            CMBSTKI_UOM.Name = "CMBSTKI_UOM";
-            CMBSTKI_UOM.Size = new Size(115, 23);
-            CMBSTKI_UOM.TabIndex = 2;
-            CMBSTKI_UOM.Tag = "1";
-            CMBSTKI_UOM.Leave += CMBSTKI_UOM_Leave;
+            this.CMBSTKI_UOM.FormattingEnabled = true;
+            this.CMBSTKI_UOM.Location = new System.Drawing.Point(58, 38);
+            this.CMBSTKI_UOM.MaxLength = 20;
+            this.CMBSTKI_UOM.Name = "CMBSTKI_UOM";
+            this.CMBSTKI_UOM.Size = new System.Drawing.Size(99, 21);
+            this.CMBSTKI_UOM.TabIndex = 2;
+            this.CMBSTKI_UOM.Tag = "1";
+            this.CMBSTKI_UOM.Leave += new System.EventHandler(this.CMBSTKI_UOM_Leave);
             // 
             // LBLSTKU_Desc
             // 
-            LBLSTKU_Desc.AutoSize = true;
-            LBLSTKU_Desc.ForeColor = Color.Red;
-            LBLSTKU_Desc.Location = new Point(9, 51);
-            LBLSTKU_Desc.Margin = new Padding(4, 0, 4, 0);
-            LBLSTKU_Desc.Name = "LBLSTKU_Desc";
-            LBLSTKU_Desc.Size = new Size(35, 15);
-            LBLSTKU_Desc.TabIndex = 6;
-            LBLSTKU_Desc.Text = "UOM";
+            this.LBLSTKU_Desc.AutoSize = true;
+            this.LBLSTKU_Desc.ForeColor = System.Drawing.Color.Red;
+            this.LBLSTKU_Desc.Location = new System.Drawing.Point(8, 44);
+            this.LBLSTKU_Desc.Name = "LBLSTKU_Desc";
+            this.LBLSTKU_Desc.Size = new System.Drawing.Size(32, 13);
+            this.LBLSTKU_Desc.TabIndex = 6;
+            this.LBLSTKU_Desc.Text = "UOM";
             // 
             // CHKSTKI_LocLot
             // 
-            CHKSTKI_LocLot.AutoSize = true;
-            CHKSTKI_LocLot.Checked = true;
-            CHKSTKI_LocLot.CheckState = CheckState.Checked;
-            CHKSTKI_LocLot.Location = new Point(651, 45);
-            CHKSTKI_LocLot.Margin = new Padding(4, 3, 4, 3);
-            CHKSTKI_LocLot.Name = "CHKSTKI_LocLot";
-            CHKSTKI_LocLot.Size = new Size(115, 19);
-            CHKSTKI_LocLot.TabIndex = 5;
-            CHKSTKI_LocLot.Text = "Loc/Lot Tracked?";
-            CHKSTKI_LocLot.UseVisualStyleBackColor = true;
-            CHKSTKI_LocLot.CheckedChanged += CHKSTKI_LocLot_CheckedChanged;
+            this.CHKSTKI_LocLot.AutoSize = true;
+            this.CHKSTKI_LocLot.Checked = true;
+            this.CHKSTKI_LocLot.CheckState = System.Windows.Forms.CheckState.Checked;
+            this.CHKSTKI_LocLot.Location = new System.Drawing.Point(558, 39);
+            this.CHKSTKI_LocLot.Name = "CHKSTKI_LocLot";
+            this.CHKSTKI_LocLot.Size = new System.Drawing.Size(113, 17);
+            this.CHKSTKI_LocLot.TabIndex = 5;
+            this.CHKSTKI_LocLot.Text = "Loc/Lot Tracked?";
+            this.CHKSTKI_LocLot.UseVisualStyleBackColor = true;
+            this.CHKSTKI_LocLot.CheckedChanged += new System.EventHandler(this.CHKSTKI_LocLot_CheckedChanged);
             // 
             // NUDSTKI_Price
             // 
-            NUDSTKI_Price.Location = new Point(539, 44);
-            NUDSTKI_Price.Margin = new Padding(4, 3, 4, 3);
-            NUDSTKI_Price.Maximum = new decimal(new int[] { 9999, 0, 0, 0 });
-            NUDSTKI_Price.Minimum = new decimal(new int[] { 1, 0, 0, 131072 });
-            NUDSTKI_Price.Name = "NUDSTKI_Price";
-            NUDSTKI_Price.Size = new Size(93, 23);
-            NUDSTKI_Price.TabIndex = 4;
-            NUDSTKI_Price.Value = new decimal(new int[] { 1, 0, 0, 131072 });
+            this.NUDSTKI_Price.Location = new System.Drawing.Point(462, 38);
+            this.NUDSTKI_Price.Maximum = new decimal(new int[] {
+            9999,
+            0,
+            0,
+            0});
+            this.NUDSTKI_Price.Minimum = new decimal(new int[] {
+            1,
+            0,
+            0,
+            131072});
+            this.NUDSTKI_Price.Name = "NUDSTKI_Price";
+            this.NUDSTKI_Price.Size = new System.Drawing.Size(80, 20);
+            this.NUDSTKI_Price.TabIndex = 4;
+            this.NUDSTKI_Price.Value = new decimal(new int[] {
+            1,
+            0,
+            0,
+            131072});
             // 
             // LBLSTKI_Price
             // 
-            LBLSTKI_Price.AutoSize = true;
-            LBLSTKI_Price.Location = new Point(481, 48);
-            LBLSTKI_Price.Margin = new Padding(4, 0, 4, 0);
-            LBLSTKI_Price.Name = "LBLSTKI_Price";
-            LBLSTKI_Price.Size = new Size(33, 15);
-            LBLSTKI_Price.TabIndex = 10;
-            LBLSTKI_Price.Text = "Price";
+            this.LBLSTKI_Price.AutoSize = true;
+            this.LBLSTKI_Price.Location = new System.Drawing.Point(412, 42);
+            this.LBLSTKI_Price.Name = "LBLSTKI_Price";
+            this.LBLSTKI_Price.Size = new System.Drawing.Size(31, 13);
+            this.LBLSTKI_Price.TabIndex = 10;
+            this.LBLSTKI_Price.Text = "Price";
             // 
             // CMBSTKI_ProductFamily
             // 
-            CMBSTKI_ProductFamily.FormattingEnabled = true;
-            CMBSTKI_ProductFamily.Location = new Point(310, 44);
-            CMBSTKI_ProductFamily.Margin = new Padding(4, 3, 4, 3);
-            CMBSTKI_ProductFamily.MaxLength = 30;
-            CMBSTKI_ProductFamily.Name = "CMBSTKI_ProductFamily";
-            CMBSTKI_ProductFamily.Size = new Size(140, 23);
-            CMBSTKI_ProductFamily.TabIndex = 3;
-            CMBSTKI_ProductFamily.Tag = "1";
-            CMBSTKI_ProductFamily.Leave += CMBSTKI_ProductFamily_Leave;
+            this.CMBSTKI_ProductFamily.FormattingEnabled = true;
+            this.CMBSTKI_ProductFamily.Location = new System.Drawing.Point(266, 38);
+            this.CMBSTKI_ProductFamily.MaxLength = 30;
+            this.CMBSTKI_ProductFamily.Name = "CMBSTKI_ProductFamily";
+            this.CMBSTKI_ProductFamily.Size = new System.Drawing.Size(121, 21);
+            this.CMBSTKI_ProductFamily.TabIndex = 3;
+            this.CMBSTKI_ProductFamily.Tag = "1";
+            this.CMBSTKI_ProductFamily.Leave += new System.EventHandler(this.CMBSTKI_ProductFamily_Leave);
             // 
             // LBLSTKI_ProductFamily
             // 
-            LBLSTKI_ProductFamily.AutoSize = true;
-            LBLSTKI_ProductFamily.ForeColor = Color.Red;
-            LBLSTKI_ProductFamily.Location = new Point(210, 51);
-            LBLSTKI_ProductFamily.Margin = new Padding(4, 0, 4, 0);
-            LBLSTKI_ProductFamily.Name = "LBLSTKI_ProductFamily";
-            LBLSTKI_ProductFamily.Size = new Size(87, 15);
-            LBLSTKI_ProductFamily.TabIndex = 8;
-            LBLSTKI_ProductFamily.Text = "Product Family";
+            this.LBLSTKI_ProductFamily.AutoSize = true;
+            this.LBLSTKI_ProductFamily.ForeColor = System.Drawing.Color.Red;
+            this.LBLSTKI_ProductFamily.Location = new System.Drawing.Point(180, 44);
+            this.LBLSTKI_ProductFamily.Name = "LBLSTKI_ProductFamily";
+            this.LBLSTKI_ProductFamily.Size = new System.Drawing.Size(76, 13);
+            this.LBLSTKI_ProductFamily.TabIndex = 8;
+            this.LBLSTKI_ProductFamily.Text = "Product Family";
             // 
             // OFDSelectFile
             // 
-            OFDSelectFile.DefaultExt = "*.jpg";
-            OFDSelectFile.Filter = "JPEG Image|*.jpg|PNG Image|*.png|GIF Image|*.gif|PDF|*.pdf";
-            OFDSelectFile.InitialDirectory = "C:\\";
-            OFDSelectFile.RestoreDirectory = true;
+            this.OFDSelectFile.DefaultExt = "*.jpg";
+            this.OFDSelectFile.Filter = "JPEG Image|*.jpg|PNG Image|*.png|GIF Image|*.gif|PDF|*.pdf";
+            this.OFDSelectFile.InitialDirectory = "C:\\";
+            this.OFDSelectFile.RestoreDirectory = true;
             // 
             // BTNUndo
             // 
-            BTNUndo.Location = new Point(214, 535);
-            BTNUndo.Margin = new Padding(4, 3, 4, 3);
-            BTNUndo.Name = "BTNUndo";
-            BTNUndo.Size = new Size(88, 27);
-            BTNUndo.TabIndex = 8;
-            BTNUndo.Text = "Undo";
-            BTNUndo.UseVisualStyleBackColor = true;
-            BTNUndo.Click += BTNUndo_Click;
+            this.BTNUndo.Location = new System.Drawing.Point(183, 464);
+            this.BTNUndo.Name = "BTNUndo";
+            this.BTNUndo.Size = new System.Drawing.Size(75, 23);
+            this.BTNUndo.TabIndex = 8;
+            this.BTNUndo.Text = "Undo";
+            this.BTNUndo.UseVisualStyleBackColor = true;
+            this.BTNUndo.Click += new System.EventHandler(this.BTNUndo_Click);
             // 
             // BTNDelete
             // 
-            BTNDelete.Location = new Point(335, 535);
-            BTNDelete.Margin = new Padding(4, 3, 4, 3);
-            BTNDelete.Name = "BTNDelete";
-            BTNDelete.Size = new Size(88, 27);
-            BTNDelete.TabIndex = 9;
-            BTNDelete.Text = "Delete";
-            BTNDelete.UseVisualStyleBackColor = true;
-            BTNDelete.Click += BTNDelete_Click;
+            this.BTNDelete.Location = new System.Drawing.Point(287, 464);
+            this.BTNDelete.Name = "BTNDelete";
+            this.BTNDelete.Size = new System.Drawing.Size(75, 23);
+            this.BTNDelete.TabIndex = 9;
+            this.BTNDelete.Text = "Delete";
+            this.BTNDelete.UseVisualStyleBackColor = true;
+            this.BTNDelete.Click += new System.EventHandler(this.BTNDelete_Click);
             // 
             // TXTHidden
             // 
-            TXTHidden.BackColor = SystemColors.Control;
-            TXTHidden.Location = new Point(651, 70);
-            TXTHidden.Margin = new Padding(4, 3, 4, 3);
-            TXTHidden.Name = "TXTHidden";
-            TXTHidden.Size = new Size(116, 23);
-            TXTHidden.TabIndex = 11;
-            TXTHidden.Visible = false;
+            this.TXTHidden.BackColor = System.Drawing.SystemColors.Control;
+            this.TXTHidden.Location = new System.Drawing.Point(558, 61);
+            this.TXTHidden.Name = "TXTHidden";
+            this.TXTHidden.Size = new System.Drawing.Size(100, 20);
+            this.TXTHidden.TabIndex = 11;
+            this.TXTHidden.Visible = false;
             // 
             // textBox1
             // 
-            textBox1.BackColor = SystemColors.Control;
-            textBox1.BorderStyle = BorderStyle.None;
-            textBox1.ForeColor = SystemColors.Control;
-            textBox1.Location = new Point(439, 279);
-            textBox1.Margin = new Padding(4, 3, 4, 3);
-            textBox1.Name = "textBox1";
-            textBox1.Size = new Size(12, 16);
-            textBox1.TabIndex = 44;
-            textBox1.TabStop = false;
+            this.textBox1.BackColor = System.Drawing.SystemColors.Control;
+            this.textBox1.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.textBox1.ForeColor = System.Drawing.SystemColors.Control;
+            this.textBox1.Location = new System.Drawing.Point(376, 242);
+            this.textBox1.Name = "textBox1";
+            this.textBox1.Size = new System.Drawing.Size(10, 13);
+            this.textBox1.TabIndex = 44;
+            this.textBox1.TabStop = false;
             // 
             // BTNFind
             // 
-            BTNFind.Location = new Point(495, 13);
-            BTNFind.Margin = new Padding(4, 3, 4, 3);
-            BTNFind.Name = "BTNFind";
-            BTNFind.Size = new Size(46, 23);
-            BTNFind.TabIndex = 45;
-            BTNFind.Text = "Find";
-            BTNFind.UseVisualStyleBackColor = true;
-            BTNFind.Click += BTNFind_Click;
+            this.BTNFind.Location = new System.Drawing.Point(424, 11);
+            this.BTNFind.Name = "BTNFind";
+            this.BTNFind.Size = new System.Drawing.Size(39, 20);
+            this.BTNFind.TabIndex = 45;
+            this.BTNFind.Text = "Find";
+            this.BTNFind.UseVisualStyleBackColor = true;
+            this.BTNFind.Click += new System.EventHandler(this.BTNFind_Click);
             // 
             // frmStockItems
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
-            AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(890, 572);
-            Controls.Add(BTNFind);
-            Controls.Add(textBox1);
-            Controls.Add(TXTHidden);
-            Controls.Add(BTNDelete);
-            Controls.Add(BTNUndo);
-            Controls.Add(CHKSTKI_LocLot);
-            Controls.Add(NUDSTKI_Price);
-            Controls.Add(LBLSTKI_Price);
-            Controls.Add(CMBSTKI_ProductFamily);
-            Controls.Add(LBLSTKI_ProductFamily);
-            Controls.Add(CMBSTKI_UOM);
-            Controls.Add(LBLSTKU_Desc);
-            Controls.Add(TABStockItem);
-            Controls.Add(BTNNew);
-            Controls.Add(CMBSTKI_ItemID);
-            Controls.Add(LBLSTKI_ItemID);
-            Controls.Add(BTNClose);
-            Controls.Add(BTNSave);
-            FormBorderStyle = FormBorderStyle.FixedSingle;
-            Margin = new Padding(4, 3, 4, 3);
-            MaximizeBox = false;
-            Name = "frmStockItems";
-            StartPosition = FormStartPosition.CenterScreen;
-            Text = "Stock Items Maintenance";
-            Load += frmStockItems_Load;
-            Shown += frmStockItems_Shown;
-            Paint += frmStockItems_Paint;
-            TABStockItem.ResumeLayout(false);
-            PGEDesc.ResumeLayout(false);
-            PGEDesc.PerformLayout();
-            PGEMedia.ResumeLayout(false);
-            PGEMedia.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)NUDSTKI_Price).EndInit();
-            ResumeLayout(false);
-            PerformLayout();
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.ClientSize = new System.Drawing.Size(763, 496);
+            this.Controls.Add(this.BTNFind);
+            this.Controls.Add(this.textBox1);
+            this.Controls.Add(this.TXTHidden);
+            this.Controls.Add(this.BTNDelete);
+            this.Controls.Add(this.BTNUndo);
+            this.Controls.Add(this.CHKSTKI_LocLot);
+            this.Controls.Add(this.NUDSTKI_Price);
+            this.Controls.Add(this.LBLSTKI_Price);
+            this.Controls.Add(this.CMBSTKI_ProductFamily);
+            this.Controls.Add(this.LBLSTKI_ProductFamily);
+            this.Controls.Add(this.CMBSTKI_UOM);
+            this.Controls.Add(this.LBLSTKU_Desc);
+            this.Controls.Add(this.TABStockItem);
+            this.Controls.Add(this.BTNNew);
+            this.Controls.Add(this.CMBSTKI_ItemID);
+            this.Controls.Add(this.LBLSTKI_ItemID);
+            this.Controls.Add(this.BTNClose);
+            this.Controls.Add(this.BTNSave);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
+            this.MaximizeBox = false;
+            this.Name = "frmStockItems";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            this.Text = "Stock Items Maintenance";
+            this.Load += new System.EventHandler(this.frmStockItems_Load);
+            this.Shown += new System.EventHandler(this.frmStockItems_Shown);
+            this.Paint += new System.Windows.Forms.PaintEventHandler(this.frmStockItems_Paint);
+            this.TABStockItem.ResumeLayout(false);
+            this.PGEDesc.ResumeLayout(false);
+            this.PGEDesc.PerformLayout();
+            this.PGEMedia.ResumeLayout(false);
+            this.PGEMedia.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.NUDSTKI_Price)).EndInit();
+            this.ResumeLayout(false);
+            this.PerformLayout();
 
         }
 

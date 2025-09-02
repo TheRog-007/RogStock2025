@@ -1,18 +1,18 @@
-﻿using Microsoft.Reporting.WinForms;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
-using Microsoft.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using Microsoft.Data.SqlClient;
+using Microsoft.Reporting.WinForms;
 
 namespace RogStock2025.Screens
 {
-    public partial class frmReportLocations : Form
+    public partial class frmReportLocationsListing : Form
     {
 
 
@@ -25,14 +25,10 @@ namespace RogStock2025.Screens
          */
 
         bool blnShow = true;
-        //data table vars
-        SqlConnection SQLConn;
-        SqlCommand SQLCmd = new SqlCommand();
-        SqlDataAdapter DADLoc;
-        DataSet DSTLoc;
+        //data table va
         Pen penTemp;
 
-        public frmReportLocations()
+        public frmReportLocationsListing()
         {
             InitializeComponent();
         }
@@ -47,7 +43,7 @@ namespace RogStock2025.Screens
              */
             if (this.CHKALLItems.Checked)
             {
-                this.CMBSTKI_ItemID.Text = string.Empty;;
+                this.CMBSTKI_ItemID.Text = string.Empty; ;
             }
         }
 
@@ -61,7 +57,7 @@ namespace RogStock2025.Screens
              */
             if (this.CHKAllLocations.Checked)
             {
-                this.CMBLOC_Location.Text = string.Empty;;
+                this.CMBLOC_Location.Text = string.Empty; ;
             }
         }
 
@@ -73,8 +69,11 @@ namespace RogStock2025.Screens
                   Checks if typed value in list
 
              */
+
             if (Modules.clsView.ValueInCombobox(this.CMBSTKI_ItemID, this.CMBSTKI_ItemID.Text))
             {
+                //populate locations for item list
+                Modules.clsData.PopulateComboBoxes(this.CMBLOC_Location, Modules.clsTables.CNST_STR_STOCK_LOC, "LOC_ItemID", this.CMBSTKI_ItemID.Text, "", "", "", false);
                 this.CHKALLItems.Checked = false;
             }
         }
@@ -85,10 +84,12 @@ namespace RogStock2025.Screens
                   Created 10/03/2025 By Roger Williams
 
 
+            */
 
-             */
             if (Modules.clsView.ValueInCombobox(this.CMBSTKI_ItemID, this.CMBSTKI_ItemID.Text))
             {
+                //populate locations for item list
+                Modules.clsData.PopulateComboBoxes(this.CMBLOC_Location, Modules.clsTables.CNST_STR_STOCK_LOC, "LOC_ItemID", this.CMBSTKI_ItemID.Text, "", "", "", false);
                 this.CHKALLItems.Checked = false;
             }
         }
@@ -134,8 +135,6 @@ namespace RogStock2025.Screens
             {
                 try
                 {
-                    SQLConn = new SqlConnection(Modules.clsData.CNST_STR_ODBC);
-                    SQLConn.Open();
                     Modules.clsData.PopulateComboBoxes(this.CMBLOC_Location, Modules.clsTables.CNST_STR_STOCK_LOC, "", "", "", "", "", false);
                     Modules.clsData.PopulateComboBoxes(this.CMBSTKI_ItemID, Modules.clsTables.CNST_STR_STOCK_ITEMS, "", "", "", "", "", false);
                     this.LocationChanged += Modules.clsView.FormLocationChanged;
@@ -163,7 +162,7 @@ namespace RogStock2025.Screens
             */
 
             //draw line
-             e.Graphics.DrawLine(penTemp, 0, 108, this.Width, 108);
+            e.Graphics.DrawLine(penTemp, 0, 108, this.Width, 108);
         }
 
         private void BTNShow_Click(object sender, EventArgs e)
@@ -176,67 +175,95 @@ namespace RogStock2025.Screens
             */
 
             ReportDataSource RDSReportDataSource = new ReportDataSource();
+            SqlCommand SQLCmd = null;
+            SqlConnection SQLConn;
+            SqlDataAdapter DADLoc;
+            DataSet DSTLoc;
+            DataTable TBLTemp;
+           
+            //make sure something selected!
+            if (this.CMBSTKI_ItemID.Text.Length == 0 && this.CHKALLItems.Checked == false)
+            {
+                MessageBox.Show("Need Item ID Or Check ALL Box!", "Missing Data", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                return;
+            }
 
+            if (this.CMBLOC_Location.Text.Length == 0 && this.CHKAllLocations.Checked == false)
+            {
+                MessageBox.Show("Need Location Or Check ALL Box!!", "Missing Data", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                return;
+            }
 
             try
             {
-                SQLCmd.Connection = SQLConn;
-                //get location data
-                DSTLoc = new DataSet();
-
-                //check for filter options
-                if (this.CHKALLItems.Checked)
+                using (SQLConn = new SqlConnection(Modules.clsData.CNST_STR_ODBC))
                 {
-                    //check if filtering item ID
-                    SQLCmd.CommandText = "SELECT * FROM " + Modules.clsTables.CNST_STR_STOCK_LOC;
-                }
-                else
-                {
-                    SQLCmd.CommandText = "SELECT * FROM " + Modules.clsTables.CNST_STR_STOCK_LOC + " WHERE LOC_ItemID = '" + this.CMBSTKI_ItemID.Text + "'";
-                }
+                    SQLConn.Open();
+                    //get location data
+                    DSTLoc = new DataSet();
+                    SQLCmd = SQLConn.CreateCommand();
 
+                    //check for filter options
+                    if (this.CHKALLItems.Checked)
+                    {
+                        //check if filtering item ID
+                        SQLCmd.CommandText = Modules.clsTables.CNST_STR_SELECT_STOCK_LOC;
+                    }
+                    else
+                    {
+                        SQLCmd.CommandText = Modules.clsTables.CNST_STR_SELECT_STOCK_LOC + " AND " + Modules.clsTables.CNST_STR_STOCK_LOC + ".LOC_ItemID = '" + this.CMBSTKI_ItemID.Text + "' ";
+                    }
 
-                if (this.CHKAllLocations.Checked == false)
-                {
-                        if (SQLCmd.CommandText.Contains("WHERE"))
+                    if (this.CHKAllLocations.Checked == false)
+                    {
+
+                        SQLCmd.CommandText += " AND " + Modules.clsTables.CNST_STR_STOCK_LOC + ".LOC_Location = '" + this.CMBLOC_Location.Text + "'";
+                    }
+
+                    SQLCmd.CommandText += ";"; // Modules.clsTables.CNST_STR_SELECT_STOCK_LOC_ORDERBY;
+
+                    //set report path
+                    this.RPTLocations.LocalReport.ReportPath = Modules.clsData.CNST_STR_REPORT_LOCATIONS;
+
+                    DSTLoc = new DataSet();
+                    DADLoc = new SqlDataAdapter(SQLCmd);
+                    DADLoc.Fill(DSTLoc, Modules.clsTables.CNST_STR_STOCK_LOC);
+
+                    if (DSTLoc.Tables[Modules.clsTables.CNST_STR_STOCK_LOC].Rows.Count != 0)
+                    {
+                        //link to reports dataset
+                      //  TBLTemp = new DSTLocations.Stock_LocDataTable().Clone();
+                        TBLTemp = new DataTable();
+                        TBLTemp.Columns.Clear();
+
+                        //re-create using fields in query
+                        foreach (DataColumn colTemp in DSTLoc.Tables[0].Columns)
                         {
-                            SQLCmd.CommandText += " AND LOC_Location = '" + this.CMBLOC_Location.Text + "'";
+                            TBLTemp.Columns.Add(colTemp.ColumnName);
                         }
-                        else
+
+                        //populate new table!
+                        foreach (DataRow DTRTemp in DSTLoc.Tables[0].Rows)
                         {
-                        SQLCmd.CommandText += " WHERE LOC_Location = '" + this.CMBLOC_Location.Text + "'";
+                            TBLTemp.Rows.Add(DTRTemp.ItemArray);
                         }
+
+                        this.RPTLocations.LocalReport.DataSources.Clear();
+                        //main report datasource = TBLTemp
+                        this.RPTLocations.LocalReport.DataSources.Add(new ReportDataSource("DataSet1", TBLTemp));
+                        this.RPTLocations.RefreshReport();
+                        this.RPTLocations.Enabled = true;
+                    }
+                    else
+                    {
+                        MessageBox.Show("No Records Found!", "No Data", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                    }
                 }
-
-                SQLCmd.CommandText += ";";
-
-                //set report path
-                this.RPTLocations.LocalReport.ReportPath = Modules.clsData.CNST_STR_REPORT_LOCATIONS;
-
-                DADLoc = new SqlDataAdapter(SQLCmd);
-                DADLoc.Fill(DSTLoc, Modules.clsTables.CNST_STR_STOCK_LOC);
-
-                if (DSTLoc.Tables[Modules.clsTables.CNST_STR_STOCK_LOC].Rows.Count != 0) 
-                {
-                      //main report datasource
-                    RDSReportDataSource.Name = "DataSet1";
-                    RDSReportDataSource.Value = DSTLoc.Tables[Modules.clsTables.CNST_STR_STOCK_LOC];
-
-                    this.RPTLocations.LocalReport.DataSources.Clear();
-                    this.RPTLocations.LocalReport.DataSources.Add(RDSReportDataSource);
-                    this.RPTLocations.RefreshReport();
-                    this.RPTLocations.Enabled = true;
-                }
-                else
-                {
-                    MessageBox.Show("No Records Found!", "No Data", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
-                }
-        }
+            }
             catch (Exception ex)
             {
                 MessageBox.Show("Database Error Cannot Retrieve Data!", "Report Failed", MessageBoxButtons.OK, MessageBoxIcon.Stop);
             }
-
         }
 
         private void BTNClose_Click(object sender, EventArgs e)

@@ -1,19 +1,19 @@
-﻿using Microsoft.Reporting.WinForms;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
-using Microsoft.Data.SqlClient;
 //using System.Data.SqlTypes;
 using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using Microsoft.Data.SqlClient;
+using Microsoft.Reporting.WinForms;
 
 namespace RogStock2025.Screens
 {
-    public partial class frmReportLocTRN : Form
+    public partial class frmReportLocTRNListing : Form
     {
         /*
               Created 13/02/2025 By Roger Williams
@@ -32,7 +32,7 @@ namespace RogStock2025.Screens
         Pen penTemp;
 
 
-        public frmReportLocTRN()
+        public frmReportLocTRNListing()
         {
             InitializeComponent();
         }
@@ -50,7 +50,7 @@ namespace RogStock2025.Screens
             SqlConnection SQLConn;
             SqlCommand SQLCmd;
             SqlDataReader SQLRead;
-            string strData = string.Empty;;
+            string strData = string.Empty; ;
 
             //clear combo
             this.CMBSTKI_ItemID.Items.Clear();
@@ -71,7 +71,7 @@ namespace RogStock2025.Screens
                         strData = SQLRead[0].ToString();
 
                         if (strData.Length != 0)
-                        { 
+                        {
                             this.CMBSTKI_ItemID.Items.Add(strData);
                         }
                     }
@@ -153,9 +153,39 @@ namespace RogStock2025.Screens
 
              */
             ReportDataSource RDSReportDataSource = new ReportDataSource();
-            string strDateFrom = string.Empty;;
-            string strDateTo = string.Empty;;
+            string strDateFrom = string.Empty; ;
+            string strDateTo = string.Empty; ;
 
+            if (this.CHKAllDates.Checked == false && this.DTEFrom.Value == null)
+            { 
+                MessageBox.Show("No Date Selected!", "No Data", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                return;
+            }
+
+            if (this.CHKAllDates.Checked == false && this.DTETo.Value == null)
+            {
+                MessageBox.Show("No Date Selected!", "No Data", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                return;
+            }
+
+
+            if (this.CHKALLItems.Checked == false && this.CMBSTKI_ItemID.Text == String.Empty)
+            {
+                MessageBox.Show("No Item Selected!", "No Data", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                return;
+            }
+
+            if (this.CHKAllLocations.Checked == false && this.CMBLOC_Location.Text == String.Empty)
+            {
+                MessageBox.Show("No Location Selected!", "No Data", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                return;
+            }
+
+            if (this.CHKALLOperations.Checked == false && this.CMBLOCT_Operation.Text == String.Empty)
+            {
+                MessageBox.Show("No Operation Selected!", "No Data", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                return;
+            }
 
             try
             {
@@ -164,19 +194,19 @@ namespace RogStock2025.Screens
                 DSTLocTRN = new DataSet();
 
                 //set report path
-                RPTItems = new ReportViewer();
-                RPTItems.LocalReport.ReportPath = Modules.clsData.CNST_STR_REPORT_LOCTRN;
+               // RPTLocTRN = new ReportViewer();
+                RPTLocTRN.LocalReport.ReportPath = Modules.clsData.CNST_STR_REPORT_LOCTRN;
 
                 //check for filter options
 
                 //check if filtering item ID
                 if (this.CHKALLItems.Checked)
                 {
-                    SQLCmd.CommandText = "SELECT * FROM " + Modules.clsTables.CNST_STR_LOCTRN;
+                    SQLCmd.CommandText = Modules.clsTables.CNST_STR_SELECT_LOCTRN;
                 }
                 else
                 {
-                    SQLCmd.CommandText = "SELECT * FROM " + Modules.clsTables.CNST_STR_LOCTRN + " WHERE LOCT_ItemID = '" + this.CMBSTKI_ItemID.Text + "'";
+                    SQLCmd.CommandText = Modules.clsTables.CNST_STR_SELECT_LOCTRN + " AND " + Modules.clsTables.CNST_STR_LOCTRN + ".LOCT_ItemID = '" + this.CMBSTKI_ItemID.Text + "' ";
                 }
 
                 //check if filtering location
@@ -184,18 +214,18 @@ namespace RogStock2025.Screens
                 {
                     if (SQLCmd.CommandText.Length == 0)
                     {
-                        SQLCmd.CommandText = "SELECT * FROM " + Modules.clsTables.CNST_STR_LOCTRN + " WHERE LOCT_Location = '" + this.CMBLOC_Location.Text + "'";
+                        SQLCmd.CommandText = Modules.clsTables.CNST_STR_SELECT_LOCTRN + " AND " + Modules.clsTables.CNST_STR_LOCTRN + ".LOCT_Location = '" + this.CMBLOC_Location.Text + "' ";
                     }
                     else
                     {
-                        if (SQLCmd.CommandText.Contains("WHERE"))
-                        {
-                            SQLCmd.CommandText += " AND LOCT_Location = '" + this.CMBLOC_Location.Text + "'";
-                        }
-                        else
-                        {
-                            SQLCmd.CommandText += " WHERE LOCT_Location = '" + this.CMBLOC_Location.Text + "'";
-                        }
+                        //if (SQLCmd.CommandText.Contains("WHERE"))
+                        //{
+                            SQLCmd.CommandText += " AND " + Modules.clsTables.CNST_STR_LOCTRN + ".LOCT_Location = '" + this.CMBLOC_Location.Text + "' ";
+                        //}
+                        //else
+                        //{
+                        //    SQLCmd.CommandText += " WHERE LOCT_Location = '" + this.CMBLOC_Location.Text + "'";
+                        //}
                     }
                 }
 
@@ -204,18 +234,18 @@ namespace RogStock2025.Screens
                 {
                     if (SQLCmd.CommandText.Length == 0)
                     {
-                        SQLCmd.CommandText = "SELECT * FROM " + Modules.clsTables.CNST_STR_LOCTRN + " WHERE LOCT_Operation = '" + this.CMBLOCT_Operation.Text + "'";
+                        SQLCmd.CommandText = Modules.clsTables.CNST_STR_SELECT_LOCTRN + "AND  " + Modules.clsTables.CNST_STR_LOCTRN + ".LOCT_Operation = '" + this.CMBLOCT_Operation.Text + "' ";
                     }
                     else
                     {
-                        if (SQLCmd.CommandText.Contains("WHERE"))
-                        {
-                            SQLCmd.CommandText += " AND LOCT_Operation = '" + this.CMBLOCT_Operation.Text + "'";
-                        }
-                        else
-                        {
-                            SQLCmd.CommandText +=  " WHERE LOCT_Operation = '" + this.CMBLOCT_Operation.Text + "'";
-                        }
+                        //if (SQLCmd.CommandText.Contains("WHERE"))
+                        //{
+                            SQLCmd.CommandText += " AND " + Modules.clsTables.CNST_STR_LOCTRN +".LOCT_Operation = '" + this.CMBLOCT_Operation.Text + "' ";
+                        //}
+                        //else
+                        //{
+                        //    SQLCmd.CommandText += " WHERE LOCT_Operation = '" + this.CMBLOCT_Operation.Text + "'";
+                        //}
                     }
                 }
 
@@ -227,22 +257,23 @@ namespace RogStock2025.Screens
 
                     if (SQLCmd.CommandText.Length == 0)
                     {
-                        SQLCmd.CommandText = "SELECT * FROM " + Modules.clsTables.CNST_STR_LOCTRN + " WHERE LOCT_DateTime BETWEEN '" +strDateFrom + "' AND '" + strDateTo + "'";
+                        SQLCmd.CommandText = Modules.clsTables.CNST_STR_SELECT_LOCTRN + " AND " + Modules.clsTables.CNST_STR_LOCTRN + ".LOCT_DateTime BETWEEN '" + strDateFrom + " 00:00:00' AND '" + strDateTo + " 23:59:59'";
                     }
                     else
                     {
-                        if (SQLCmd.CommandText.Contains("WHERE"))
-                        {
-                            SQLCmd.CommandText += " AND LOCT_DateTime BETWEEN '" + strDateFrom + "' AND '" + strDateTo + "'";
-                        }
-                        else
-                       {
-                            SQLCmd.CommandText += " WHERE LOCT_DateTime BETWEEN '" + strDateFrom + "' AND '" + strDateTo + "'";
-                        }
+                        //if (SQLCmd.CommandText.Contains("WHERE"))
+                        //{
+                            SQLCmd.CommandText += " AND " + Modules.clsTables.CNST_STR_LOCTRN + ".LOCT_DateTime BETWEEN '" + strDateFrom + " 00:00:00' AND '" + strDateTo + " 23:59:59'";
+                        //}
+                        //else
+                        //{
+                        //    SQLCmd.CommandText += " WHERE LOCT_DateTime BETWEEN '" + strDateFrom + "' AND '" + strDateTo + "'";
+                        //}
                     }
                 }
 
-                SQLCmd.CommandText += ";";
+                SQLCmd.CommandText += ";";   //Modules.clsTables.CNST_STR_SELECT_LOCTRN_ORDERBY;
+
                 DADLocTRN = new SqlDataAdapter(SQLCmd);
                 DADLocTRN.Fill(DSTLocTRN, Modules.clsTables.CNST_STR_LOCTRN);
 
@@ -252,10 +283,10 @@ namespace RogStock2025.Screens
                     RDSReportDataSource.Name = "DataSet1";
                     RDSReportDataSource.Value = DSTLocTRN.Tables[Modules.clsTables.CNST_STR_LOCTRN];
 
-                    RPTItems.LocalReport.DataSources.Clear();
-                    RPTItems.LocalReport.DataSources.Add(RDSReportDataSource);
-                    RPTItems.RefreshReport();
-                    RPTItems.Enabled = true;
+                    RPTLocTRN.LocalReport.DataSources.Clear();
+                    RPTLocTRN.LocalReport.DataSources.Add(RDSReportDataSource);
+                    RPTLocTRN.RefreshReport();
+                    RPTLocTRN.Enabled = true;
                 }
                 else
                 {
@@ -318,7 +349,7 @@ namespace RogStock2025.Screens
              */
             if (this.CHKAllLocations.Checked)
             {
-                this.CMBLOC_Location.Text = string.Empty;;
+                this.CMBLOC_Location.Text = string.Empty; ;
             }
         }
 
@@ -332,9 +363,9 @@ namespace RogStock2025.Screens
              */
             if (this.CHKALLOperations.Checked)
             {
-                this.CMBLOCT_Operation.Text = string.Empty;;
+                this.CMBLOCT_Operation.Text = string.Empty; ;
             }
-         }
+        }
 
         private void CHKAllDates_CheckedChanged(object sender, EventArgs e)
         {
@@ -366,7 +397,7 @@ namespace RogStock2025.Screens
              */
             if (this.CHKALLItems.Checked)
             {
-                this.CMBSTKI_ItemID.Text = string.Empty;;
+                this.CMBSTKI_ItemID.Text = string.Empty; ;
             }
         }
 
@@ -382,7 +413,7 @@ namespace RogStock2025.Screens
             {
                 this.CHKAllLocations.Checked = false;
             }
-           
+
         }
 
         private void CMBSTKI_ItemID_Leave(object sender, EventArgs e)
@@ -440,7 +471,7 @@ namespace RogStock2025.Screens
 
 
             */
-            this.CHKALLItems.Checked =false;
+            this.CHKALLItems.Checked = false;
         }
 
         private void frmReportLocTRN_Shown(object sender, EventArgs e)
@@ -493,5 +524,6 @@ namespace RogStock2025.Screens
             //draw line
             e.Graphics.DrawLine(penTemp, 0, 180, this.Width, 180);
         }
+
     }
 }

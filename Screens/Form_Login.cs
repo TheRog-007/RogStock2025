@@ -77,5 +77,5 @@ namespace RogStock2025
             //apply system theme
             Modules.clsView.SetTheme(this, null);
         }
-    }
+       }
 }

@@ -1,4 +1,11 @@
-﻿namespace RogStock2025.Screens
+﻿using System;
+using System.Collections.Generic;
+using System.Drawing;
+using System.Linq;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace RogStock2025.Screens
 {
     partial class frmFind
     {
@@ -28,673 +35,703 @@
         /// </summary>
         private void InitializeComponent()
         {
-            BTNClose = new Button();
-            BTNFind = new Button();
-            DGVResults = new DataGridView();
-            PANField6 = new Panel();
-            DTPField6To = new DateTimePicker();
-            DTPField6From = new DateTimePicker();
-            NUDField6 = new NumericUpDown();
-            TXTField6 = new TextBox();
-            LBLField6 = new Label();
-            CHKField6 = new CheckBox();
-            CMBField6Comparison = new ComboBox();
-            PANField5 = new Panel();
-            DTPField5To = new DateTimePicker();
-            DTPField5From = new DateTimePicker();
-            NUDField5 = new NumericUpDown();
-            TXTField5 = new TextBox();
-            LBLField5 = new Label();
-            CHKField5 = new CheckBox();
-            CMBField5Comparison = new ComboBox();
-            PANField4 = new Panel();
-            DTPField4To = new DateTimePicker();
-            DTPField4From = new DateTimePicker();
-            NUDField4 = new NumericUpDown();
-            TXTField4 = new TextBox();
-            LBLField4 = new Label();
-            CHKField4 = new CheckBox();
-            CMBField4Comparison = new ComboBox();
-            PANField2 = new Panel();
-            DTPField2To = new DateTimePicker();
-            DTPField2From = new DateTimePicker();
-            NUDField2 = new NumericUpDown();
-            TXTField2 = new TextBox();
-            LBLField2 = new Label();
-            CHKField2 = new CheckBox();
-            CMBField2Comparison = new ComboBox();
-            PANField3 = new Panel();
-            DTPField3o = new DateTimePicker();
-            DTPField3From = new DateTimePicker();
-            NUDField3 = new NumericUpDown();
-            TXTField3 = new TextBox();
-            LBLField3 = new Label();
-            CHKField3 = new CheckBox();
-            CMBField3Comparison = new ComboBox();
-            PANField1 = new Panel();
-            DTPField1To = new DateTimePicker();
-            DTPField1From = new DateTimePicker();
-            NUDField1 = new NumericUpDown();
-            TXTField1 = new TextBox();
-            LBLField1 = new Label();
-            CHKField1 = new CheckBox();
-            CMBField1Comparison = new ComboBox();
-            CHKPanel6 = new CheckBox();
-            CHKPanel5 = new CheckBox();
-            CHKPanel4 = new CheckBox();
-            CHKPanel3 = new CheckBox();
-            CHKPanel2 = new CheckBox();
-            CHKPanel1 = new CheckBox();
-            ((System.ComponentModel.ISupportInitialize)DGVResults).BeginInit();
-            PANField6.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)NUDField6).BeginInit();
-            PANField5.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)NUDField5).BeginInit();
-            PANField4.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)NUDField4).BeginInit();
-            PANField2.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)NUDField2).BeginInit();
-            PANField3.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)NUDField3).BeginInit();
-            PANField1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)NUDField1).BeginInit();
-            SuspendLayout();
+            this.BTNClose = new System.Windows.Forms.Button();
+            this.BTNFind = new System.Windows.Forms.Button();
+            this.DGVResults = new System.Windows.Forms.DataGridView();
+            this.PANField6 = new System.Windows.Forms.Panel();
+            this.DTPField6To = new System.Windows.Forms.DateTimePicker();
+            this.DTPField6From = new System.Windows.Forms.DateTimePicker();
+            this.NUDField6 = new System.Windows.Forms.NumericUpDown();
+            this.TXTField6 = new System.Windows.Forms.TextBox();
+            this.LBLField6 = new System.Windows.Forms.Label();
+            this.CHKField6 = new System.Windows.Forms.CheckBox();
+            this.CMBField6Comparison = new System.Windows.Forms.ComboBox();
+            this.PANField5 = new System.Windows.Forms.Panel();
+            this.DTPField5To = new System.Windows.Forms.DateTimePicker();
+            this.DTPField5From = new System.Windows.Forms.DateTimePicker();
+            this.NUDField5 = new System.Windows.Forms.NumericUpDown();
+            this.TXTField5 = new System.Windows.Forms.TextBox();
+            this.LBLField5 = new System.Windows.Forms.Label();
+            this.CHKField5 = new System.Windows.Forms.CheckBox();
+            this.CMBField5Comparison = new System.Windows.Forms.ComboBox();
+            this.PANField4 = new System.Windows.Forms.Panel();
+            this.DTPField4To = new System.Windows.Forms.DateTimePicker();
+            this.DTPField4From = new System.Windows.Forms.DateTimePicker();
+            this.NUDField4 = new System.Windows.Forms.NumericUpDown();
+            this.TXTField4 = new System.Windows.Forms.TextBox();
+            this.LBLField4 = new System.Windows.Forms.Label();
+            this.CHKField4 = new System.Windows.Forms.CheckBox();
+            this.CMBField4Comparison = new System.Windows.Forms.ComboBox();
+            this.PANField2 = new System.Windows.Forms.Panel();
+            this.DTPField2To = new System.Windows.Forms.DateTimePicker();
+            this.DTPField2From = new System.Windows.Forms.DateTimePicker();
+            this.NUDField2 = new System.Windows.Forms.NumericUpDown();
+            this.TXTField2 = new System.Windows.Forms.TextBox();
+            this.LBLField2 = new System.Windows.Forms.Label();
+            this.CHKField2 = new System.Windows.Forms.CheckBox();
+            this.CMBField2Comparison = new System.Windows.Forms.ComboBox();
+            this.PANField3 = new System.Windows.Forms.Panel();
+            this.DTPField3o = new System.Windows.Forms.DateTimePicker();
+            this.DTPField3From = new System.Windows.Forms.DateTimePicker();
+            this.NUDField3 = new System.Windows.Forms.NumericUpDown();
+            this.TXTField3 = new System.Windows.Forms.TextBox();
+            this.LBLField3 = new System.Windows.Forms.Label();
+            this.CHKField3 = new System.Windows.Forms.CheckBox();
+            this.CMBField3Comparison = new System.Windows.Forms.ComboBox();
+            this.PANField1 = new System.Windows.Forms.Panel();
+            this.DTPField1To = new System.Windows.Forms.DateTimePicker();
+            this.DTPField1From = new System.Windows.Forms.DateTimePicker();
+            this.NUDField1 = new System.Windows.Forms.NumericUpDown();
+            this.TXTField1 = new System.Windows.Forms.TextBox();
+            this.LBLField1 = new System.Windows.Forms.Label();
+            this.CHKField1 = new System.Windows.Forms.CheckBox();
+            this.CMBField1Comparison = new System.Windows.Forms.ComboBox();
+            this.CHKPanel6 = new System.Windows.Forms.CheckBox();
+            this.CHKPanel5 = new System.Windows.Forms.CheckBox();
+            this.CHKPanel4 = new System.Windows.Forms.CheckBox();
+            this.CHKPanel3 = new System.Windows.Forms.CheckBox();
+            this.CHKPanel2 = new System.Windows.Forms.CheckBox();
+            this.CHKPanel1 = new System.Windows.Forms.CheckBox();
+            ((System.ComponentModel.ISupportInitialize)(this.DGVResults)).BeginInit();
+            this.PANField6.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.NUDField6)).BeginInit();
+            this.PANField5.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.NUDField5)).BeginInit();
+            this.PANField4.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.NUDField4)).BeginInit();
+            this.PANField2.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.NUDField2)).BeginInit();
+            this.PANField3.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.NUDField3)).BeginInit();
+            this.PANField1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.NUDField1)).BeginInit();
+            this.SuspendLayout();
             // 
             // BTNClose
             // 
-            BTNClose.DialogResult = DialogResult.Cancel;
-            BTNClose.Location = new Point(663, 60);
-            BTNClose.Margin = new Padding(4, 3, 4, 3);
-            BTNClose.Name = "BTNClose";
-            BTNClose.Size = new Size(88, 27);
-            BTNClose.TabIndex = 11;
-            BTNClose.Text = "Close";
-            BTNClose.UseVisualStyleBackColor = true;
-            BTNClose.Click += BTNClose_Click;
+            this.BTNClose.DialogResult = System.Windows.Forms.DialogResult.Cancel;
+            this.BTNClose.Location = new System.Drawing.Point(568, 52);
+            this.BTNClose.Name = "BTNClose";
+            this.BTNClose.Size = new System.Drawing.Size(75, 23);
+            this.BTNClose.TabIndex = 11;
+            this.BTNClose.Text = "Close";
+            this.BTNClose.UseVisualStyleBackColor = true;
+            this.BTNClose.Click += new System.EventHandler(this.BTNClose_Click);
             // 
             // BTNFind
             // 
-            BTNFind.Location = new Point(663, 12);
-            BTNFind.Margin = new Padding(4, 3, 4, 3);
-            BTNFind.Name = "BTNFind";
-            BTNFind.Size = new Size(88, 27);
-            BTNFind.TabIndex = 12;
-            BTNFind.Text = "Find";
-            BTNFind.UseVisualStyleBackColor = true;
-            BTNFind.Click += BTNFind_Click;
+            this.BTNFind.Location = new System.Drawing.Point(568, 10);
+            this.BTNFind.Name = "BTNFind";
+            this.BTNFind.Size = new System.Drawing.Size(75, 23);
+            this.BTNFind.TabIndex = 12;
+            this.BTNFind.Text = "Find";
+            this.BTNFind.UseVisualStyleBackColor = true;
+            this.BTNFind.Click += new System.EventHandler(this.BTNFind_Click);
             // 
             // DGVResults
             // 
-            DGVResults.AllowUserToAddRows = false;
-            DGVResults.AllowUserToDeleteRows = false;
-            DGVResults.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.ColumnHeader;
-            DGVResults.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            DGVResults.EditMode = DataGridViewEditMode.EditProgrammatically;
-            DGVResults.Enabled = false;
-            DGVResults.Location = new Point(6, 332);
-            DGVResults.Name = "DGVResults";
-            DGVResults.ReadOnly = true;
-            DGVResults.ShowEditingIcon = false;
-            DGVResults.ShowRowErrors = false;
-            DGVResults.Size = new Size(750, 294);
-            DGVResults.TabIndex = 14;
-            DGVResults.DoubleClick += DGVResults_DoubleClick;
+            this.DGVResults.AllowUserToAddRows = false;
+            this.DGVResults.AllowUserToDeleteRows = false;
+            this.DGVResults.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.ColumnHeader;
+            this.DGVResults.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.DGVResults.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically;
+            this.DGVResults.Enabled = false;
+            this.DGVResults.Location = new System.Drawing.Point(5, 288);
+            this.DGVResults.Name = "DGVResults";
+            this.DGVResults.ReadOnly = true;
+            this.DGVResults.ShowEditingIcon = false;
+            this.DGVResults.ShowRowErrors = false;
+            this.DGVResults.Size = new System.Drawing.Size(643, 255);
+            this.DGVResults.TabIndex = 14;
+            this.DGVResults.DoubleClick += new System.EventHandler(this.DGVResults_DoubleClick);
             // 
             // PANField6
             // 
-            PANField6.BorderStyle = BorderStyle.FixedSingle;
-            PANField6.Controls.Add(DTPField6To);
-            PANField6.Controls.Add(DTPField6From);
-            PANField6.Controls.Add(NUDField6);
-            PANField6.Controls.Add(TXTField6);
-            PANField6.Controls.Add(LBLField6);
-            PANField6.Controls.Add(CHKField6);
-            PANField6.Controls.Add(CMBField6Comparison);
-            PANField6.Enabled = false;
-            PANField6.Location = new Point(53, 227);
-            PANField6.Name = "PANField6";
-            PANField6.Size = new Size(450, 35);
-            PANField6.TabIndex = 26;
+            this.PANField6.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.PANField6.Controls.Add(this.DTPField6To);
+            this.PANField6.Controls.Add(this.DTPField6From);
+            this.PANField6.Controls.Add(this.NUDField6);
+            this.PANField6.Controls.Add(this.TXTField6);
+            this.PANField6.Controls.Add(this.LBLField6);
+            this.PANField6.Controls.Add(this.CHKField6);
+            this.PANField6.Controls.Add(this.CMBField6Comparison);
+            this.PANField6.Enabled = false;
+            this.PANField6.Location = new System.Drawing.Point(45, 197);
+            this.PANField6.Name = "PANField6";
+            this.PANField6.Size = new System.Drawing.Size(386, 31);
+            this.PANField6.TabIndex = 26;
             // 
             // DTPField6To
             // 
-            DTPField6To.Location = new Point(172, 0);
-            DTPField6To.Name = "DTPField6To";
-            DTPField6To.Size = new Size(47, 23);
-            DTPField6To.TabIndex = 12;
-            DTPField6To.Visible = false;
+            this.DTPField6To.Location = new System.Drawing.Point(147, 0);
+            this.DTPField6To.Name = "DTPField6To";
+            this.DTPField6To.Size = new System.Drawing.Size(41, 20);
+            this.DTPField6To.TabIndex = 12;
+            this.DTPField6To.Visible = false;
             // 
             // DTPField6From
             // 
-            DTPField6From.Location = new Point(387, 2);
-            DTPField6From.Name = "DTPField6From";
-            DTPField6From.Size = new Size(47, 23);
-            DTPField6From.TabIndex = 11;
-            DTPField6From.Visible = false;
+            this.DTPField6From.Location = new System.Drawing.Point(332, 2);
+            this.DTPField6From.Name = "DTPField6From";
+            this.DTPField6From.Size = new System.Drawing.Size(41, 20);
+            this.DTPField6From.TabIndex = 11;
+            this.DTPField6From.Visible = false;
             // 
             // NUDField6
             // 
-            NUDField6.Location = new Point(271, 6);
-            NUDField6.Name = "NUDField6";
-            NUDField6.Size = new Size(72, 23);
-            NUDField6.TabIndex = 10;
-            NUDField6.Visible = false;
+            this.NUDField6.Location = new System.Drawing.Point(232, 5);
+            this.NUDField6.Name = "NUDField6";
+            this.NUDField6.Size = new System.Drawing.Size(62, 20);
+            this.NUDField6.TabIndex = 10;
+            this.NUDField6.Visible = false;
             // 
             // TXTField6
             // 
-            TXTField6.Location = new Point(267, 5);
-            TXTField6.Name = "TXTField6";
-            TXTField6.Size = new Size(106, 23);
-            TXTField6.TabIndex = 9;
-            TXTField6.Visible = false;
+            this.TXTField6.Location = new System.Drawing.Point(229, 4);
+            this.TXTField6.Name = "TXTField6";
+            this.TXTField6.Size = new System.Drawing.Size(91, 20);
+            this.TXTField6.TabIndex = 9;
+            this.TXTField6.Visible = false;
             // 
             // LBLField6
             // 
-            LBLField6.AutoSize = true;
-            LBLField6.Location = new Point(2, 8);
-            LBLField6.Name = "LBLField6";
-            LBLField6.Size = new Size(0, 15);
-            LBLField6.TabIndex = 7;
+            this.LBLField6.AutoSize = true;
+            this.LBLField6.Location = new System.Drawing.Point(2, 7);
+            this.LBLField6.Name = "LBLField6";
+            this.LBLField6.Size = new System.Drawing.Size(0, 13);
+            this.LBLField6.TabIndex = 7;
             // 
             // CHKField6
             // 
-            CHKField6.AutoSize = true;
-            CHKField6.Location = new Point(101, 10);
-            CHKField6.Name = "CHKField6";
-            CHKField6.Size = new Size(15, 14);
-            CHKField6.TabIndex = 6;
-            CHKField6.UseVisualStyleBackColor = true;
-            CHKField6.Visible = false;
+            this.CHKField6.AutoSize = true;
+            this.CHKField6.Location = new System.Drawing.Point(87, 9);
+            this.CHKField6.Name = "CHKField6";
+            this.CHKField6.Size = new System.Drawing.Size(15, 14);
+            this.CHKField6.TabIndex = 6;
+            this.CHKField6.UseVisualStyleBackColor = true;
+            this.CHKField6.Visible = false;
             // 
             // CMBField6Comparison
             // 
-            CMBField6Comparison.FormattingEnabled = true;
-            CMBField6Comparison.Items.AddRange(new object[] { "=", "<", ">", "<>", "LIKE" });
-            CMBField6Comparison.Location = new Point(209, 3);
-            CMBField6Comparison.Name = "CMBField6Comparison";
-            CMBField6Comparison.Size = new Size(48, 23);
-            CMBField6Comparison.TabIndex = 2;
+            this.CMBField6Comparison.FormattingEnabled = true;
+            this.CMBField6Comparison.Items.AddRange(new object[] {
+            "=",
+            "<",
+            ">",
+            "<>",
+            "LIKE"});
+            this.CMBField6Comparison.Location = new System.Drawing.Point(179, 3);
+            this.CMBField6Comparison.Name = "CMBField6Comparison";
+            this.CMBField6Comparison.Size = new System.Drawing.Size(42, 21);
+            this.CMBField6Comparison.TabIndex = 2;
             // 
             // PANField5
             // 
-            PANField5.BorderStyle = BorderStyle.FixedSingle;
-            PANField5.Controls.Add(DTPField5To);
-            PANField5.Controls.Add(DTPField5From);
-            PANField5.Controls.Add(NUDField5);
-            PANField5.Controls.Add(TXTField5);
-            PANField5.Controls.Add(LBLField5);
-            PANField5.Controls.Add(CHKField5);
-            PANField5.Controls.Add(CMBField5Comparison);
-            PANField5.Enabled = false;
-            PANField5.Location = new Point(53, 186);
-            PANField5.Name = "PANField5";
-            PANField5.Size = new Size(450, 35);
-            PANField5.TabIndex = 25;
+            this.PANField5.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.PANField5.Controls.Add(this.DTPField5To);
+            this.PANField5.Controls.Add(this.DTPField5From);
+            this.PANField5.Controls.Add(this.NUDField5);
+            this.PANField5.Controls.Add(this.TXTField5);
+            this.PANField5.Controls.Add(this.LBLField5);
+            this.PANField5.Controls.Add(this.CHKField5);
+            this.PANField5.Controls.Add(this.CMBField5Comparison);
+            this.PANField5.Enabled = false;
+            this.PANField5.Location = new System.Drawing.Point(45, 161);
+            this.PANField5.Name = "PANField5";
+            this.PANField5.Size = new System.Drawing.Size(386, 31);
+            this.PANField5.TabIndex = 25;
             // 
             // DTPField5To
             // 
-            DTPField5To.Location = new Point(156, 5);
-            DTPField5To.Name = "DTPField5To";
-            DTPField5To.Size = new Size(47, 23);
-            DTPField5To.TabIndex = 12;
-            DTPField5To.Visible = false;
+            this.DTPField5To.Location = new System.Drawing.Point(134, 4);
+            this.DTPField5To.Name = "DTPField5To";
+            this.DTPField5To.Size = new System.Drawing.Size(41, 20);
+            this.DTPField5To.TabIndex = 12;
+            this.DTPField5To.Visible = false;
             // 
             // DTPField5From
             // 
-            DTPField5From.Location = new Point(387, 1);
-            DTPField5From.Name = "DTPField5From";
-            DTPField5From.Size = new Size(47, 23);
-            DTPField5From.TabIndex = 11;
-            DTPField5From.Visible = false;
+            this.DTPField5From.Location = new System.Drawing.Point(332, 1);
+            this.DTPField5From.Name = "DTPField5From";
+            this.DTPField5From.Size = new System.Drawing.Size(41, 20);
+            this.DTPField5From.TabIndex = 11;
+            this.DTPField5From.Visible = false;
             // 
             // NUDField5
             // 
-            NUDField5.Location = new Point(271, 5);
-            NUDField5.Name = "NUDField5";
-            NUDField5.Size = new Size(72, 23);
-            NUDField5.TabIndex = 10;
-            NUDField5.Visible = false;
+            this.NUDField5.Location = new System.Drawing.Point(232, 4);
+            this.NUDField5.Name = "NUDField5";
+            this.NUDField5.Size = new System.Drawing.Size(62, 20);
+            this.NUDField5.TabIndex = 10;
+            this.NUDField5.Visible = false;
             // 
             // TXTField5
             // 
-            TXTField5.Location = new Point(267, 4);
-            TXTField5.Name = "TXTField5";
-            TXTField5.Size = new Size(106, 23);
-            TXTField5.TabIndex = 9;
-            TXTField5.Visible = false;
+            this.TXTField5.Location = new System.Drawing.Point(229, 3);
+            this.TXTField5.Name = "TXTField5";
+            this.TXTField5.Size = new System.Drawing.Size(91, 20);
+            this.TXTField5.TabIndex = 9;
+            this.TXTField5.Visible = false;
             // 
             // LBLField5
             // 
-            LBLField5.AutoSize = true;
-            LBLField5.Location = new Point(4, 8);
-            LBLField5.Name = "LBLField5";
-            LBLField5.Size = new Size(0, 15);
-            LBLField5.TabIndex = 7;
+            this.LBLField5.AutoSize = true;
+            this.LBLField5.Location = new System.Drawing.Point(3, 7);
+            this.LBLField5.Name = "LBLField5";
+            this.LBLField5.Size = new System.Drawing.Size(0, 13);
+            this.LBLField5.TabIndex = 7;
             // 
             // CHKField5
             // 
-            CHKField5.AutoSize = true;
-            CHKField5.Location = new Point(103, 10);
-            CHKField5.Name = "CHKField5";
-            CHKField5.Size = new Size(15, 14);
-            CHKField5.TabIndex = 6;
-            CHKField5.UseVisualStyleBackColor = true;
-            CHKField5.Visible = false;
+            this.CHKField5.AutoSize = true;
+            this.CHKField5.Location = new System.Drawing.Point(88, 9);
+            this.CHKField5.Name = "CHKField5";
+            this.CHKField5.Size = new System.Drawing.Size(15, 14);
+            this.CHKField5.TabIndex = 6;
+            this.CHKField5.UseVisualStyleBackColor = true;
+            this.CHKField5.Visible = false;
             // 
             // CMBField5Comparison
             // 
-            CMBField5Comparison.FormattingEnabled = true;
-            CMBField5Comparison.Items.AddRange(new object[] { "=", "<", ">", "<>", "LIKE" });
-            CMBField5Comparison.Location = new Point(209, 6);
-            CMBField5Comparison.Name = "CMBField5Comparison";
-            CMBField5Comparison.Size = new Size(48, 23);
-            CMBField5Comparison.TabIndex = 2;
+            this.CMBField5Comparison.FormattingEnabled = true;
+            this.CMBField5Comparison.Items.AddRange(new object[] {
+            "=",
+            "<",
+            ">",
+            "<>",
+            "LIKE"});
+            this.CMBField5Comparison.Location = new System.Drawing.Point(179, 5);
+            this.CMBField5Comparison.Name = "CMBField5Comparison";
+            this.CMBField5Comparison.Size = new System.Drawing.Size(42, 21);
+            this.CMBField5Comparison.TabIndex = 2;
             // 
             // PANField4
             // 
-            PANField4.BorderStyle = BorderStyle.FixedSingle;
-            PANField4.Controls.Add(DTPField4To);
-            PANField4.Controls.Add(DTPField4From);
-            PANField4.Controls.Add(NUDField4);
-            PANField4.Controls.Add(TXTField4);
-            PANField4.Controls.Add(LBLField4);
-            PANField4.Controls.Add(CHKField4);
-            PANField4.Controls.Add(CMBField4Comparison);
-            PANField4.Enabled = false;
-            PANField4.Location = new Point(53, 145);
-            PANField4.Name = "PANField4";
-            PANField4.Size = new Size(450, 35);
-            PANField4.TabIndex = 24;
+            this.PANField4.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.PANField4.Controls.Add(this.DTPField4To);
+            this.PANField4.Controls.Add(this.DTPField4From);
+            this.PANField4.Controls.Add(this.NUDField4);
+            this.PANField4.Controls.Add(this.TXTField4);
+            this.PANField4.Controls.Add(this.LBLField4);
+            this.PANField4.Controls.Add(this.CHKField4);
+            this.PANField4.Controls.Add(this.CMBField4Comparison);
+            this.PANField4.Enabled = false;
+            this.PANField4.Location = new System.Drawing.Point(45, 126);
+            this.PANField4.Name = "PANField4";
+            this.PANField4.Size = new System.Drawing.Size(386, 31);
+            this.PANField4.TabIndex = 24;
             // 
             // DTPField4To
             // 
-            DTPField4To.Location = new Point(167, 7);
-            DTPField4To.Name = "DTPField4To";
-            DTPField4To.Size = new Size(47, 23);
-            DTPField4To.TabIndex = 12;
-            DTPField4To.Visible = false;
+            this.DTPField4To.Location = new System.Drawing.Point(143, 6);
+            this.DTPField4To.Name = "DTPField4To";
+            this.DTPField4To.Size = new System.Drawing.Size(41, 20);
+            this.DTPField4To.TabIndex = 12;
+            this.DTPField4To.Visible = false;
             // 
             // DTPField4From
             // 
-            DTPField4From.Location = new Point(391, 0);
-            DTPField4From.Name = "DTPField4From";
-            DTPField4From.Size = new Size(47, 23);
-            DTPField4From.TabIndex = 11;
-            DTPField4From.Visible = false;
+            this.DTPField4From.Location = new System.Drawing.Point(335, 0);
+            this.DTPField4From.Name = "DTPField4From";
+            this.DTPField4From.Size = new System.Drawing.Size(41, 20);
+            this.DTPField4From.TabIndex = 11;
+            this.DTPField4From.Visible = false;
             // 
             // NUDField4
             // 
-            NUDField4.Location = new Point(275, 4);
-            NUDField4.Name = "NUDField4";
-            NUDField4.Size = new Size(72, 23);
-            NUDField4.TabIndex = 10;
-            NUDField4.Visible = false;
+            this.NUDField4.Location = new System.Drawing.Point(236, 3);
+            this.NUDField4.Name = "NUDField4";
+            this.NUDField4.Size = new System.Drawing.Size(62, 20);
+            this.NUDField4.TabIndex = 10;
+            this.NUDField4.Visible = false;
             // 
             // TXTField4
             // 
-            TXTField4.Location = new Point(271, 3);
-            TXTField4.Name = "TXTField4";
-            TXTField4.Size = new Size(106, 23);
-            TXTField4.TabIndex = 9;
-            TXTField4.Visible = false;
+            this.TXTField4.Location = new System.Drawing.Point(232, 3);
+            this.TXTField4.Name = "TXTField4";
+            this.TXTField4.Size = new System.Drawing.Size(91, 20);
+            this.TXTField4.TabIndex = 9;
+            this.TXTField4.Visible = false;
             // 
             // LBLField4
             // 
-            LBLField4.AutoSize = true;
-            LBLField4.Location = new Point(4, 8);
-            LBLField4.Name = "LBLField4";
-            LBLField4.Size = new Size(0, 15);
-            LBLField4.TabIndex = 7;
+            this.LBLField4.AutoSize = true;
+            this.LBLField4.Location = new System.Drawing.Point(3, 7);
+            this.LBLField4.Name = "LBLField4";
+            this.LBLField4.Size = new System.Drawing.Size(0, 13);
+            this.LBLField4.TabIndex = 7;
             // 
             // CHKField4
             // 
-            CHKField4.AutoSize = true;
-            CHKField4.Location = new Point(103, 10);
-            CHKField4.Name = "CHKField4";
-            CHKField4.Size = new Size(15, 14);
-            CHKField4.TabIndex = 6;
-            CHKField4.UseVisualStyleBackColor = true;
-            CHKField4.Visible = false;
+            this.CHKField4.AutoSize = true;
+            this.CHKField4.Location = new System.Drawing.Point(88, 9);
+            this.CHKField4.Name = "CHKField4";
+            this.CHKField4.Size = new System.Drawing.Size(15, 14);
+            this.CHKField4.TabIndex = 6;
+            this.CHKField4.UseVisualStyleBackColor = true;
+            this.CHKField4.Visible = false;
             // 
             // CMBField4Comparison
             // 
-            CMBField4Comparison.FormattingEnabled = true;
-            CMBField4Comparison.Items.AddRange(new object[] { "=", "<", ">", "<>", "LIKE" });
-            CMBField4Comparison.Location = new Point(209, 3);
-            CMBField4Comparison.Name = "CMBField4Comparison";
-            CMBField4Comparison.Size = new Size(48, 23);
-            CMBField4Comparison.TabIndex = 2;
+            this.CMBField4Comparison.FormattingEnabled = true;
+            this.CMBField4Comparison.Items.AddRange(new object[] {
+            "=",
+            "<",
+            ">",
+            "<>",
+            "LIKE"});
+            this.CMBField4Comparison.Location = new System.Drawing.Point(179, 3);
+            this.CMBField4Comparison.Name = "CMBField4Comparison";
+            this.CMBField4Comparison.Size = new System.Drawing.Size(42, 21);
+            this.CMBField4Comparison.TabIndex = 2;
             // 
             // PANField2
             // 
-            PANField2.BorderStyle = BorderStyle.FixedSingle;
-            PANField2.Controls.Add(DTPField2To);
-            PANField2.Controls.Add(DTPField2From);
-            PANField2.Controls.Add(NUDField2);
-            PANField2.Controls.Add(TXTField2);
-            PANField2.Controls.Add(LBLField2);
-            PANField2.Controls.Add(CHKField2);
-            PANField2.Controls.Add(CMBField2Comparison);
-            PANField2.Enabled = false;
-            PANField2.Location = new Point(53, 63);
-            PANField2.Name = "PANField2";
-            PANField2.Size = new Size(450, 35);
-            PANField2.TabIndex = 22;
+            this.PANField2.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.PANField2.Controls.Add(this.DTPField2To);
+            this.PANField2.Controls.Add(this.DTPField2From);
+            this.PANField2.Controls.Add(this.NUDField2);
+            this.PANField2.Controls.Add(this.TXTField2);
+            this.PANField2.Controls.Add(this.LBLField2);
+            this.PANField2.Controls.Add(this.CHKField2);
+            this.PANField2.Controls.Add(this.CMBField2Comparison);
+            this.PANField2.Enabled = false;
+            this.PANField2.Location = new System.Drawing.Point(45, 55);
+            this.PANField2.Name = "PANField2";
+            this.PANField2.Size = new System.Drawing.Size(386, 31);
+            this.PANField2.TabIndex = 22;
             // 
             // DTPField2To
             // 
-            DTPField2To.Location = new Point(177, 4);
-            DTPField2To.Name = "DTPField2To";
-            DTPField2To.Size = new Size(47, 23);
-            DTPField2To.TabIndex = 12;
-            DTPField2To.Visible = false;
+            this.DTPField2To.Location = new System.Drawing.Point(152, 3);
+            this.DTPField2To.Name = "DTPField2To";
+            this.DTPField2To.Size = new System.Drawing.Size(41, 20);
+            this.DTPField2To.TabIndex = 12;
+            this.DTPField2To.Visible = false;
             // 
             // DTPField2From
             // 
-            DTPField2From.Location = new Point(391, 3);
-            DTPField2From.Name = "DTPField2From";
-            DTPField2From.Size = new Size(47, 23);
-            DTPField2From.TabIndex = 11;
-            DTPField2From.Visible = false;
+            this.DTPField2From.Location = new System.Drawing.Point(335, 3);
+            this.DTPField2From.Name = "DTPField2From";
+            this.DTPField2From.Size = new System.Drawing.Size(41, 20);
+            this.DTPField2From.TabIndex = 11;
+            this.DTPField2From.Visible = false;
             // 
             // NUDField2
             // 
-            NUDField2.Location = new Point(275, 7);
-            NUDField2.Name = "NUDField2";
-            NUDField2.Size = new Size(72, 23);
-            NUDField2.TabIndex = 10;
-            NUDField2.Visible = false;
+            this.NUDField2.Location = new System.Drawing.Point(236, 6);
+            this.NUDField2.Name = "NUDField2";
+            this.NUDField2.Size = new System.Drawing.Size(62, 20);
+            this.NUDField2.TabIndex = 10;
+            this.NUDField2.Visible = false;
             // 
             // TXTField2
             // 
-            TXTField2.Location = new Point(271, 6);
-            TXTField2.Name = "TXTField2";
-            TXTField2.Size = new Size(106, 23);
-            TXTField2.TabIndex = 9;
-            TXTField2.Visible = false;
+            this.TXTField2.Location = new System.Drawing.Point(232, 5);
+            this.TXTField2.Name = "TXTField2";
+            this.TXTField2.Size = new System.Drawing.Size(91, 20);
+            this.TXTField2.TabIndex = 9;
+            this.TXTField2.Visible = false;
             // 
             // LBLField2
             // 
-            LBLField2.AutoSize = true;
-            LBLField2.Location = new Point(6, 8);
-            LBLField2.Name = "LBLField2";
-            LBLField2.Size = new Size(0, 15);
-            LBLField2.TabIndex = 7;
+            this.LBLField2.AutoSize = true;
+            this.LBLField2.Location = new System.Drawing.Point(5, 7);
+            this.LBLField2.Name = "LBLField2";
+            this.LBLField2.Size = new System.Drawing.Size(0, 13);
+            this.LBLField2.TabIndex = 7;
             // 
             // CHKField2
             // 
-            CHKField2.AutoSize = true;
-            CHKField2.Location = new Point(105, 10);
-            CHKField2.Name = "CHKField2";
-            CHKField2.Size = new Size(15, 14);
-            CHKField2.TabIndex = 6;
-            CHKField2.UseVisualStyleBackColor = true;
-            CHKField2.Visible = false;
+            this.CHKField2.AutoSize = true;
+            this.CHKField2.Location = new System.Drawing.Point(90, 9);
+            this.CHKField2.Name = "CHKField2";
+            this.CHKField2.Size = new System.Drawing.Size(15, 14);
+            this.CHKField2.TabIndex = 6;
+            this.CHKField2.UseVisualStyleBackColor = true;
+            this.CHKField2.Visible = false;
             // 
             // CMBField2Comparison
             // 
-            CMBField2Comparison.FormattingEnabled = true;
-            CMBField2Comparison.Items.AddRange(new object[] { "=", "<", ">", "<>", "LIKE" });
-            CMBField2Comparison.Location = new Point(209, 7);
-            CMBField2Comparison.Name = "CMBField2Comparison";
-            CMBField2Comparison.Size = new Size(48, 23);
-            CMBField2Comparison.TabIndex = 3;
+            this.CMBField2Comparison.FormattingEnabled = true;
+            this.CMBField2Comparison.Items.AddRange(new object[] {
+            "=",
+            "<",
+            ">",
+            "<>",
+            "LIKE"});
+            this.CMBField2Comparison.Location = new System.Drawing.Point(179, 6);
+            this.CMBField2Comparison.Name = "CMBField2Comparison";
+            this.CMBField2Comparison.Size = new System.Drawing.Size(42, 21);
+            this.CMBField2Comparison.TabIndex = 3;
             // 
             // PANField3
             // 
-            PANField3.BorderStyle = BorderStyle.FixedSingle;
-            PANField3.Controls.Add(DTPField3o);
-            PANField3.Controls.Add(DTPField3From);
-            PANField3.Controls.Add(NUDField3);
-            PANField3.Controls.Add(TXTField3);
-            PANField3.Controls.Add(LBLField3);
-            PANField3.Controls.Add(CHKField3);
-            PANField3.Controls.Add(CMBField3Comparison);
-            PANField3.Enabled = false;
-            PANField3.Location = new Point(53, 104);
-            PANField3.Name = "PANField3";
-            PANField3.Size = new Size(450, 35);
-            PANField3.TabIndex = 23;
+            this.PANField3.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.PANField3.Controls.Add(this.DTPField3o);
+            this.PANField3.Controls.Add(this.DTPField3From);
+            this.PANField3.Controls.Add(this.NUDField3);
+            this.PANField3.Controls.Add(this.TXTField3);
+            this.PANField3.Controls.Add(this.LBLField3);
+            this.PANField3.Controls.Add(this.CHKField3);
+            this.PANField3.Controls.Add(this.CMBField3Comparison);
+            this.PANField3.Enabled = false;
+            this.PANField3.Location = new System.Drawing.Point(45, 90);
+            this.PANField3.Name = "PANField3";
+            this.PANField3.Size = new System.Drawing.Size(386, 31);
+            this.PANField3.TabIndex = 23;
             // 
             // DTPField3o
             // 
-            DTPField3o.Location = new Point(156, 2);
-            DTPField3o.Name = "DTPField3o";
-            DTPField3o.Size = new Size(47, 23);
-            DTPField3o.TabIndex = 12;
-            DTPField3o.Visible = false;
+            this.DTPField3o.Location = new System.Drawing.Point(134, 2);
+            this.DTPField3o.Name = "DTPField3o";
+            this.DTPField3o.Size = new System.Drawing.Size(41, 20);
+            this.DTPField3o.TabIndex = 12;
+            this.DTPField3o.Visible = false;
             // 
             // DTPField3From
             // 
-            DTPField3From.Location = new Point(396, 4);
-            DTPField3From.Name = "DTPField3From";
-            DTPField3From.Size = new Size(47, 23);
-            DTPField3From.TabIndex = 11;
-            DTPField3From.Visible = false;
+            this.DTPField3From.Location = new System.Drawing.Point(339, 3);
+            this.DTPField3From.Name = "DTPField3From";
+            this.DTPField3From.Size = new System.Drawing.Size(41, 20);
+            this.DTPField3From.TabIndex = 11;
+            this.DTPField3From.Visible = false;
             // 
             // NUDField3
             // 
-            NUDField3.Location = new Point(280, 8);
-            NUDField3.Name = "NUDField3";
-            NUDField3.Size = new Size(72, 23);
-            NUDField3.TabIndex = 10;
-            NUDField3.Visible = false;
+            this.NUDField3.Location = new System.Drawing.Point(240, 7);
+            this.NUDField3.Name = "NUDField3";
+            this.NUDField3.Size = new System.Drawing.Size(62, 20);
+            this.NUDField3.TabIndex = 10;
+            this.NUDField3.Visible = false;
             // 
             // TXTField3
             // 
-            TXTField3.Location = new Point(276, 7);
-            TXTField3.Name = "TXTField3";
-            TXTField3.Size = new Size(106, 23);
-            TXTField3.TabIndex = 9;
-            TXTField3.Visible = false;
+            this.TXTField3.Location = new System.Drawing.Point(237, 6);
+            this.TXTField3.Name = "TXTField3";
+            this.TXTField3.Size = new System.Drawing.Size(91, 20);
+            this.TXTField3.TabIndex = 9;
+            this.TXTField3.Visible = false;
             // 
             // LBLField3
             // 
-            LBLField3.AutoSize = true;
-            LBLField3.Location = new Point(6, 8);
-            LBLField3.Name = "LBLField3";
-            LBLField3.Size = new Size(0, 15);
-            LBLField3.TabIndex = 7;
+            this.LBLField3.AutoSize = true;
+            this.LBLField3.Location = new System.Drawing.Point(5, 7);
+            this.LBLField3.Name = "LBLField3";
+            this.LBLField3.Size = new System.Drawing.Size(0, 13);
+            this.LBLField3.TabIndex = 7;
             // 
             // CHKField3
             // 
-            CHKField3.AutoSize = true;
-            CHKField3.Location = new Point(105, 10);
-            CHKField3.Name = "CHKField3";
-            CHKField3.Size = new Size(15, 14);
-            CHKField3.TabIndex = 6;
-            CHKField3.UseVisualStyleBackColor = true;
-            CHKField3.Visible = false;
+            this.CHKField3.AutoSize = true;
+            this.CHKField3.Location = new System.Drawing.Point(90, 9);
+            this.CHKField3.Name = "CHKField3";
+            this.CHKField3.Size = new System.Drawing.Size(15, 14);
+            this.CHKField3.TabIndex = 6;
+            this.CHKField3.UseVisualStyleBackColor = true;
+            this.CHKField3.Visible = false;
             // 
             // CMBField3Comparison
             // 
-            CMBField3Comparison.FormattingEnabled = true;
-            CMBField3Comparison.Items.AddRange(new object[] { "=", "<", ">", "<>", "LIKE" });
-            CMBField3Comparison.Location = new Point(209, 3);
-            CMBField3Comparison.Name = "CMBField3Comparison";
-            CMBField3Comparison.Size = new Size(48, 23);
-            CMBField3Comparison.TabIndex = 2;
+            this.CMBField3Comparison.FormattingEnabled = true;
+            this.CMBField3Comparison.Items.AddRange(new object[] {
+            "=",
+            "<",
+            ">",
+            "<>",
+            "LIKE"});
+            this.CMBField3Comparison.Location = new System.Drawing.Point(179, 3);
+            this.CMBField3Comparison.Name = "CMBField3Comparison";
+            this.CMBField3Comparison.Size = new System.Drawing.Size(42, 21);
+            this.CMBField3Comparison.TabIndex = 2;
             // 
             // PANField1
             // 
-            PANField1.BorderStyle = BorderStyle.FixedSingle;
-            PANField1.Controls.Add(DTPField1To);
-            PANField1.Controls.Add(DTPField1From);
-            PANField1.Controls.Add(NUDField1);
-            PANField1.Controls.Add(TXTField1);
-            PANField1.Controls.Add(LBLField1);
-            PANField1.Controls.Add(CHKField1);
-            PANField1.Controls.Add(CMBField1Comparison);
-            PANField1.Enabled = false;
-            PANField1.Location = new Point(53, 22);
-            PANField1.Name = "PANField1";
-            PANField1.Size = new Size(450, 35);
-            PANField1.TabIndex = 21;
+            this.PANField1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.PANField1.Controls.Add(this.DTPField1To);
+            this.PANField1.Controls.Add(this.DTPField1From);
+            this.PANField1.Controls.Add(this.NUDField1);
+            this.PANField1.Controls.Add(this.TXTField1);
+            this.PANField1.Controls.Add(this.LBLField1);
+            this.PANField1.Controls.Add(this.CHKField1);
+            this.PANField1.Controls.Add(this.CMBField1Comparison);
+            this.PANField1.Enabled = false;
+            this.PANField1.Location = new System.Drawing.Point(45, 19);
+            this.PANField1.Name = "PANField1";
+            this.PANField1.Size = new System.Drawing.Size(386, 31);
+            this.PANField1.TabIndex = 21;
             // 
             // DTPField1To
             // 
-            DTPField1To.Location = new Point(177, 4);
-            DTPField1To.Name = "DTPField1To";
-            DTPField1To.Size = new Size(47, 23);
-            DTPField1To.TabIndex = 9;
-            DTPField1To.Visible = false;
+            this.DTPField1To.Location = new System.Drawing.Point(152, 3);
+            this.DTPField1To.Name = "DTPField1To";
+            this.DTPField1To.Size = new System.Drawing.Size(41, 20);
+            this.DTPField1To.TabIndex = 9;
+            this.DTPField1To.Visible = false;
             // 
             // DTPField1From
             // 
-            DTPField1From.Location = new Point(392, 0);
-            DTPField1From.Name = "DTPField1From";
-            DTPField1From.Size = new Size(47, 23);
-            DTPField1From.TabIndex = 8;
-            DTPField1From.Visible = false;
+            this.DTPField1From.Location = new System.Drawing.Point(336, 0);
+            this.DTPField1From.Name = "DTPField1From";
+            this.DTPField1From.Size = new System.Drawing.Size(41, 20);
+            this.DTPField1From.TabIndex = 8;
+            this.DTPField1From.Visible = false;
             // 
             // NUDField1
             // 
-            NUDField1.Location = new Point(276, 4);
-            NUDField1.Name = "NUDField1";
-            NUDField1.Size = new Size(72, 23);
-            NUDField1.TabIndex = 7;
-            NUDField1.Visible = false;
+            this.NUDField1.Location = new System.Drawing.Point(237, 3);
+            this.NUDField1.Name = "NUDField1";
+            this.NUDField1.Size = new System.Drawing.Size(62, 20);
+            this.NUDField1.TabIndex = 7;
+            this.NUDField1.Visible = false;
             // 
             // TXTField1
             // 
-            TXTField1.Location = new Point(272, 3);
-            TXTField1.Name = "TXTField1";
-            TXTField1.Size = new Size(106, 23);
-            TXTField1.TabIndex = 6;
-            TXTField1.Visible = false;
+            this.TXTField1.Location = new System.Drawing.Point(233, 3);
+            this.TXTField1.Name = "TXTField1";
+            this.TXTField1.Size = new System.Drawing.Size(91, 20);
+            this.TXTField1.TabIndex = 6;
+            this.TXTField1.Visible = false;
             // 
             // LBLField1
             // 
-            LBLField1.AutoSize = true;
-            LBLField1.Location = new Point(6, 8);
-            LBLField1.Name = "LBLField1";
-            LBLField1.Size = new Size(0, 15);
-            LBLField1.TabIndex = 5;
+            this.LBLField1.AutoSize = true;
+            this.LBLField1.Location = new System.Drawing.Point(5, 7);
+            this.LBLField1.Name = "LBLField1";
+            this.LBLField1.Size = new System.Drawing.Size(0, 13);
+            this.LBLField1.TabIndex = 5;
             // 
             // CHKField1
             // 
-            CHKField1.AutoSize = true;
-            CHKField1.Location = new Point(105, 10);
-            CHKField1.Name = "CHKField1";
-            CHKField1.Size = new Size(15, 14);
-            CHKField1.TabIndex = 4;
-            CHKField1.UseVisualStyleBackColor = true;
-            CHKField1.Visible = false;
+            this.CHKField1.AutoSize = true;
+            this.CHKField1.Location = new System.Drawing.Point(90, 9);
+            this.CHKField1.Name = "CHKField1";
+            this.CHKField1.Size = new System.Drawing.Size(15, 14);
+            this.CHKField1.TabIndex = 4;
+            this.CHKField1.UseVisualStyleBackColor = true;
+            this.CHKField1.Visible = false;
             // 
             // CMBField1Comparison
             // 
-            CMBField1Comparison.FormattingEnabled = true;
-            CMBField1Comparison.Items.AddRange(new object[] { "=", "<", ">", "<>", "LIKE" });
-            CMBField1Comparison.Location = new Point(209, 7);
-            CMBField1Comparison.Name = "CMBField1Comparison";
-            CMBField1Comparison.Size = new Size(48, 23);
-            CMBField1Comparison.TabIndex = 3;
+            this.CMBField1Comparison.FormattingEnabled = true;
+            this.CMBField1Comparison.Items.AddRange(new object[] {
+            "=",
+            "<",
+            ">",
+            "<>",
+            "LIKE"});
+            this.CMBField1Comparison.Location = new System.Drawing.Point(179, 6);
+            this.CMBField1Comparison.Name = "CMBField1Comparison";
+            this.CMBField1Comparison.Size = new System.Drawing.Size(42, 21);
+            this.CMBField1Comparison.TabIndex = 3;
+            this.CMBField1Comparison.KeyDown += new System.Windows.Forms.KeyEventHandler(this.CMBField1Comparison_KeyDown);
             // 
             // CHKPanel6
             // 
-            CHKPanel6.AutoSize = true;
-            CHKPanel6.Location = new Point(25, 237);
-            CHKPanel6.Name = "CHKPanel6";
-            CHKPanel6.Size = new Size(15, 14);
-            CHKPanel6.TabIndex = 20;
-            CHKPanel6.UseVisualStyleBackColor = true;
+            this.CHKPanel6.AutoSize = true;
+            this.CHKPanel6.Location = new System.Drawing.Point(21, 205);
+            this.CHKPanel6.Name = "CHKPanel6";
+            this.CHKPanel6.Size = new System.Drawing.Size(15, 14);
+            this.CHKPanel6.TabIndex = 20;
+            this.CHKPanel6.UseVisualStyleBackColor = true;
             // 
             // CHKPanel5
             // 
-            CHKPanel5.AutoSize = true;
-            CHKPanel5.Location = new Point(25, 195);
-            CHKPanel5.Name = "CHKPanel5";
-            CHKPanel5.Size = new Size(15, 14);
-            CHKPanel5.TabIndex = 19;
-            CHKPanel5.UseVisualStyleBackColor = true;
+            this.CHKPanel5.AutoSize = true;
+            this.CHKPanel5.Location = new System.Drawing.Point(21, 169);
+            this.CHKPanel5.Name = "CHKPanel5";
+            this.CHKPanel5.Size = new System.Drawing.Size(15, 14);
+            this.CHKPanel5.TabIndex = 19;
+            this.CHKPanel5.UseVisualStyleBackColor = true;
             // 
             // CHKPanel4
             // 
-            CHKPanel4.AutoSize = true;
-            CHKPanel4.Location = new Point(25, 156);
-            CHKPanel4.Name = "CHKPanel4";
-            CHKPanel4.Size = new Size(15, 14);
-            CHKPanel4.TabIndex = 18;
-            CHKPanel4.UseVisualStyleBackColor = true;
+            this.CHKPanel4.AutoSize = true;
+            this.CHKPanel4.Location = new System.Drawing.Point(21, 135);
+            this.CHKPanel4.Name = "CHKPanel4";
+            this.CHKPanel4.Size = new System.Drawing.Size(15, 14);
+            this.CHKPanel4.TabIndex = 18;
+            this.CHKPanel4.UseVisualStyleBackColor = true;
             // 
             // CHKPanel3
             // 
-            CHKPanel3.AutoSize = true;
-            CHKPanel3.Location = new Point(25, 111);
-            CHKPanel3.Name = "CHKPanel3";
-            CHKPanel3.Size = new Size(15, 14);
-            CHKPanel3.TabIndex = 17;
-            CHKPanel3.UseVisualStyleBackColor = true;
+            this.CHKPanel3.AutoSize = true;
+            this.CHKPanel3.Location = new System.Drawing.Point(21, 96);
+            this.CHKPanel3.Name = "CHKPanel3";
+            this.CHKPanel3.Size = new System.Drawing.Size(15, 14);
+            this.CHKPanel3.TabIndex = 17;
+            this.CHKPanel3.UseVisualStyleBackColor = true;
             // 
             // CHKPanel2
             // 
-            CHKPanel2.AutoSize = true;
-            CHKPanel2.Location = new Point(25, 73);
-            CHKPanel2.Name = "CHKPanel2";
-            CHKPanel2.Size = new Size(15, 14);
-            CHKPanel2.TabIndex = 16;
-            CHKPanel2.UseVisualStyleBackColor = true;
+            this.CHKPanel2.AutoSize = true;
+            this.CHKPanel2.Location = new System.Drawing.Point(21, 63);
+            this.CHKPanel2.Name = "CHKPanel2";
+            this.CHKPanel2.Size = new System.Drawing.Size(15, 14);
+            this.CHKPanel2.TabIndex = 16;
+            this.CHKPanel2.UseVisualStyleBackColor = true;
             // 
             // CHKPanel1
             // 
-            CHKPanel1.AutoSize = true;
-            CHKPanel1.Location = new Point(25, 32);
-            CHKPanel1.Name = "CHKPanel1";
-            CHKPanel1.Size = new Size(15, 14);
-            CHKPanel1.TabIndex = 15;
-            CHKPanel1.UseVisualStyleBackColor = true;
+            this.CHKPanel1.AutoSize = true;
+            this.CHKPanel1.Location = new System.Drawing.Point(21, 28);
+            this.CHKPanel1.Name = "CHKPanel1";
+            this.CHKPanel1.Size = new System.Drawing.Size(15, 14);
+            this.CHKPanel1.TabIndex = 15;
+            this.CHKPanel1.UseVisualStyleBackColor = true;
             // 
             // frmFind
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
-            AutoScaleMode = AutoScaleMode.Font;
-            CancelButton = BTNClose;
-            ClientSize = new Size(766, 634);
-            Controls.Add(PANField6);
-            Controls.Add(PANField5);
-            Controls.Add(PANField4);
-            Controls.Add(PANField2);
-            Controls.Add(PANField3);
-            Controls.Add(PANField1);
-            Controls.Add(CHKPanel6);
-            Controls.Add(CHKPanel5);
-            Controls.Add(CHKPanel4);
-            Controls.Add(CHKPanel3);
-            Controls.Add(CHKPanel2);
-            Controls.Add(CHKPanel1);
-            Controls.Add(DGVResults);
-            Controls.Add(BTNFind);
-            Controls.Add(BTNClose);
-            FormBorderStyle = FormBorderStyle.FixedSingle;
-            MaximizeBox = false;
-            MinimizeBox = false;
-            Name = "frmFind";
-            StartPosition = FormStartPosition.CenterParent;
-            Text = "Find";
-            TopMost = true;
-            Load += Form_Find_Load;
-            Paint += frmFind_Paint;
-            ((System.ComponentModel.ISupportInitialize)DGVResults).EndInit();
-            PANField6.ResumeLayout(false);
-            PANField6.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)NUDField6).EndInit();
-            PANField5.ResumeLayout(false);
-            PANField5.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)NUDField5).EndInit();
-            PANField4.ResumeLayout(false);
-            PANField4.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)NUDField4).EndInit();
-            PANField2.ResumeLayout(false);
-            PANField2.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)NUDField2).EndInit();
-            PANField3.ResumeLayout(false);
-            PANField3.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)NUDField3).EndInit();
-            PANField1.ResumeLayout(false);
-            PANField1.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)NUDField1).EndInit();
-            ResumeLayout(false);
-            PerformLayout();
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.CancelButton = this.BTNClose;
+            this.ClientSize = new System.Drawing.Size(657, 549);
+            this.Controls.Add(this.PANField6);
+            this.Controls.Add(this.PANField5);
+            this.Controls.Add(this.PANField4);
+            this.Controls.Add(this.PANField2);
+            this.Controls.Add(this.PANField3);
+            this.Controls.Add(this.PANField1);
+            this.Controls.Add(this.CHKPanel6);
+            this.Controls.Add(this.CHKPanel5);
+            this.Controls.Add(this.CHKPanel4);
+            this.Controls.Add(this.CHKPanel3);
+            this.Controls.Add(this.CHKPanel2);
+            this.Controls.Add(this.CHKPanel1);
+            this.Controls.Add(this.DGVResults);
+            this.Controls.Add(this.BTNFind);
+            this.Controls.Add(this.BTNClose);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
+            this.MaximizeBox = false;
+            this.MinimizeBox = false;
+            this.Name = "frmFind";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
+            this.Text = "Find";
+            this.TopMost = true;
+            this.Load += new System.EventHandler(this.Form_Find_Load);
+            this.Paint += new System.Windows.Forms.PaintEventHandler(this.frmFind_Paint);
+            ((System.ComponentModel.ISupportInitialize)(this.DGVResults)).EndInit();
+            this.PANField6.ResumeLayout(false);
+            this.PANField6.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.NUDField6)).EndInit();
+            this.PANField5.ResumeLayout(false);
+            this.PANField5.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.NUDField5)).EndInit();
+            this.PANField4.ResumeLayout(false);
+            this.PANField4.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.NUDField4)).EndInit();
+            this.PANField2.ResumeLayout(false);
+            this.PANField2.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.NUDField2)).EndInit();
+            this.PANField3.ResumeLayout(false);
+            this.PANField3.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.NUDField3)).EndInit();
+            this.PANField1.ResumeLayout(false);
+            this.PANField1.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.NUDField1)).EndInit();
+            this.ResumeLayout(false);
+            this.PerformLayout();
+
         }
 
         #endregion

@@ -1,4 +1,11 @@
-﻿namespace RogStock2025.Screens
+﻿using System;
+using System.Collections.Generic;
+using System.Drawing;
+using System.Linq;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace RogStock2025.Screens
 {
     partial class frmUOMMassReplace
     {
@@ -28,106 +35,98 @@
         /// </summary>
         private void InitializeComponent()
         {
-            label1 = new Label();
-            CMBUOM_DescFrom = new ComboBox();
-            LBLUOM_Desc = new Label();
-            BTNClose = new Button();
-            BTNSave = new Button();
-            CMBUOM_DescTo = new ComboBox();
-            SuspendLayout();
+            this.label1 = new System.Windows.Forms.Label();
+            this.CMBUOM_DescFrom = new System.Windows.Forms.ComboBox();
+            this.LBLUOM_Desc = new System.Windows.Forms.Label();
+            this.BTNClose = new System.Windows.Forms.Button();
+            this.BTNSave = new System.Windows.Forms.Button();
+            this.CMBUOM_DescTo = new System.Windows.Forms.ComboBox();
+            this.SuspendLayout();
             // 
             // label1
             // 
-            label1.AutoSize = true;
-            label1.ForeColor = Color.Red;
-            label1.Location = new Point(23, 52);
-            label1.Margin = new Padding(4, 0, 4, 0);
-            label1.Name = "label1";
-            label1.Size = new Size(53, 15);
-            label1.TabIndex = 53;
-            label1.Text = "UOM To:";
+            this.label1.AutoSize = true;
+            this.label1.ForeColor = System.Drawing.Color.Red;
+            this.label1.Location = new System.Drawing.Point(20, 45);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(51, 13);
+            this.label1.TabIndex = 53;
+            this.label1.Text = "UOM To:";
             // 
             // CMBUOM_DescFrom
             // 
-            CMBUOM_DescFrom.FormattingEnabled = true;
-            CMBUOM_DescFrom.Location = new Point(122, 14);
-            CMBUOM_DescFrom.Margin = new Padding(4, 3, 4, 3);
-            CMBUOM_DescFrom.MaxLength = 20;
-            CMBUOM_DescFrom.Name = "CMBUOM_DescFrom";
-            CMBUOM_DescFrom.Size = new Size(233, 23);
-            CMBUOM_DescFrom.TabIndex = 0;
-            CMBUOM_DescFrom.Tag = "1";
-            CMBUOM_DescFrom.SelectedValueChanged += CMBUOM_DescFrom_SelectedValueChanged;
-            CMBUOM_DescFrom.Leave += CMBUOM_DescFrom_Leave;
+            this.CMBUOM_DescFrom.FormattingEnabled = true;
+            this.CMBUOM_DescFrom.Location = new System.Drawing.Point(105, 12);
+            this.CMBUOM_DescFrom.MaxLength = 20;
+            this.CMBUOM_DescFrom.Name = "CMBUOM_DescFrom";
+            this.CMBUOM_DescFrom.Size = new System.Drawing.Size(200, 21);
+            this.CMBUOM_DescFrom.TabIndex = 0;
+            this.CMBUOM_DescFrom.Tag = "1";
+            this.CMBUOM_DescFrom.SelectedValueChanged += new System.EventHandler(this.CMBUOM_DescFrom_SelectedValueChanged);
+            this.CMBUOM_DescFrom.Leave += new System.EventHandler(this.CMBUOM_DescFrom_Leave);
             // 
             // LBLUOM_Desc
             // 
-            LBLUOM_Desc.AutoSize = true;
-            LBLUOM_Desc.ForeColor = Color.Red;
-            LBLUOM_Desc.Location = new Point(23, 18);
-            LBLUOM_Desc.Margin = new Padding(4, 0, 4, 0);
-            LBLUOM_Desc.Name = "LBLUOM_Desc";
-            LBLUOM_Desc.Size = new Size(69, 15);
-            LBLUOM_Desc.TabIndex = 52;
-            LBLUOM_Desc.Text = "UOM From:";
+            this.LBLUOM_Desc.AutoSize = true;
+            this.LBLUOM_Desc.ForeColor = System.Drawing.Color.Red;
+            this.LBLUOM_Desc.Location = new System.Drawing.Point(20, 16);
+            this.LBLUOM_Desc.Name = "LBLUOM_Desc";
+            this.LBLUOM_Desc.Size = new System.Drawing.Size(61, 13);
+            this.LBLUOM_Desc.TabIndex = 52;
+            this.LBLUOM_Desc.Text = "UOM From:";
             // 
             // BTNClose
             // 
-            BTNClose.DialogResult = DialogResult.Cancel;
-            BTNClose.Location = new Point(352, 105);
-            BTNClose.Margin = new Padding(4, 3, 4, 3);
-            BTNClose.Name = "BTNClose";
-            BTNClose.Size = new Size(88, 27);
-            BTNClose.TabIndex = 3;
-            BTNClose.Text = "Close";
-            BTNClose.UseVisualStyleBackColor = true;
-            BTNClose.Click += BTNClose_Click;
+            this.BTNClose.DialogResult = System.Windows.Forms.DialogResult.Cancel;
+            this.BTNClose.Location = new System.Drawing.Point(302, 91);
+            this.BTNClose.Name = "BTNClose";
+            this.BTNClose.Size = new System.Drawing.Size(75, 23);
+            this.BTNClose.TabIndex = 3;
+            this.BTNClose.Text = "Close";
+            this.BTNClose.UseVisualStyleBackColor = true;
+            this.BTNClose.Click += new System.EventHandler(this.BTNClose_Click);
             // 
             // BTNSave
             // 
-            BTNSave.Location = new Point(21, 106);
-            BTNSave.Margin = new Padding(4, 3, 4, 3);
-            BTNSave.Name = "BTNSave";
-            BTNSave.Size = new Size(88, 27);
-            BTNSave.TabIndex = 2;
-            BTNSave.Text = "Save";
-            BTNSave.UseVisualStyleBackColor = true;
-            BTNSave.Click += BTNSave_Click;
+            this.BTNSave.Location = new System.Drawing.Point(18, 92);
+            this.BTNSave.Name = "BTNSave";
+            this.BTNSave.Size = new System.Drawing.Size(75, 23);
+            this.BTNSave.TabIndex = 2;
+            this.BTNSave.Text = "Save";
+            this.BTNSave.UseVisualStyleBackColor = true;
+            this.BTNSave.Click += new System.EventHandler(this.BTNSave_Click);
             // 
             // CMBUOM_DescTo
             // 
-            CMBUOM_DescTo.FormattingEnabled = true;
-            CMBUOM_DescTo.Location = new Point(122, 46);
-            CMBUOM_DescTo.Margin = new Padding(4, 3, 4, 3);
-            CMBUOM_DescTo.MaxLength = 20;
-            CMBUOM_DescTo.Name = "CMBUOM_DescTo";
-            CMBUOM_DescTo.Size = new Size(233, 23);
-            CMBUOM_DescTo.TabIndex = 1;
-            CMBUOM_DescTo.Tag = "1";
-            CMBUOM_DescTo.SelectedValueChanged += CMBUOM_DescTo_SelectedValueChanged;
-            CMBUOM_DescTo.Leave += CMBUOM_DescTo_Leave;
+            this.CMBUOM_DescTo.FormattingEnabled = true;
+            this.CMBUOM_DescTo.Location = new System.Drawing.Point(105, 40);
+            this.CMBUOM_DescTo.MaxLength = 20;
+            this.CMBUOM_DescTo.Name = "CMBUOM_DescTo";
+            this.CMBUOM_DescTo.Size = new System.Drawing.Size(200, 21);
+            this.CMBUOM_DescTo.TabIndex = 1;
+            this.CMBUOM_DescTo.Tag = "1";
+            this.CMBUOM_DescTo.SelectedValueChanged += new System.EventHandler(this.CMBUOM_DescTo_SelectedValueChanged);
+            this.CMBUOM_DescTo.Leave += new System.EventHandler(this.CMBUOM_DescTo_Leave);
             // 
             // frmUOMMassReplace
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
-            AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(449, 142);
-            Controls.Add(CMBUOM_DescTo);
-            Controls.Add(label1);
-            Controls.Add(CMBUOM_DescFrom);
-            Controls.Add(LBLUOM_Desc);
-            Controls.Add(BTNClose);
-            Controls.Add(BTNSave);
-            FormBorderStyle = FormBorderStyle.FixedSingle;
-            Margin = new Padding(4, 3, 4, 3);
-            MaximizeBox = false;
-            Name = "frmUOMMassReplace";
-            Text = "UOM Mass Replace";
-            Load += frmUOMMassReplace_Load;
-            Shown += frmUOMMassReplace_Shown;
-            Paint += frmUOMMassReplace_Paint;
-            ResumeLayout(false);
-            PerformLayout();
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.ClientSize = new System.Drawing.Size(385, 123);
+            this.Controls.Add(this.CMBUOM_DescTo);
+            this.Controls.Add(this.label1);
+            this.Controls.Add(this.CMBUOM_DescFrom);
+            this.Controls.Add(this.LBLUOM_Desc);
+            this.Controls.Add(this.BTNClose);
+            this.Controls.Add(this.BTNSave);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
+            this.MaximizeBox = false;
+            this.Name = "frmUOMMassReplace";
+            this.Text = "UOM Mass Replace";
+            this.Load += new System.EventHandler(this.frmUOMMassReplace_Load);
+            this.Shown += new System.EventHandler(this.frmUOMMassReplace_Shown);
+            this.ResumeLayout(false);
+            this.PerformLayout();
 
         }
 

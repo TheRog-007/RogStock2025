@@ -207,7 +207,6 @@ namespace RogStock2025.Screens
 
         //form events
 
-
         private void Form_UOMMaintenance_Load(object sender, EventArgs e)
         {
             /*

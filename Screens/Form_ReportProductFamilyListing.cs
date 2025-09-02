@@ -1,18 +1,18 @@
-﻿using Microsoft.Reporting.WinForms;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
-using Microsoft.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using Microsoft.Data.SqlClient;
+using Microsoft.Reporting.WinForms;
 
 namespace RogStock2025.Screens
 {
-    public partial class frmReportProductFamilyListing: Form
+    public partial class frmReportProductFamilyListing : Form
     {
         /*
               Created 05/03/2025 By Roger Williams
@@ -79,7 +79,7 @@ namespace RogStock2025.Screens
             */
 
             //draw line
-            e.Graphics.DrawLine(penTemp, 0, 50, this.Width, 50);
+            e.Graphics.DrawLine(penTemp, 0, 110, this.Width, 110);
         }
 
         private void frmReportProductFamilyListing_Shown(object sender, EventArgs e)
@@ -113,6 +113,12 @@ namespace RogStock2025.Screens
             DataSet DSTProdFam;
             ReportDataSource RDSReportDataSource = new ReportDataSource();
 
+            if (this.CHKAll.Checked == false && this.CMBSTKP_ProductFamily.Text == String.Empty)
+            {
+                MessageBox.Show("No Product Family Selected!", "No Data", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                return;
+            }
+
             try
             {
                 using (SQLConn = new SqlConnection(Modules.clsData.CNST_STR_ODBC))
@@ -123,11 +129,11 @@ namespace RogStock2025.Screens
 
                     if (this.CHKAll.Checked)
                     {
-                        SQLCmd = new SqlCommand(Modules.clsTables.CNST_STR_SELECT_STOCK_PRODUCTFAMILY, SQLConn);
+                        SQLCmd = new SqlCommand(Modules.clsTables.CNST_STR_SELECT_STOCK_PRODUCTFAMILY, SQLConn); // + Modules.clsTables.CNST_STR_SELECT_STOCK_PRODUCTFAMILY_ORDERBY, SQLConn);
                     }
                     else
                     {
-                        SQLCmd = new SqlCommand(" SELECT * FROM " + Modules.clsTables.CNST_STR_STOCK_PRODUCTFAMILY + " WHERE STKP_ProductFamily = '" + this.CMBSTKP_ProductFamily.Text + "';", SQLConn);
+                        SQLCmd = new SqlCommand(Modules.clsTables.CNST_STR_SELECT_STOCK_PRODUCTFAMILY + " WHERE STKP_ProductFamily = '" + this.CMBSTKP_ProductFamily.Text + "' " + Modules.clsTables.CNST_STR_SELECT_STOCK_PRODUCTFAMILY_ORDERBY, SQLConn);
                     }
 
                     DADProdFam = new SqlDataAdapter(SQLCmd);
@@ -192,9 +198,10 @@ namespace RogStock2025.Screens
             */
             if (this.CHKAll.Checked)
             {
-                this.CMBSTKP_ProductFamily.Text = string.Empty;;
+                this.CMBSTKP_ProductFamily.Text = string.Empty; ;
             }
         }
+
 
     }
 }

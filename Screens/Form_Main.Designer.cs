@@ -1,4 +1,11 @@
-﻿namespace RogStock2025.Screens
+﻿using System;
+using System.Collections.Generic;
+using System.Drawing;
+using System.Linq;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace RogStock2025.Screens
 {
     partial class frmMain
     {
@@ -28,228 +35,236 @@
         /// </summary>
         private void InitializeComponent()
         {
-            components = new System.ComponentModel.Container();
-            TMRMenu = new System.Windows.Forms.Timer(components);
-            PANOptions = new Panel();
-            MNUOpenWindows = new MenuStrip();
-            MNUWindows = new ToolStripMenuItem();
-            PANMenu = new Panel();
-            MNUMainMenu = new MenuStrip();
-            MNUForms = new ToolStripMenuItem();
-            MNUReports = new ToolStripMenuItem();
-            MNUOperations = new ToolStripMenuItem();
-            MNUArrangeWindows = new ToolStripMenuItem();
-            MNUCascade = new ToolStripMenuItem();
-            MNUHorizontal = new ToolStripMenuItem();
-            MNUVertical = new ToolStripMenuItem();
-            PANSections = new Panel();
-            PANExit = new Panel();
-            BTNExit = new Button();
-            BTNShowHide = new Button();
-            PANOptions.SuspendLayout();
-            MNUOpenWindows.SuspendLayout();
-            PANMenu.SuspendLayout();
-            MNUMainMenu.SuspendLayout();
-            PANSections.SuspendLayout();
-            PANExit.SuspendLayout();
-            SuspendLayout();
+            this.components = new System.ComponentModel.Container();
+            this.TMRMenu = new System.Windows.Forms.Timer(this.components);
+            this.PANOptions = new System.Windows.Forms.Panel();
+            this.MNUOpenWindows = new System.Windows.Forms.MenuStrip();
+            this.MNUWindows = new System.Windows.Forms.ToolStripMenuItem();
+            this.PANMenu = new System.Windows.Forms.Panel();
+            this.MNUMainMenu = new System.Windows.Forms.MenuStrip();
+            this.MNUForms = new System.Windows.Forms.ToolStripMenuItem();
+            this.MNUReports = new System.Windows.Forms.ToolStripMenuItem();
+            this.MNUOperations = new System.Windows.Forms.ToolStripMenuItem();
+            this.MNUArrangeWindows = new System.Windows.Forms.ToolStripMenuItem();
+            this.MNUCascade = new System.Windows.Forms.ToolStripMenuItem();
+            this.MNUHorizontal = new System.Windows.Forms.ToolStripMenuItem();
+            this.MNUVertical = new System.Windows.Forms.ToolStripMenuItem();
+            this.PANSections = new System.Windows.Forms.Panel();
+            this.PANExit = new System.Windows.Forms.Panel();
+            this.BTNExit = new System.Windows.Forms.Button();
+            this.BTNShowHide = new System.Windows.Forms.Button();
+            this.PANOptions.SuspendLayout();
+            this.MNUOpenWindows.SuspendLayout();
+            this.PANMenu.SuspendLayout();
+            this.MNUMainMenu.SuspendLayout();
+            this.PANSections.SuspendLayout();
+            this.PANExit.SuspendLayout();
+            this.SuspendLayout();
             // 
             // TMRMenu
             // 
-            TMRMenu.Interval = 4000;
-            TMRMenu.Tick += TMRMenu_Tick;
+            this.TMRMenu.Interval = 4000;
+            this.TMRMenu.Tick += new System.EventHandler(this.TMRMenu_Tick);
             // 
             // PANOptions
             // 
-            PANOptions.BackColor = Color.Teal;
-            PANOptions.Controls.Add(MNUOpenWindows);
-            PANOptions.ForeColor = Color.White;
-            PANOptions.Location = new Point(31, 0);
-            PANOptions.Margin = new Padding(4);
-            PANOptions.Name = "PANOptions";
-            PANOptions.Size = new Size(268, 59);
-            PANOptions.TabIndex = 8;
+            this.PANOptions.BackColor = System.Drawing.Color.Teal;
+            this.PANOptions.Controls.Add(this.MNUOpenWindows);
+            this.PANOptions.ForeColor = System.Drawing.Color.White;
+            this.PANOptions.Location = new System.Drawing.Point(31, 0);
+            this.PANOptions.Margin = new System.Windows.Forms.Padding(4);
+            this.PANOptions.Name = "PANOptions";
+            this.PANOptions.Size = new System.Drawing.Size(268, 59);
+            this.PANOptions.TabIndex = 8;
             // 
             // MNUOpenWindows
             // 
-            MNUOpenWindows.BackColor = Color.SteelBlue;
-            MNUOpenWindows.Items.AddRange(new ToolStripItem[] { MNUWindows });
-            MNUOpenWindows.Location = new Point(0, 0);
-            MNUOpenWindows.Name = "MNUOpenWindows";
-            MNUOpenWindows.Size = new Size(268, 27);
-            MNUOpenWindows.TabIndex = 1;
-            MNUOpenWindows.Text = "menuStrip1";
+            this.MNUOpenWindows.BackColor = System.Drawing.Color.SteelBlue;
+            this.MNUOpenWindows.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.MNUWindows});
+            this.MNUOpenWindows.Location = new System.Drawing.Point(0, 0);
+            this.MNUOpenWindows.Name = "MNUOpenWindows";
+            this.MNUOpenWindows.Size = new System.Drawing.Size(268, 27);
+            this.MNUOpenWindows.TabIndex = 1;
+            this.MNUOpenWindows.Text = "menuStrip1";
             // 
             // MNUWindows
             // 
-            MNUWindows.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            MNUWindows.ForeColor = Color.White;
-            MNUWindows.Name = "MNUWindows";
-            MNUWindows.Size = new Size(122, 23);
-            MNUWindows.Text = "Open Windows";
+            this.MNUWindows.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.MNUWindows.ForeColor = System.Drawing.Color.White;
+            this.MNUWindows.Name = "MNUWindows";
+            this.MNUWindows.Size = new System.Drawing.Size(122, 23);
+            this.MNUWindows.Text = "Open Windows";
             // 
             // PANMenu
             // 
-            PANMenu.BackColor = Color.Teal;
-            PANMenu.Controls.Add(MNUMainMenu);
-            PANMenu.ForeColor = Color.White;
-            PANMenu.Location = new Point(299, 0);
-            PANMenu.Margin = new Padding(4);
-            PANMenu.Name = "PANMenu";
-            PANMenu.Size = new Size(383, 59);
-            PANMenu.TabIndex = 9;
+            this.PANMenu.BackColor = System.Drawing.Color.Teal;
+            this.PANMenu.Controls.Add(this.MNUMainMenu);
+            this.PANMenu.ForeColor = System.Drawing.Color.White;
+            this.PANMenu.Location = new System.Drawing.Point(299, 0);
+            this.PANMenu.Margin = new System.Windows.Forms.Padding(4);
+            this.PANMenu.Name = "PANMenu";
+            this.PANMenu.Size = new System.Drawing.Size(383, 59);
+            this.PANMenu.TabIndex = 9;
             // 
             // MNUMainMenu
             // 
-            MNUMainMenu.BackColor = Color.SteelBlue;
-            MNUMainMenu.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            MNUMainMenu.Items.AddRange(new ToolStripItem[] { MNUForms, MNUReports, MNUOperations, MNUArrangeWindows });
-            MNUMainMenu.Location = new Point(0, 0);
-            MNUMainMenu.Name = "MNUMainMenu";
-            MNUMainMenu.RenderMode = ToolStripRenderMode.System;
-            MNUMainMenu.Size = new Size(383, 27);
-            MNUMainMenu.TabIndex = 0;
-            MNUMainMenu.Text = "menuStrip1";
+            this.MNUMainMenu.BackColor = System.Drawing.Color.SteelBlue;
+            this.MNUMainMenu.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.MNUMainMenu.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.MNUForms,
+            this.MNUReports,
+            this.MNUOperations,
+            this.MNUArrangeWindows});
+            this.MNUMainMenu.Location = new System.Drawing.Point(0, 0);
+            this.MNUMainMenu.Name = "MNUMainMenu";
+            this.MNUMainMenu.RenderMode = System.Windows.Forms.ToolStripRenderMode.System;
+            this.MNUMainMenu.Size = new System.Drawing.Size(383, 27);
+            this.MNUMainMenu.TabIndex = 0;
+            this.MNUMainMenu.Text = "menuStrip1";
             // 
             // MNUForms
             // 
-            MNUForms.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            MNUForms.ForeColor = Color.White;
-            MNUForms.Name = "MNUForms";
-            MNUForms.Size = new Size(68, 23);
-            MNUForms.Text = "Forrms";
+            this.MNUForms.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.MNUForms.ForeColor = System.Drawing.Color.White;
+            this.MNUForms.Name = "MNUForms";
+            this.MNUForms.Size = new System.Drawing.Size(68, 23);
+            this.MNUForms.Text = "Forrms";
             // 
             // MNUReports
             // 
-            MNUReports.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            MNUReports.ForeColor = Color.White;
-            MNUReports.Name = "MNUReports";
-            MNUReports.Size = new Size(73, 23);
-            MNUReports.Text = "Reports";
+            this.MNUReports.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.MNUReports.ForeColor = System.Drawing.Color.White;
+            this.MNUReports.Name = "MNUReports";
+            this.MNUReports.Size = new System.Drawing.Size(73, 23);
+            this.MNUReports.Text = "Reports";
             // 
             // MNUOperations
             // 
-            MNUOperations.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            MNUOperations.ForeColor = Color.White;
-            MNUOperations.Name = "MNUOperations";
-            MNUOperations.Size = new Size(95, 23);
-            MNUOperations.Text = "Operations";
+            this.MNUOperations.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.MNUOperations.ForeColor = System.Drawing.Color.White;
+            this.MNUOperations.Name = "MNUOperations";
+            this.MNUOperations.Size = new System.Drawing.Size(95, 23);
+            this.MNUOperations.Text = "Operations";
             // 
             // MNUArrangeWindows
             // 
-            MNUArrangeWindows.DropDownItems.AddRange(new ToolStripItem[] { MNUCascade, MNUHorizontal, MNUVertical });
-            MNUArrangeWindows.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            MNUArrangeWindows.ForeColor = Color.White;
-            MNUArrangeWindows.Name = "MNUArrangeWindows";
-            MNUArrangeWindows.Size = new Size(141, 23);
-            MNUArrangeWindows.Text = "Arrange Windows";
-            MNUArrangeWindows.Visible = false;
+            this.MNUArrangeWindows.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.MNUCascade,
+            this.MNUHorizontal,
+            this.MNUVertical});
+            this.MNUArrangeWindows.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.MNUArrangeWindows.ForeColor = System.Drawing.Color.White;
+            this.MNUArrangeWindows.Name = "MNUArrangeWindows";
+            this.MNUArrangeWindows.Size = new System.Drawing.Size(141, 23);
+            this.MNUArrangeWindows.Text = "Arrange Windows";
+            this.MNUArrangeWindows.Visible = false;
             // 
             // MNUCascade
             // 
-            MNUCascade.ForeColor = Color.White;
-            MNUCascade.Name = "MNUCascade";
-            MNUCascade.Size = new Size(180, 24);
-            MNUCascade.Text = "Cascade";
-            MNUCascade.Click += MNUCascade_Click;
+            this.MNUCascade.ForeColor = System.Drawing.Color.White;
+            this.MNUCascade.Name = "MNUCascade";
+            this.MNUCascade.Size = new System.Drawing.Size(149, 24);
+            this.MNUCascade.Text = "Cascade";
+            this.MNUCascade.Click += new System.EventHandler(this.MNUCascade_Click);
             // 
             // MNUHorizontal
             // 
-            MNUHorizontal.ForeColor = Color.White;
-            MNUHorizontal.Name = "MNUHorizontal";
-            MNUHorizontal.Size = new Size(180, 24);
-            MNUHorizontal.Text = "Horizontal";
-            MNUHorizontal.Click += MNUHorizontal_Click;
+            this.MNUHorizontal.ForeColor = System.Drawing.Color.White;
+            this.MNUHorizontal.Name = "MNUHorizontal";
+            this.MNUHorizontal.Size = new System.Drawing.Size(149, 24);
+            this.MNUHorizontal.Text = "Horizontal";
+            this.MNUHorizontal.Click += new System.EventHandler(this.MNUHorizontal_Click);
             // 
             // MNUVertical
             // 
-            MNUVertical.ForeColor = Color.White;
-            MNUVertical.Name = "MNUVertical";
-            MNUVertical.Size = new Size(180, 24);
-            MNUVertical.Text = "Vertical";
-            MNUVertical.Click += MNUVertical_Click;
+            this.MNUVertical.ForeColor = System.Drawing.Color.White;
+            this.MNUVertical.Name = "MNUVertical";
+            this.MNUVertical.Size = new System.Drawing.Size(149, 24);
+            this.MNUVertical.Text = "Vertical";
+            this.MNUVertical.Click += new System.EventHandler(this.MNUVertical_Click);
             // 
             // PANSections
             // 
-            PANSections.BackColor = Color.Teal;
-            PANSections.Controls.Add(PANExit);
-            PANSections.ForeColor = Color.White;
-            PANSections.Location = new Point(0, 55);
-            PANSections.Margin = new Padding(4);
-            PANSections.Name = "PANSections";
-            PANSections.Size = new Size(152, 488);
-            PANSections.TabIndex = 10;
+            this.PANSections.BackColor = System.Drawing.Color.Teal;
+            this.PANSections.Controls.Add(this.PANExit);
+            this.PANSections.ForeColor = System.Drawing.Color.White;
+            this.PANSections.Location = new System.Drawing.Point(0, 55);
+            this.PANSections.Margin = new System.Windows.Forms.Padding(4);
+            this.PANSections.Name = "PANSections";
+            this.PANSections.Size = new System.Drawing.Size(152, 488);
+            this.PANSections.TabIndex = 10;
             // 
             // PANExit
             // 
-            PANExit.Controls.Add(BTNExit);
-            PANExit.Location = new Point(1, 432);
-            PANExit.Name = "PANExit";
-            PANExit.Size = new Size(142, 48);
-            PANExit.TabIndex = 11;
+            this.PANExit.Controls.Add(this.BTNExit);
+            this.PANExit.Location = new System.Drawing.Point(1, 432);
+            this.PANExit.Name = "PANExit";
+            this.PANExit.Size = new System.Drawing.Size(142, 48);
+            this.PANExit.TabIndex = 11;
             // 
             // BTNExit
             // 
-            BTNExit.FlatAppearance.BorderColor = Color.White;
-            BTNExit.FlatAppearance.MouseDownBackColor = Color.ForestGreen;
-            BTNExit.FlatAppearance.MouseOverBackColor = Color.OliveDrab;
-            BTNExit.FlatStyle = FlatStyle.Flat;
-            BTNExit.Font = new Font("Segoe UI Black", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            BTNExit.Location = new Point(9, 11);
-            BTNExit.Name = "BTNExit";
-            BTNExit.Size = new Size(124, 27);
-            BTNExit.TabIndex = 1;
-            BTNExit.Text = "Exit";
-            BTNExit.UseVisualStyleBackColor = true;
-            BTNExit.Click += BTNExit_Click;
+            this.BTNExit.FlatAppearance.BorderColor = System.Drawing.Color.White;
+            this.BTNExit.FlatAppearance.MouseDownBackColor = System.Drawing.Color.ForestGreen;
+            this.BTNExit.FlatAppearance.MouseOverBackColor = System.Drawing.Color.OliveDrab;
+            this.BTNExit.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.BTNExit.Font = new System.Drawing.Font("Segoe UI Black", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.BTNExit.Location = new System.Drawing.Point(9, 11);
+            this.BTNExit.Name = "BTNExit";
+            this.BTNExit.Size = new System.Drawing.Size(124, 27);
+            this.BTNExit.TabIndex = 1;
+            this.BTNExit.Text = "Exit";
+            this.BTNExit.UseVisualStyleBackColor = true;
+            this.BTNExit.Click += new System.EventHandler(this.BTNExit_Click);
             // 
             // BTNShowHide
             // 
-            BTNShowHide.BackColor = Color.CadetBlue;
-            BTNShowHide.FlatAppearance.MouseDownBackColor = Color.LightGreen;
-            BTNShowHide.FlatAppearance.MouseOverBackColor = Color.DeepSkyBlue;
-            BTNShowHide.FlatStyle = FlatStyle.Flat;
-            BTNShowHide.Font = new Font("Microsoft Sans Serif", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            BTNShowHide.ForeColor = Color.SteelBlue;
-            BTNShowHide.Location = new Point(0, 0);
-            BTNShowHide.Margin = new Padding(4);
-            BTNShowHide.Name = "BTNShowHide";
-            BTNShowHide.Size = new Size(33, 58);
-            BTNShowHide.TabIndex = 11;
-            BTNShowHide.UseVisualStyleBackColor = false;
-            BTNShowHide.Click += BTNShowHide_Click;
-            BTNShowHide.Paint += BTNShowHide_Paint;
+            this.BTNShowHide.BackColor = System.Drawing.Color.CadetBlue;
+            this.BTNShowHide.FlatAppearance.MouseDownBackColor = System.Drawing.Color.LightGreen;
+            this.BTNShowHide.FlatAppearance.MouseOverBackColor = System.Drawing.Color.DeepSkyBlue;
+            this.BTNShowHide.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.BTNShowHide.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.BTNShowHide.ForeColor = System.Drawing.Color.SteelBlue;
+            this.BTNShowHide.Location = new System.Drawing.Point(0, 0);
+            this.BTNShowHide.Margin = new System.Windows.Forms.Padding(4);
+            this.BTNShowHide.Name = "BTNShowHide";
+            this.BTNShowHide.Size = new System.Drawing.Size(33, 58);
+            this.BTNShowHide.TabIndex = 11;
+            this.BTNShowHide.UseVisualStyleBackColor = false;
+            this.BTNShowHide.Click += new System.EventHandler(this.BTNShowHide_Click);
+            this.BTNShowHide.Paint += new System.Windows.Forms.PaintEventHandler(this.BTNShowHide_Paint);
             // 
             // frmMain
             // 
-            AutoScaleDimensions = new SizeF(8F, 16F);
-            AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.DarkKhaki;
-            ClientSize = new Size(1576, 923);
-            Controls.Add(BTNShowHide);
-            Controls.Add(PANMenu);
-            Controls.Add(PANSections);
-            Controls.Add(PANOptions);
-            Font = new Font("Microsoft Sans Serif", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            IsMdiContainer = true;
-            MainMenuStrip = MNUMainMenu;
-            Margin = new Padding(4);
-            MaximizeBox = false;
-            Name = "frmMain";
-            Text = "RogStock 2025";
-            FormClosing += frmMain_FormClosing;
-            Load += frmMain_Load;
-            PANOptions.ResumeLayout(false);
-            PANOptions.PerformLayout();
-            MNUOpenWindows.ResumeLayout(false);
-            MNUOpenWindows.PerformLayout();
-            PANMenu.ResumeLayout(false);
-            PANMenu.PerformLayout();
-            MNUMainMenu.ResumeLayout(false);
-            MNUMainMenu.PerformLayout();
-            PANSections.ResumeLayout(false);
-            PANExit.ResumeLayout(false);
-            ResumeLayout(false);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.AutoSize = true;
+            this.BackColor = System.Drawing.Color.DarkKhaki;
+            this.ClientSize = new System.Drawing.Size(1698, 923);
+            this.Controls.Add(this.BTNShowHide);
+            this.Controls.Add(this.PANMenu);
+            this.Controls.Add(this.PANSections);
+            this.Controls.Add(this.PANOptions);
+            this.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.IsMdiContainer = true;
+            this.MainMenuStrip = this.MNUMainMenu;
+            this.Margin = new System.Windows.Forms.Padding(4);
+            this.MaximizeBox = false;
+            this.Name = "frmMain";
+            this.Text = "RogStock 2025";
+            this.Load += new System.EventHandler(this.frmMain_Load);
+            this.PANOptions.ResumeLayout(false);
+            this.PANOptions.PerformLayout();
+            this.MNUOpenWindows.ResumeLayout(false);
+            this.MNUOpenWindows.PerformLayout();
+            this.PANMenu.ResumeLayout(false);
+            this.PANMenu.PerformLayout();
+            this.MNUMainMenu.ResumeLayout(false);
+            this.MNUMainMenu.PerformLayout();
+            this.PANSections.ResumeLayout(false);
+            this.PANExit.ResumeLayout(false);
+            this.ResumeLayout(false);
 
         }
 
