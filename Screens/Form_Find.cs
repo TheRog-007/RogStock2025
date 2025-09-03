@@ -430,7 +430,7 @@ namespace RogStock2025.Screens
                 /*
                   Created 13/08/2025 By Roger Williams
 
-                  Creates list of fields  for query stores in strFields uses LBLField<num> for alias
+                  Creates list of fields for query stores in strFields uses LBLField<num> for alias
 
                   Note: also returns the primary key as regardless of user preference need to pass it back so calling form
                         can find record!
@@ -751,7 +751,6 @@ namespace RogStock2025.Screens
 
                     if (((DateTimePicker)this.Controls["PANField" + intNum.ToString()].Controls["DTPField" + intNum.ToString() + "From"]).Visible)
                     {
-                        //    ((DateTimePicker)this.Controls["PANField" + intNum.ToString()].Controls["DTPField" + intNum.ToString() + "From"]).
                         if (((DateTimePicker)this.Controls["PANField" + intNum.ToString()].Controls["DTPField" + intNum.ToString() + "From"]).Value >
                              ((DateTimePicker)this.Controls["PANField" + intNum.ToString()].Controls["DTPField" + intNum.ToString() + "To"]).Value)
                         {

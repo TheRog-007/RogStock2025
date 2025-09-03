@@ -62,7 +62,7 @@ namespace RogStock2025.Screens
             this.TXTHidden.ForeColor = System.Drawing.SystemColors.Control;
             this.TXTHidden.Location = new System.Drawing.Point(507, 198);
             this.TXTHidden.Name = "TXTHidden";
-            this.TXTHidden.Size = new System.Drawing.Size(10, 13);
+            this.TXTHidden.Size = new System.Drawing.Size(0, 13);
             this.TXTHidden.TabIndex = 27;
             this.TXTHidden.TabStop = false;
             // 
@@ -176,7 +176,7 @@ namespace RogStock2025.Screens
             // 
             // TXTLOC_Desc
             // 
-            this.TXTLOC_Desc.Location = new System.Drawing.Point(12, 80);
+            this.TXTLOC_Desc.Location = new System.Drawing.Point(11, 79);
             this.TXTLOC_Desc.MaxLength = 523;
             this.TXTLOC_Desc.Multiline = true;
             this.TXTLOC_Desc.Name = "TXTLOC_Desc";
@@ -211,6 +211,7 @@ namespace RogStock2025.Screens
             this.CMBLOC_Location.MaxLength = 30;
             this.CMBLOC_Location.Name = "CMBLOC_Location";
             this.CMBLOC_Location.Size = new System.Drawing.Size(200, 21);
+            this.CMBLOC_Location.Sorted = true;
             this.CMBLOC_Location.TabIndex = 1;
             this.CMBLOC_Location.Tag = "1";
             this.CMBLOC_Location.SelectedValueChanged += new System.EventHandler(this.CMBLOC_Location_SelectedValueChanged);

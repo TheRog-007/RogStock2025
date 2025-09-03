@@ -324,19 +324,26 @@ namespace RogStock2025.Screens
                 return;
             }
 
-            if (this.CHKAllDates.Checked == false && this.DTEFrom.Value == null)
+            if (this.CHKAllDates.Checked == false)
             {
-                MessageBox.Show("No Date Selected!", "No Data", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
-                return;
+                if (this.DTEFrom.Value == null)
+                {
+                    MessageBox.Show("No Date Selected!", "No Data", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                    return;
+                }
+
+                if (this.DTETo.Value == null)
+                {
+                    MessageBox.Show("No Date Selected!", "No Data", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                    return;
+                }
+
+                if (this.DTEFrom.Value > this.DTETo.Value)
+                {
+                    MessageBox.Show("From Date Greater Than To Date!", "Invalid Date Range", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                    return;
+                }
             }
-
-            if (this.CHKAllDates.Checked == false && this.DTETo.Value == null)
-            {
-                MessageBox.Show("No Date Selected!", "No Data", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
-                return;
-            }
-
-
 
             try
             {

@@ -227,11 +227,53 @@ namespace RogStock2025.Screens
             SqlTransaction SQLTransaction = null;
             SqlParameter SQLParam;
             bool blnLocLot = Modules.clsData.CheckForLotTracking(this.CMBLOC_ItemID.Text);
+            string strTemp = String.Empty;
+
+            void CreateLot()
+            {
+                /*
+                  Created 29/02/2025 By Roger Williams
+
+                  if loc/lot tracked and no lots this creates one for the selected
+                  location/qty
+
+                */
+
+                //loc/lot tracked create new lot record and write TRN
+                if (blnLocLot)
+                {
+                    //create new stock_Lot record using stored procedure then get @@IDENTITY -> new lot nbr
+                    SQLCmd.CommandType = CommandType.StoredProcedure;
+                    SQLCmd.CommandText = "sp_CreateNewLot";
+                    //@itemID varchar(50), @qty int, @lotNbr int output
+                    SQLCmd.Parameters.Add("@itemID", SqlDbType.VarChar, 50).Value = this.CMBLOC_ItemID.Text;
+                    SQLCmd.Parameters.Add("@location", SqlDbType.VarChar, 30).Value = this.CMBLOC_Location.Text;
+                    SQLCmd.Parameters.Add("@qty", SqlDbType.Int, 0).Value = this.NUDLOC_Qty.Value;
+                    SQLCmd.Parameters.Add("@LotNbr", SqlDbType.Int).Direction = ParameterDirection.Output;
+                    SQLCmd.Parameters.Add("@ErrorCustom", SqlDbType.Int).Direction = ParameterDirection.Output;
+                    SQLCmd.ExecuteScalar();
+
+                    if (Convert.ToInt32(SQLCmd.Parameters["@ErrorCustom"].Value) == 0)
+                    {
+                        //write LOT TRN record
+                        SQLCmd.CommandType = CommandType.Text;
+                        SQLCmd.CommandText = "INSERT INTO " + Modules.clsTables.CNST_STR_LOTTRN + " (LOTT_ItemID, LOTT_Nbr, LOTT_Location, LOTT_Qty, LOTT_Operation) " +
+                                             "VALUES ('" + this.CMBLOC_ItemID.Text + "'," + SQLCmd.Parameters["@lotNbr"].Value + ",'" + this.CMBLOC_Location.Text + "'," + this.NUDLOC_Qty.Value + ",'" + Modules.clsData.CNST_STR_OPERATION_LOTCREATED + "');";
+                        SQLCmd.ExecuteNonQuery();
+                    }
+                    else
+                    {
+                        //show error to user
+                        Modules.clsData.dicSQLErrors.TryGetValue(Convert.ToInt32(SQLCmd.Parameters["@ErrorCustom"].Value), out strTemp);
+                        strTemp = SQLCmd.Parameters["@ErrorCustom"].Value.ToString() + "\n\n" + strTemp;
+                        MessageBox.Show("Error: \n\n" + strTemp);
+                    }
+                }
+            }
+
 
             //commit changes to dataset
             this.BNSLoc.EndEdit();
-
-
 
             if (this.DSTLoc != null)
             {
@@ -276,45 +318,33 @@ namespace RogStock2025.Screens
                                                     "VALUES ('" + this.CMBLOC_ItemID.Text + "','" + this.CMBLOC_Location.Text + "'," + this.NUDLOC_Qty.Value + ",'" + Modules.clsData.CNST_STR_OPERATION_CREATE + "');";
                             SQLCmd.ExecuteNonQuery();
 
-                            //loc/lot tracked create new lot record and write TRN
-                            if (blnLocLot)
-                            {
-                                //create new stock_Lot record using stored procedure then get @@IDENTITY -> new lot nbr
-                                SQLCmd.CommandType = CommandType.StoredProcedure;
-                                SQLCmd.CommandText = "sp_CreateNewLot";
-                                //@itemID varchar(50), @qty int, @lotNbr int output
-                                SQLCmd.Parameters.Add("@itemID", SqlDbType.VarChar, 50).Value = this.CMBLOC_ItemID.Text;
-                                SQLCmd.Parameters.Add("@location", SqlDbType.VarChar, 30).Value = this.CMBLOC_Location.Text;
-                                SQLCmd.Parameters.Add("@qty", SqlDbType.Int, 0).Value = this.NUDLOC_Qty.Value;
-                                SQLCmd.Parameters.Add("@lotNbr", SqlDbType.Int).Direction = ParameterDirection.Output;
-                                SQLCmd.ExecuteScalar();
-
-                                //write LOT TRN record
-                                SQLCmd.CommandType = CommandType.Text;
-                                SQLCmd.CommandText = "INSERT INTO " + Modules.clsTables.CNST_STR_LOTTRN + " (LOTT_ItemID, LOTT_Nbr, LOTT_Location, LOTT_Qty, LOTT_Operation) " +
-                                                     "VALUES ('" + this.CMBLOC_ItemID.Text + "'," + SQLCmd.Parameters["@lotNbr"].Value + ",'" + this.CMBLOC_Location.Text + "'," + this.NUDLOC_Qty.Value + ",'" + Modules.clsData.CNST_STR_OPERATION_CREATE + "');";
-                                SQLCmd.ExecuteNonQuery();
-                            }
                         }
                     }
                     else
                     {
                         //if existing record check something to save!
-                        if (this.DSTLoc.Tables[Modules.clsTables.CNST_STR_STOCK_LOC].GetChanges() == null)
+                        if (this.DSTLoc.Tables[Modules.clsTables.CNST_STR_STOCK_LOC].GetChanges() != null)
                         {
-                            MessageBox.Show("Error Nothing Changed", "Nothing To Save!", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                            return;
+                        //    MessageBox.Show("Error Nothing Changed", "Nothing To Save!", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        //    return;
+                        //}
+
+                            SQLCmd.CommandText = "UPDATE " + Modules.clsTables.CNST_STR_STOCK_LOC + " SET LOC_Qty = " + this.NUDLOC_Qty.Value + ", LOC_Description = '" + this.TXTLOC_Desc.Text + "', LOC_NonNet = " + intBoolean + " WHERE LOC_ItemID = '" + this.CMBLOC_ItemID.Text +
+                                                 "' AND LOC_Location = '" + strLocation + "';";
+                            SQLCmd.ExecuteNonQuery();
+
+                            //create TRN loc
+                            SQLCmd.CommandText = "INSERT INTO " + Modules.clsTables.CNST_STR_LOCTRN + " (LOCT_ItemID, LOCT_Location, LOCT_Qty, LOCT_Operation) " +
+                                                    "VALUES ('" + this.CMBLOC_ItemID.Text + "','" + this.CMBLOC_Location.Text + "'," + this.NUDLOC_Qty.Value + ",'" + Modules.clsData.CNST_STR_OPERATION_ADJUST + "');";
+                            SQLCmd.ExecuteNonQuery();
                         }
+                   
+                    }
 
-                        SQLCmd.CommandText = "UPDATE " + Modules.clsTables.CNST_STR_STOCK_LOC + " SET LOC_Qty = " + this.NUDLOC_Qty.Value + ", LOC_Description = '" + this.TXTLOC_Desc.Text + "', LOC_NonNet = " + intBoolean + " WHERE LOC_ItemID = '" + this.CMBLOC_ItemID.Text +
-                                             "' AND LOC_Location = '" + strLocation + "';";
-                        SQLCmd.ExecuteNonQuery();
-
-                        //create TRN loc
-                        SQLCmd.CommandText = "INSERT INTO " + Modules.clsTables.CNST_STR_LOCTRN + " (LOCT_ItemID, LOCT_Location, LOCT_Qty, LOCT_Operation) " +
-                                                "VALUES ('" + this.CMBLOC_ItemID.Text + "','" + this.CMBLOC_Location.Text + "'," + this.NUDLOC_Qty.Value + ",'" + Modules.clsData.CNST_STR_OPERATION_ADJUST + "');";
-                        SQLCmd.ExecuteNonQuery();
-
+                    if (Modules.clsData.CheckLotsForLocation(this.CMBLOC_Location.Text) == false)
+                    {
+                        //create lot if required
+                        CreateLot();
                     }
 
                     //write data
@@ -322,10 +352,10 @@ namespace RogStock2025.Screens
 
                     //clear form bindings
                     this.BNSLoc.RemoveCurrent();
-
+                    
                     //reset form
                     ResetForm("", false);
-                    Modules.clsData.PopulateComboBoxes(this.CMBLOC_ItemID, Modules.clsTables.CNST_STR_STOCK_ITEMS, "", "", "", "", "WHERE STKI_LocLot = 0", false);
+                    Modules.clsData.PopulateComboBoxes(this.CMBLOC_ItemID, Modules.clsTables.CNST_STR_STOCK_ITEMS, "", "", "", "", "", false);
                     Modules.clsData.PopulateComboBoxes(this.CMBLOC_Location, Modules.clsTables.CNST_STR_STOCK_LOC, "LOC_ItemID", this.CMBLOC_ItemID.Text, "", "", "", false);
                     MessageBox.Show("Record Saved!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
@@ -394,7 +424,7 @@ namespace RogStock2025.Screens
             {
                 //get location data
                 this.DSTLoc = new DataSet();
-                this.SQLCmd.CommandText = "SELECT * FROM " + Modules.clsTables.CNST_STR_STOCK_LOC + " WHERE LOC_ItemID = '" + this.CMBLOC_ItemID.Text + "' AND LOC_Location ='" + this.CMBLOC_Location.Text + "';";
+                this.SQLCmd.CommandText = "SELECT * FROM " + Modules.clsTables.CNST_STR_STOCK_LOC + " WHERE LOC_ItemID = '" + this.CMBLOC_ItemID.Text + "' AND LOC_Location ='" + this.CMBLOC_Location.Text + "' ORDER BY LOC_Location;";
                 this.DADLoc = new SqlDataAdapter(SQLCmd);
                 this.DADLoc.Fill(this.DSTLoc, Modules.clsTables.CNST_STR_STOCK_LOC);
 
@@ -430,7 +460,7 @@ namespace RogStock2025.Screens
 
             blnShow = Modules.clsData.CheckLotsForLocation(this.CMBLOC_Location.Text);
 
-            if (blnShow)
+            if (blnShow == false)
             {
                 this.NUDLOC_Qty.Enabled = true;
             }
@@ -559,7 +589,7 @@ namespace RogStock2025.Screens
             */
 
             //draw lines
-            e.Graphics.DrawLine(penTemp, 0, 60, this.Width, 60);
+            e.Graphics.DrawLine(penTemp, 0, 70, this.Width, 70);
             e.Graphics.DrawLine(penTemp, 0, 210, this.Width, 210);
         }
 
@@ -690,6 +720,7 @@ namespace RogStock2025.Screens
                 {
                     //enable location combobox
                     this.CMBLOC_Location.Enabled = true;
+                    this.CMBLOC_Location.Text = String.Empty;
                     //populate locations for item list
                     Modules.clsData.PopulateComboBoxes(this.CMBLOC_Location, Modules.clsTables.CNST_STR_STOCK_LOC, "LOC_ItemID", this.CMBLOC_ItemID.Text, "", "", "", false);
                     this.BTNNew.Enabled = true;
@@ -743,6 +774,7 @@ namespace RogStock2025.Screens
                         //enable location combobox
                         this.CMBLOC_Location.Enabled = true;
                         //populate locations for item list
+                        this.CMBLOC_Location.Text = String.Empty;
                         Modules.clsData.PopulateComboBoxes(this.CMBLOC_Location, Modules.clsTables.CNST_STR_STOCK_LOC, "LOC_ItemID", this.CMBLOC_ItemID.Text, "", "", "", false);
                         this.BTNNew.Enabled = true;
                     }

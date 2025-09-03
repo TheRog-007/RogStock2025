@@ -106,6 +106,7 @@ namespace RogStock2025.Screens
 
             //enable location combobox
             this.CMBLOT_Location.Enabled = true;
+            this.CMBLOT_Location.Text = String.Empty;
             //populate locations for item list
             Modules.clsData.PopulateComboBoxes(this.CMBLOT_Location, Modules.clsTables.CNST_STR_STOCK_LOC, "LOC_ItemID", this.CMBLOT_ItemID.Text, "", "", "", false);
             //populate locations for item list
@@ -380,19 +381,6 @@ namespace RogStock2025.Screens
                 this.LBLTotalLotQtys.Text = "Total Quantity In Lots: " + intLotQty.ToString();
                 this.LBLTimeDate.Text = DateTime.Now.ToString();
 
-                //populate combbox with available item ids
-                Modules.clsData.PopulateComboBoxes(this.CMBLOT_ItemID, Modules.clsTables.CNST_STR_STOCK_ITEMS, "", "", "", "", "", false);
-
-                if (this.TXTHidden.Text.Length == 0)
-                {
-                    Modules.clsData.PopulateComboBoxes(this.CMBLOT_ItemID, Modules.clsTables.CNST_STR_STOCK_LOT, "", "", "", "", "", false);
-                }
-                else
-                {
-                    Modules.clsData.PopulateComboBoxes(this.CMBLOT_ItemID, Modules.clsTables.CNST_STR_STOCK_LOT, "LOT_ItemID", this.TXTHidden.Text, "", "", "", false);
-                    this.CMBLOT_ItemID.Text = this.TXTHidden.Text;
-                }
-
                 blnShow = this.CMBLOT_ItemID.Items.Count != 0;
                 BindForm();
 
@@ -461,7 +449,19 @@ namespace RogStock2025.Screens
             blnLoading = false;
         }
 
+        private void ClearLotControls() 
+        {
+            /*
+                     Created 02/09/2025 By Roger Williams
 
+                     clears lot controls
+
+             */
+            this.BNSLOT.CancelEdit();
+            this.NUDLOT_Qty.Value = 0;
+            this.CMBLOT_Nbr.Text = String.Empty;
+            this.CHK_LOT_NonNet.Checked = false;
+        }
 
         //form events
         public frmLotMaintenance()
@@ -637,6 +637,9 @@ namespace RogStock2025.Screens
              */
 
             blnOk = true;
+            //clear lot controls
+            ClearLotControls();
+            this.CMBLOT_Nbr.Text = String.Empty;
             Modules.clsData.PopulateComboBoxes(this.CMBLOT_Nbr, Modules.clsTables.CNST_STR_STOCK_LOT, "LOT_Location", this.CMBLOT_Location.Text, "", "", "", false);
 
             if (this.CMBLOT_Nbr.Items.Count == 0)
@@ -663,6 +666,7 @@ namespace RogStock2025.Screens
             {
                 if (Modules.clsView.ValueInCombobox(this.CMBLOT_Location, this.CMBLOT_Location.Text))
                 {
+                    this.CMBLOT_Nbr.Text = String.Empty;
                     Modules.clsData.PopulateComboBoxes(this.CMBLOT_Nbr, Modules.clsTables.CNST_STR_STOCK_LOT, "LOT_Location", this.CMBLOT_Location.Text, "", "", "", false);
 
                     if (this.CMBLOT_Nbr.Items.Count == 0)

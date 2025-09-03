@@ -269,7 +269,7 @@ namespace RogStock2025.Modules
             StreamReader stmRead = null;
             int intNum = 1;
 
-            strTemp = Path.GetDirectoryName(Application.ExecutablePath) + @"\Resources\rogstock2025theme.thm";
+            strTemp = Modules.clsData.CNST_STR_CUSTOMTHEMEPATH; // Path.GetDirectoryName(Application.ExecutablePath) + @"\Resources\rogstock2025theme.thm";
 
             //if theme file not found just tell user as does not affect application operation
             if (!File.Exists(strTemp))

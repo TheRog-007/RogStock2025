@@ -83,9 +83,9 @@ namespace RogStock2025.Screens
             this.TXTHidden.BackColor = System.Drawing.SystemColors.Control;
             this.TXTHidden.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.TXTHidden.ForeColor = System.Drawing.SystemColors.Control;
-            this.TXTHidden.Location = new System.Drawing.Point(562, 64);
+            this.TXTHidden.Location = new System.Drawing.Point(600, 200);
             this.TXTHidden.Name = "TXTHidden";
-            this.TXTHidden.Size = new System.Drawing.Size(10, 13);
+            this.TXTHidden.Size = new System.Drawing.Size(0, 13);
             this.TXTHidden.TabIndex = 43;
             this.TXTHidden.TabStop = false;
             // 

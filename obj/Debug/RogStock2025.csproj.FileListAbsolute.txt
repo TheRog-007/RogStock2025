@@ -334,12 +334,14 @@ C:\projects\VisualStudio\Csharp\RogStock2025Suite\RogStock2025\RogStock2025\obj\
 C:\projects\VisualStudio\Csharp\RogStock2025Suite\RogStock2025\RogStock2025\obj\Debug\RogStock2025.Screens.frmReportCurrentLoginsListing.resources
 C:\projects\VisualStudio\Csharp\RogStock2025Suite\RogStock2025\RogStock2025\obj\Debug\RogStock2025.Screens.frmReportLocationsListing.resources
 C:\projects\VisualStudio\Csharp\RogStock2025Suite\RogStock2025\RogStock2025\obj\Debug\RogStock2025.Screens.frmReportLocTRNListing.resources
+C:\projects\VisualStudio\Csharp\RogStock2025Suite\RogStock2025\RogStock2025\obj\Debug\RogStock2025.Screens.frmReportLoginsListing.resources
 C:\projects\VisualStudio\Csharp\RogStock2025Suite\RogStock2025\RogStock2025\obj\Debug\RogStock2025.Screens.frmReportLotsListing.resources
 C:\projects\VisualStudio\Csharp\RogStock2025Suite\RogStock2025\RogStock2025\obj\Debug\RogStock2025.Screens.frmReportLotTRNListing.resources
 C:\projects\VisualStudio\Csharp\RogStock2025Suite\RogStock2025\RogStock2025\obj\Debug\RogStock2025.Screens.frmReportProductFamilyListing.resources
 C:\projects\VisualStudio\Csharp\RogStock2025Suite\RogStock2025\RogStock2025\obj\Debug\RogStock2025.Screens.frmReportStockItemsListing.resources
 C:\projects\VisualStudio\Csharp\RogStock2025Suite\RogStock2025\RogStock2025\obj\Debug\RogStock2025.Screens.frmReportStockItemTRNHistoryListing.resources
 C:\projects\VisualStudio\Csharp\RogStock2025Suite\RogStock2025\RogStock2025\obj\Debug\RogStock2025.Screens.frmReportUOMListing.resources
+C:\projects\VisualStudio\Csharp\RogStock2025Suite\RogStock2025\RogStock2025\obj\Debug\RogStock2025.Screens.frmReportUserGroupsListing.resources
 C:\projects\VisualStudio\Csharp\RogStock2025Suite\RogStock2025\RogStock2025\obj\Debug\RogStock2025.Screens.frmStockItems.resources
 C:\projects\VisualStudio\Csharp\RogStock2025Suite\RogStock2025\RogStock2025\obj\Debug\RogStock2025.Screens.frmUOMMaintenance.resources
 C:\projects\VisualStudio\Csharp\RogStock2025Suite\RogStock2025\RogStock2025\obj\Debug\RogStock2025.Screens.frmUOMMassReplace.resources
@@ -349,6 +351,3 @@ C:\projects\VisualStudio\Csharp\RogStock2025Suite\RogStock2025\RogStock2025\obj\
 C:\projects\VisualStudio\Csharp\RogStock2025Suite\RogStock2025\RogStock2025\obj\Debug\RogStock.0485929B.Up2Date
 C:\projects\VisualStudio\Csharp\RogStock2025Suite\RogStock2025\RogStock2025\obj\Debug\RogStock2025.exe
 C:\projects\VisualStudio\Csharp\RogStock2025Suite\RogStock2025\RogStock2025\obj\Debug\RogStock2025.pdb
-C:\projects\VisualStudio\Csharp\RogStock2025Suite\RogStock2025\RogStock2025\obj\Debug\RogStock2025.exe.config
-C:\projects\VisualStudio\Csharp\RogStock2025Suite\RogStock2025\RogStock2025\obj\Debug\RogStock2025.Screens.frmReportLoginsListing.resources
-C:\projects\VisualStudio\Csharp\RogStock2025Suite\RogStock2025\RogStock2025\obj\Debug\RogStock2025.Screens.frmReportUserGroupsListing.resources

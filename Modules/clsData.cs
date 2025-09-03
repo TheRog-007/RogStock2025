@@ -38,10 +38,16 @@ namespace RogStock2025.Modules
         public static readonly string CNST_STR_OPERATION_ADJUST = "adjusted";
         public static readonly string CNST_STR_OPERATION_DELETE = "deleted";
         public static readonly string CNST_STR_OPERATION_RENAME = "locationrenamed";
+        public static readonly string CNST_STR_OPERATION_LOTCREATED = "lotcreated";
 
         //rogstock2025 installation folder - this is where the reports are stored!
         public static readonly string CNST_STR_INSTALLATIONPATH = "C:\\RogStock2025";
         public static readonly string CNST_STR_REPORTSPATH = CNST_STR_INSTALLATIONPATH + "\\Reports";
+
+        //resource files locations
+        public static readonly string CNST_STR_SQLCUSTOMERRORSPATH = Modules.clsData.CNST_STR_INSTALLATIONPATH + @"\Resources\Errorlist.res";
+        public static readonly string CNST_STR_CUSTOMTHEMEPATH = Modules.clsData.CNST_STR_INSTALLATIONPATH + @"\Resources\rogstock2025theme.thm";
+
         //reports
         public static readonly string CNST_STR_REPORT_UOM = CNST_STR_REPORTSPATH + "\\rptUOM.rdl";
         public static readonly string CNST_STR_REPORT_PRODUCTFAMILY = CNST_STR_REPORTSPATH + "\\rptProductFamily.rdl";

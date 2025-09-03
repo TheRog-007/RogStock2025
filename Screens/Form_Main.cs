@@ -474,7 +474,7 @@ namespace RogStock2025.Screens
 
 
             //init custom sql error data
-            if (!Modules.clsData.InitCustomErrorhandler(Path.GetDirectoryName(Application.ExecutablePath) + @"\Resources\Errorlist.res"))
+            if (!Modules.clsData.InitCustomErrorhandler(Modules.clsData.CNST_STR_SQLCUSTOMERRORSPATH))  // Path.GetDirectoryName(Application.ExecutablePath) + @"\Resources\Errorlist.res"))
             {
                 this.DialogResult = System.Windows.Forms.DialogResult.Cancel;
                 this.Close();

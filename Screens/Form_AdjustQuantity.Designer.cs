@@ -91,7 +91,7 @@ namespace RogStock2025.Screens
             this.BTNClose.TabIndex = 5;
             this.BTNClose.Text = "Close";
             this.BTNClose.UseVisualStyleBackColor = true;
-            this.BTNClose.Click += new System.EventHandler(this.BTNSave_Click);
+            this.BTNClose.Click += new System.EventHandler(this.BTNClose_Click);
             // 
             // BTNSave
             // 
@@ -135,8 +135,10 @@ namespace RogStock2025.Screens
             this.DGVLocations.Name = "DGVLocations";
             this.DGVLocations.Size = new System.Drawing.Size(722, 150);
             this.DGVLocations.TabIndex = 1;
+            this.DGVLocations.CellDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.DGVLocations_CellDoubleClick);
             this.DGVLocations.CellFormatting += new System.Windows.Forms.DataGridViewCellFormattingEventHandler(this.DGVLocations_CellFormatting);
             this.DGVLocations.Click += new System.EventHandler(this.DGVLocations_Click);
+            this.DGVLocations.DoubleClick += new System.EventHandler(this.DGVLocations_DoubleClick);
             // 
             // DGVLots
             // 

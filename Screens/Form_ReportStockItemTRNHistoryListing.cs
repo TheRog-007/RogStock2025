@@ -244,17 +244,22 @@ namespace RogStock2025.Screens
 
             if (this.CHKAllDates.Checked == false)
             {
-                if (this.DTEFrom.Value == null || this.DTETo.Value == null)
+                if (this.DTEFrom.Value == null)
                 {
                     MessageBox.Show("No Date Selected!", "No Data", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                    return;
                 }
-            }
 
-            if (this.CHKALLItems.Checked == false)
-            {
-                if (this.CMBSTKI_ItemID.Text == String.Empty)
+                if (this.DTETo.Value == null)
                 {
-                    MessageBox.Show("No Item Selected!", "No Data", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                    MessageBox.Show("No Date Selected!", "No Data", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                    return;
+                }
+
+                if (this.DTEFrom.Value > this.DTETo.Value)
+                {
+                    MessageBox.Show("From Date Greater Than To Date!", "Invalid Date Range", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                    return;
                 }
             }
 
