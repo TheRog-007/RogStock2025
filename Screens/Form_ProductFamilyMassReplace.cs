@@ -199,7 +199,7 @@ namespace RogStock2025.Screens
 
 
             //draw line
-            e.Graphics.DrawLine(penTemp, 0, 80, this.Width, 80);
+            e.Graphics.DrawLine(penTemp, 0, 100, this.Width, 100);
         }
 
         private void CMBProdFamFrom_SelectedValueChanged(object sender, EventArgs e)

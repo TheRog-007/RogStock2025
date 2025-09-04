@@ -192,7 +192,7 @@ namespace RogStock2025.Screens
 
 
             //draw lines
-            e.Graphics.DrawLine(penTemp, 0, 80, this.Width, 80);
+            e.Graphics.DrawLine(penTemp, 0, 100, this.Width, 100);
         }
 
         private void CMBUOM_DescFrom_SelectedValueChanged(object sender, EventArgs e)

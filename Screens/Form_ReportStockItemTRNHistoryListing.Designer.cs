@@ -53,12 +53,12 @@
             // RPTStockItemTRN
             // 
             this.RPTStockItemTRN.Enabled = false;
-            this.RPTStockItemTRN.Location = new System.Drawing.Point(-8, 150);
+            this.RPTStockItemTRN.Location = new System.Drawing.Point(12, 150);
             this.RPTStockItemTRN.Name = "RPTStockItemTRN";
             this.RPTStockItemTRN.ServerReport.BearerToken = null;
             this.RPTStockItemTRN.ServerReport.DisplayName = "Stock Items TRN Listing";
             this.RPTStockItemTRN.ServerReport.ReportServerUrl = new System.Uri("http://DESKTOP-694Q8HR:80/ReportServer", System.UriKind.Absolute);
-            this.RPTStockItemTRN.Size = new System.Drawing.Size(1311, 499);
+            this.RPTStockItemTRN.Size = new System.Drawing.Size(1291, 547);
             this.RPTStockItemTRN.TabIndex = 74;
             this.RPTStockItemTRN.ReportError += new Microsoft.Reporting.WinForms.ReportErrorEventHandler(this.RPTStockItemTRN_ReportError);
             // 
@@ -245,7 +245,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1315, 654);
+            this.ClientSize = new System.Drawing.Size(1315, 700);
             this.Controls.Add(this.RPTStockItemTRN);
             this.Controls.Add(this.PANProdFam);
             this.Controls.Add(this.PANUOM);

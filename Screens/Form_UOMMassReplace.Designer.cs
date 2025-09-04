@@ -125,6 +125,7 @@ namespace RogStock2025.Screens
             this.Text = "UOM Mass Replace";
             this.Load += new System.EventHandler(this.frmUOMMassReplace_Load);
             this.Shown += new System.EventHandler(this.frmUOMMassReplace_Shown);
+            this.Paint += new System.Windows.Forms.PaintEventHandler(this.frmUOMMassReplace_Paint);
             this.ResumeLayout(false);
             this.PerformLayout();
 

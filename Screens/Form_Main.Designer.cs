@@ -104,7 +104,7 @@ namespace RogStock2025.Screens
             this.PANMenu.Location = new System.Drawing.Point(299, 0);
             this.PANMenu.Margin = new System.Windows.Forms.Padding(4);
             this.PANMenu.Name = "PANMenu";
-            this.PANMenu.Size = new System.Drawing.Size(383, 59);
+            this.PANMenu.Size = new System.Drawing.Size(388, 59);
             this.PANMenu.TabIndex = 9;
             // 
             // MNUMainMenu
@@ -119,7 +119,7 @@ namespace RogStock2025.Screens
             this.MNUMainMenu.Location = new System.Drawing.Point(0, 0);
             this.MNUMainMenu.Name = "MNUMainMenu";
             this.MNUMainMenu.RenderMode = System.Windows.Forms.ToolStripRenderMode.System;
-            this.MNUMainMenu.Size = new System.Drawing.Size(383, 27);
+            this.MNUMainMenu.Size = new System.Drawing.Size(388, 27);
             this.MNUMainMenu.TabIndex = 0;
             this.MNUMainMenu.Text = "menuStrip1";
             // 
@@ -164,7 +164,7 @@ namespace RogStock2025.Screens
             // 
             this.MNUCascade.ForeColor = System.Drawing.Color.White;
             this.MNUCascade.Name = "MNUCascade";
-            this.MNUCascade.Size = new System.Drawing.Size(149, 24);
+            this.MNUCascade.Size = new System.Drawing.Size(180, 24);
             this.MNUCascade.Text = "Cascade";
             this.MNUCascade.Click += new System.EventHandler(this.MNUCascade_Click);
             // 
@@ -172,7 +172,7 @@ namespace RogStock2025.Screens
             // 
             this.MNUHorizontal.ForeColor = System.Drawing.Color.White;
             this.MNUHorizontal.Name = "MNUHorizontal";
-            this.MNUHorizontal.Size = new System.Drawing.Size(149, 24);
+            this.MNUHorizontal.Size = new System.Drawing.Size(180, 24);
             this.MNUHorizontal.Text = "Horizontal";
             this.MNUHorizontal.Click += new System.EventHandler(this.MNUHorizontal_Click);
             // 
@@ -180,7 +180,7 @@ namespace RogStock2025.Screens
             // 
             this.MNUVertical.ForeColor = System.Drawing.Color.White;
             this.MNUVertical.Name = "MNUVertical";
-            this.MNUVertical.Size = new System.Drawing.Size(149, 24);
+            this.MNUVertical.Size = new System.Drawing.Size(180, 24);
             this.MNUVertical.Text = "Vertical";
             this.MNUVertical.Click += new System.EventHandler(this.MNUVertical_Click);
             // 
