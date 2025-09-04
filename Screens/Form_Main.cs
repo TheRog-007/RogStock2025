@@ -465,6 +465,7 @@ namespace RogStock2025.Screens
 
             */
             frmLogin frmTemp;
+            Rectangle RECTTemp;
 
             //load theme
             Modules.clsView.ReadThemeData();
@@ -504,6 +505,12 @@ namespace RogStock2025.Screens
                 SetFormColour();
                 //get sql table schemas into dictionary
                 Modules.clsData.GetSQLSchema();
+                //position form
+                this.Top = 0;
+                this.Left = 0;
+                RECTTemp = Screen.PrimaryScreen.Bounds;
+                this.Width = RECTTemp.Width;
+                this.Height = RECTTemp.Height;
             }
         }
 

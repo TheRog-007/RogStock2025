@@ -252,6 +252,7 @@ namespace RogStock2025.Screens
             this.Margin = new System.Windows.Forms.Padding(4);
             this.MaximizeBox = false;
             this.Name = "frmMain";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.Manual;
             this.Text = "RogStock 2025";
             this.Load += new System.EventHandler(this.frmMain_Load);
             this.PANOptions.ResumeLayout(false);

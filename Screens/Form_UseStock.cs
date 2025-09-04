@@ -484,6 +484,7 @@ namespace RogStock2025.Screens
                     //enable location combobox
                     this.CMBLOC_Location.Enabled = true;
                     this.CMBLOC_Location.Text = String.Empty;
+                    this.DGVLots.DataSource = "";
                     //populate locations for item list
                     Modules.clsData.PopulateComboBoxes(this.CMBLOC_Location, Modules.clsTables.CNST_STR_STOCK_LOC, "LOC_ItemID", this.CMBSTKI_ItemID.Text, "", "", "", false);
                     GetStockDescription();
@@ -540,6 +541,7 @@ namespace RogStock2025.Screens
                         //enable location combobox
                         this.CMBLOC_Location.Enabled = true;
                         this.CMBLOC_Location.Text = String.Empty;
+                        this.DGVLots.DataSource = "";
                         //populate locations for item list
                         Modules.clsData.PopulateComboBoxes(this.CMBLOC_Location, Modules.clsTables.CNST_STR_STOCK_LOC, "LOC_ItemID", this.CMBSTKI_ItemID.Text, "", "", "", false);
                         GetStockDescription();
